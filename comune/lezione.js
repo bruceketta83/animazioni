@@ -1,5 +1,6 @@
-/* Pagina di una lezione (video): il link in alto torna alla materia, e sotto il video
-   compaiono i riquadri «Dopo il video» se la lezione ha quiz o flashcard (vedi lezioni.json). */
+/* Pagina di una lezione: il link in alto torna alla materia, e sotto il video (o il film,
+   o il laboratorio) compaiono i riquadri del quiz e delle flashcard, se la lezione li ha (vedi lezioni.json).
+   Posizione dei riquadri: #dopo-qui se c'è, altrimenti dopo .meta o dopo il video, altrimenti in fondo a <main>. */
 (async () => {
   const id = location.pathname.replace(/\/(index\.html)?$/, '').split('/').pop();
   let dati;
@@ -8,14 +9,20 @@
   if (!l) return;
   const m = dati.materie.find(x => x.id === l.materia);
   const back = document.querySelector('a.back');
-  if (back && m) { back.href = `../#${m.id}`; back.textContent = `← ${m.nome}`; }
+  if (back && m) {
+    back.href = `../#${m.id}`;
+    // Link con solo la freccia (pagine interattive): cambia l'etichetta, non il testo.
+    if (back.hasAttribute('aria-label')) { back.setAttribute('aria-label', m.nome); back.title = m.nome; }
+    else back.textContent = `← ${m.nome}`;
+  }
   if (!l.quiz && !l.flashcard) return;
 
   const sez = document.createElement('section');
   sez.className = 'dopo';
-  sez.setAttribute('aria-label', 'Dopo il video');
+  const titolo = { video: 'Dopo il video', film: 'Dopo il film', interattivo: 'Mettiti alla prova' }[l.tipo] || 'Mettiti alla prova';
+  sez.setAttribute('aria-label', titolo);
   const h = document.createElement('h2');
-  h.textContent = 'Dopo il video';
+  h.textContent = titolo;
   const righe = document.createElement('div');
   righe.className = 'righe';
   sez.append(h, righe);
@@ -45,7 +52,8 @@
     const n = f.carte.length;
     return `${n} ${n === 1 ? 'carta' : 'carte'} da ripassare`;
   }));
+  const qui = document.getElementById('dopo-qui');
   const dove = document.querySelector('.meta') || document.querySelector('video');
-  (dove ? dove.after(sez) : document.querySelector('main').append(sez));
+  if (qui) qui.append(sez); else if (dove) dove.after(sez); else document.querySelector('main').append(sez);
   await Promise.all(pronti);
 })();

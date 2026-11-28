@@ -72,6 +72,13 @@
             border-radius: 999px;
             border: 1px solid #334155;
         }
+            /* Riquadri del quiz e delle flashcard (comune/lezione.js) */
+        #dopo-qui{max-width:80rem;width:100%;margin:0 auto;padding:0 1rem 1.5rem}
+        .dopo h2{color:#e2e8f0;font-weight:700;font-size:1.25rem;margin:0 0 .6rem}
+        .dopo .righe{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+        .dopo a{display:block;padding:14px 16px;border:1px solid #334155;border-radius:12px;background:rgba(15,23,42,.6);color:#f1f5f9;text-decoration:none}
+        .dopo a:hover,.dopo a:focus-visible{border-color:#38bdf8;outline:none}
+        .dopo strong{display:block;font-size:1.1rem}.dopo span{color:#94a3b8;font-size:.9rem}
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -291,6 +298,8 @@
 
         </div>
     </main>
+    <div id="dopo-qui"></div>
+    <script src="../comune/lezione.js"></script>
 
     <!-- Modale Condividi / Scarica -->
     <div id="share-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">

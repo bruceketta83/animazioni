@@ -15,11 +15,12 @@ function watch(page) {
   return errors;
 }
 
-// La lezione «atomo» con quiz e flashcard di prova (solo nei test).
+// La lezione «atomo» con quiz e flashcard di prova, e «europa» senza niente (solo nei test).
 async function conQuiz(page) {
   const dati = structuredClone(LEZIONI);
   const l = dati.lezioni.find(x => x.id === 'atomo');
   l.quiz = true; l.flashcard = true;
+  Object.assign(dati.lezioni.find(x => x.id === 'europa'), { quiz: false, flashcard: false });
   await page.route('**/animazioni/lezioni.json', r => r.fulfill({ contentType: 'application/json', body: JSON.stringify(dati) }));
   await page.route('**/animazioni/atomo/quiz.json', r => r.fulfill({ contentType: 'application/json', body: QUIZ }));
   await page.route('**/animazioni/atomo/flashcard.json', r => r.fulfill({ contentType: 'application/json', body: CARTE }));
@@ -88,6 +89,7 @@ test('le schede mostrano cosa contiene la lezione', async ({ page }) => {
 });
 
 test('la pagina della lezione torna alla materia e mostra «Dopo il video»', async ({ page }) => {
+  await conQuiz(page);
   await page.goto('europa/');
   await expect(page.locator('a.back')).toHaveText('← Geografia');
   await expect(page.locator('a.back')).toHaveAttribute('href', '../#geografia');
@@ -99,7 +101,16 @@ test('la pagina della lezione torna alla materia e mostra «Dopo il video»', as
   await expect(page.locator('.dopo a[data-riquadro="quiz"]')).toContainText('26 domande');
   await expect(page.locator('.dopo a[data-riquadro="flashcard"]')).toHaveCount(0);
 
-  await conQuiz(page);
+  // Film e pagina interattiva: stessi riquadri, con un titolo adatto.
+  await page.goto('parallelogramma/');
+  await expect(page.locator('a.back')).toHaveText('← Geometria');
+  await expect(page.locator('.dopo h2')).toHaveText('Dopo il film');
+  await page.goto('ottetto/');
+  await expect(page.locator('a.back')).toHaveAttribute('href', '../#scienze');
+  await expect(page.locator('a.back')).toHaveAttribute('aria-label', 'Scienze');
+  await expect(page.locator('a.back')).toHaveText('←');
+  await expect(page.locator('#dopo-qui .dopo h2')).toHaveText('Mettiti alla prova');
+
   await page.goto('atomo/');
   await expect(page.locator('.dopo a[data-riquadro="quiz"]')).toContainText('8 domande');
   await expect(page.locator('.dopo a[data-riquadro="flashcard"]')).toContainText('3 carte');

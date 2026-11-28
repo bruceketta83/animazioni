@@ -1,0 +1,183 @@
+{
+ "titolo": "Quiz: la regola dell’ottetto",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "scelta",
+   "testo": "Quanti elettroni cerca l’idrogeno per completare il suo unico guscio?",
+   "opzioni": [
+    "1",
+    "2",
+    "8",
+    "4"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "È la regola del duetto: 2 elettroni."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Abbina la formula al nome.",
+   "coppie": [
+    [
+     "H₂O",
+     "Acqua"
+    ],
+    [
+     "CO₂",
+     "Anidride carbonica"
+    ],
+    [
+     "CH₄",
+     "Metano"
+    ],
+    [
+     "NH₃",
+     "Ammoniaca"
+    ]
+   ]
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanti elettroni di valenza ha l’ossigeno?",
+   "risposta": 6,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Gliene mancano 2 per arrivare a 8."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Nella molecola d’acqua (H₂O), quanti legami covalenti singoli si formano?",
+   "opzioni": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "L’ossigeno mette in comune 1 elettrone con ciascuno dei due idrogeni. La molecola ha forma angolata."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Com’è la molecola di anidride carbonica (CO₂)?",
+   "opzioni": [
+    "Due legami singoli, forma angolata",
+    "Due doppi legami, molecola lineare",
+    "Un legame ionico",
+    "Un triplo legame"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Il carbonio condivide 2 elettroni con ogni ossigeno."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Nel cloruro di sodio (NaCl) sodio e cloro mettono in comune un elettrone.",
+   "giusta": false,
+   "spiegazione": "Il sodio cede il suo elettrone esterno al cloro: è un legame ionico. Si formano Na⁺ e Cl⁻, che si attraggono."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Il cloro ha gli elettroni disposti così: 2, 8, 7. Quanti elettroni gli mancano per l’ottetto?",
+   "risposta": 1,
+   "tolleranza": 0,
+   "unita": ""
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanti legami covalenti singoli forma il carbonio nel metano (CH₄)?",
+   "risposta": 4,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Il carbonio ha 4 elettroni di valenza e ne cerca altri 4."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Nell’ammoniaca (NH₃) che cosa rimane all’azoto, oltre ai 3 legami?",
+   "opzioni": [
+    "Niente",
+    "Un elettrone solo",
+    "Una coppia di elettroni non condivisa (doppietto solitario)",
+    "Un protone in più"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "L’azoto ha 5 elettroni di valenza: 3 nei legami, 2 restano come doppietto solitario."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che legame c’è tra i due atomi della molecola di ossigeno (O₂)?",
+   "opzioni": [
+    "Covalente singolo",
+    "Covalente doppio",
+    "Ionico",
+    "Nessun legame"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Ogni atomo mette in comune 2 elettroni: 4 elettroni al centro."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Nell’acido cloridrico (HCl), dove sta la coppia di elettroni condivisa?",
+   "opzioni": [
+    "Esattamente al centro",
+    "Un po’ spostata verso il cloro",
+    "Tutta sull’idrogeno",
+    "Fuori dalla molecola"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Il cloro attira di più gli elettroni: il legame è covalente polare."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "L’ossido di calcio (CaO)",
+   "testo": "Nell’ossido di calcio il calcio cede ___ elettroni all’ossigeno e diventa lo ione ___.",
+   "risposte": [
+    [
+     "2"
+    ],
+    [
+     "Ca²⁺"
+    ]
+   ],
+   "opzioni": [
+    [
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     "Ca⁺",
+     "Ca²⁺",
+     "Ca²⁻"
+    ]
+   ],
+   "spiegazione": "Il calcio (2, 8, 8, 2) cede i 2 elettroni esterni. L’ossigeno diventa O²⁻ con 8 elettroni."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Quali composti hanno un legame ionico? (più risposte giuste)",
+   "opzioni": [
+    "NaCl",
+    "H₂O",
+    "CaO",
+    "CH₄",
+    "HCl"
+   ],
+   "giuste": [
+    0,
+    2
+   ],
+   "spiegazione": "Nel legame ionico un metallo (sodio, calcio) cede elettroni a un non metallo."
+  }
+ ]
+}

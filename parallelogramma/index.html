@@ -24,6 +24,10 @@ p.note a{color:var(--muted)}
 #err{display:none;padding:20px;color:#b02e22}
 a.back{display:inline-block;margin:2px 0 4px;color:var(--muted);font-size:17px;text-decoration:none}
 a.back:hover{text-decoration:underline}
+.dopo{margin:22px 0 8px}.dopo h2{font:600 24px/1.2 "Cormorant SC","Cormorant Garamond",Georgia,serif;letter-spacing:.04em;margin:0 0 10px}
+.dopo .righe{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.dopo a{display:block;padding:14px 16px;border:1px solid var(--bar);border-radius:12px;color:var(--fg);text-decoration:none}
+.dopo a:hover,.dopo a:focus-visible{border-color:var(--acc,currentColor);outline:none}.dopo strong{display:block;font-size:22px}.dopo span{color:var(--muted);font-size:16px}
 </style></head><body><main>
 <a class="back" href="../">← Tutte le lezioni</a>
 <h1>Il parallelogramma</h1>
@@ -32,6 +36,7 @@ a.back:hover{text-decoration:underline}
 <p class="note">Film di 84 s per la scuola media. Stile “Chinese Ink Wash” della libreria <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> di Lemomo (LemoLab), motore di pennello e carta di riso usato sotto licenza MIT, con colori a pigmento aggiunti.</p>
 <div id="err">Questo browser non supporta WebGL2: il film non si può mostrare.</div>
 </main>
+<script src="../comune/lezione.js"></script>
 <script type="module">
 try {
 // Ink-wash engine: Lemo-Opuscar by Lemomo (LemoLab), MIT — https://github.com/lemomo-ai/lemo-opuscar
