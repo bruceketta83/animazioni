@@ -38,7 +38,7 @@
       "titolo": "Atomi e legami chimici",
       "descrizione": "Isotopi, modello di Bohr, regola dell'ottetto e legami ionico, covalente e metallico.",
       "copertina": "img/legami.webp", "alt": "La molecola d'acqua: l'ossigeno mette in comune un elettrone con ciascuno dei due idrogeni",
-      "durata": "3:00", "quiz": false, "flashcard": false
+      "durata": "3:00", "quiz": true, "flashcard": false
     },
     {
       "id": "ottetto", "materia": "scienze", "tipo": "interattivo",

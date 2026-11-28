@@ -1,0 +1,370 @@
+{
+ "titolo": "Verifica: atomi e legami chimici",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "scelta",
+   "testo": "Che cosa hanno in comune un banco, l’acqua e l’aria?",
+   "opzioni": [
+    "Sono tutti solidi",
+    "Hanno un volume e una massa: sono materia",
+    "Sono tutti fatti dall’uomo",
+    "Non hanno massa"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Tutto ciò che occupa uno spazio (volume) e ha una massa è materia, anche i liquidi e i gas."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Chi immaginò per primo l’atomo, circa 400 anni prima di Cristo?",
+   "opzioni": [
+    "Democrito e Leucippo",
+    "John Dalton",
+    "Niels Bohr",
+    "Mendeleev"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "I filosofi greci Democrito e Leucippo pensavano che la materia fosse fatta di particelle indivisibili: gli atomi."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Perché le idee di Dalton, all’inizio dell’Ottocento, sono considerate scientifiche?",
+   "opzioni": [
+    "Erano più antiche di quelle di Democrito",
+    "Le aveva scritte un filosofo famoso",
+    "Nessuno poteva controllarle",
+    "Facevano previsioni che si potevano verificare"
+   ],
+   "giuste": [
+    3
+   ],
+   "spiegazione": "Le ipotesi di Dalton si potevano verificare con esperimenti: è il metodo scientifico."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Com’è fatto l’interno di un atomo?",
+   "opzioni": [
+    "È pieno di neutroni",
+    "È una pallina compatta",
+    "È quasi tutto spazio vuoto",
+    "È pieno di acqua"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Il nucleo è piccolissimo e pesantissimo; intorno gli elettroni si muovono in uno spazio quasi tutto vuoto."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che carica elettrica ha il neutrone?",
+   "opzioni": [
+    "Positiva",
+    "Nessuna carica",
+    "Negativa",
+    "Dipende dall’atomo"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Il protone è positivo, l’elettrone è negativo, il neutrone è neutro: non ha carica."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "L’acqua (H₂O) è un elemento o un composto?",
+   "opzioni": [
+    "Un composto: ha atomi diversi legati insieme",
+    "Un elemento: ha un solo tipo di atomo",
+    "Un metallo",
+    "Un gas nobile"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "Ogni molecola d’acqua ha 2 atomi di idrogeno e 1 di ossigeno: atomi diversi, quindi è un composto."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cosa indica il numero atomico Z?",
+   "opzioni": [
+    "Il numero di neutroni",
+    "Protoni più neutroni",
+    "Il numero di molecole",
+    "Il numero di protoni"
+   ],
+   "giuste": [
+    3
+   ],
+   "spiegazione": "Z conta i protoni nel nucleo. Nella tavola periodica gli elementi sono in ordine di Z."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Un atomo di carbonio ha Z = 6 e A = 14. Quanti neutroni ha?",
+   "opzioni": [
+    "6",
+    "14",
+    "8",
+    "20"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "I neutroni sono A − Z: 14 − 6 = 8. È il carbonio 14."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "In che cosa sono diversi due isotopi dello stesso elemento?",
+   "opzioni": [
+    "Nel numero di protoni",
+    "Nel numero di neutroni",
+    "Nel simbolo chimico",
+    "Nel numero di elettroni"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Gli isotopi hanno gli stessi protoni (ed elettroni) ma un numero diverso di neutroni."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Quale isotopo del carbonio è il più abbondante in natura?",
+   "opzioni": [
+    "Il carbonio 12",
+    "Il carbonio 13",
+    "Il carbonio 14",
+    "Sono tutti uguali"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "Il carbonio 12 è il 98,89% del carbonio, il 13 l’1,11%, il 14 c’è solo in tracce."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cos’è un orbitale?",
+   "opzioni": [
+    "Un’orbita fissa come un binario",
+    "Il centro dell’atomo",
+    "Un tipo di neutrone",
+    "La zona intorno al nucleo dove è probabile trovare un elettrone"
+   ],
+   "giuste": [
+    3
+   ],
+   "spiegazione": "Non possiamo sapere insieme posizione e velocità di un elettrone: conosciamo solo la nube dove è probabile che sia."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Il sodio ha 11 elettroni. Come si dispongono nei livelli?",
+   "opzioni": [
+    "8, 2, 1",
+    "2, 9",
+    "2, 8, 1",
+    "11 tutti nel primo"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Il primo livello tiene 2 elettroni, il secondo 8: resta 1 elettrone nel terzo livello."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cosa dice la regola dell’ottetto?",
+   "opzioni": [
+    "Ogni atomo ha 8 protoni",
+    "Gli atomi tendono ad avere 8 elettroni nell’ultimo livello",
+    "Ogni molecola ha 8 atomi",
+    "Ci sono 8 gruppi nella tavola periodica"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Gli atomi “vogliono” l’ultimo livello pieno, di solito con 8 elettroni. Per arrivarci si legano tra loro."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Perché l’elio non ha bisogno di legarsi con altri atomi?",
+   "opzioni": [
+    "Il suo ultimo livello è già pieno: è un gas nobile",
+    "Non ha elettroni",
+    "Ha troppi neutroni",
+    "È un metallo"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "L’elio ha 2 elettroni nel suo unico livello, che è già completo: sta bene così."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Come si chiamano gli elettroni dell’ultimo livello?",
+   "opzioni": [
+    "Elettroni nobili",
+    "Elettroni neutri",
+    "Elettroni del nucleo",
+    "Elettroni di valenza"
+   ],
+   "giuste": [
+    3
+   ],
+   "spiegazione": "Sono gli unici che possono interagire con altri atomi: quelli interni sono troppo protetti."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Nel legame ionico del sale da cucina, che cosa succede?",
+   "opzioni": [
+    "Il cloro cede un elettrone al sodio",
+    "Sodio e cloro condividono un neutrone",
+    "Il sodio cede un elettrone al cloro",
+    "Il sodio perde un protone"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Il sodio ha 1 elettrone esterno, al cloro ne manca 1 per arrivare a 8: il sodio lo regala al cloro."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Dopo aver ceduto l’elettrone, il sodio diventa…",
+   "opzioni": [
+    "uno ione negativo (anione)",
+    "uno ione positivo (catione)",
+    "un gas nobile",
+    "un neutrone"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Perdendo una carica negativa, il sodio resta con più cariche positive: diventa Na⁺."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Perché gli ioni Na⁺ e Cl⁻ restano uniti?",
+   "opzioni": [
+    "Hanno cariche opposte e si attirano",
+    "Hanno la stessa carica",
+    "Condividono il nucleo",
+    "Sono incollati dall’acqua"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "Cariche opposte si attirano come calamite: è la forza che tiene insieme il legame ionico."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che legame tiene insieme i due atomi di ossigeno in O₂?",
+   "opzioni": [
+    "Un legame ionico",
+    "Un legame covalente triplo",
+    "Un legame metallico",
+    "Un legame covalente doppio"
+   ],
+   "giuste": [
+    3
+   ],
+   "spiegazione": "I due atomi di ossigeno condividono due coppie di elettroni: è un legame covalente doppio (O = O)."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cosa vuol dire legame covalente?",
+   "opzioni": [
+    "Un atomo regala un elettrone all’altro",
+    "Gli elettroni formano un mare libero",
+    "Gli atomi condividono elettroni",
+    "Gli atomi condividono protoni"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Nel legame covalente gli elettroni girano intorno a entrambi i nuclei: li usano tutti e due gli atomi."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Quante coppie di elettroni condividono i due atomi di azoto in N₂?",
+   "opzioni": [
+    "Una: è un legame singolo",
+    "Tre: è un legame triplo",
+    "Due: è un legame doppio",
+    "Nessuna"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Ogni atomo di azoto mette in comune tre elettroni: si forma un legame covalente triplo (N ≡ N)."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Perché la molecola d’acqua è polare?",
+   "opzioni": [
+    "Ha forma a V: il lato dell’ossigeno è negativo, quello degli idrogeni positivo",
+    "Ha due atomi di ossigeno",
+    "È una linea dritta",
+    "Non ha elettroni"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "La forma a V crea un polo negativo (ossigeno) e uno positivo (idrogeni): ogni molecola è come una piccola calamita."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Perché il ghiaccio galleggia sull’acqua?",
+   "opzioni": [
+    "È più pesante dell’acqua",
+    "Contiene aria colorata",
+    "Non è fatto di acqua",
+    "È meno denso: le molecole lasciano spazi vuoti"
+   ],
+   "giuste": [
+    3
+   ],
+   "spiegazione": "Nel ghiaccio le molecole si ordinano lasciando spazi vuoti: è meno denso e galleggia. Così laghi e mari non gelano dal fondo."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Grazie a quali forze l’acqua sale nelle piante?",
+   "opzioni": [
+    "Gravità e magnetismo",
+    "Solo il vento",
+    "Adesione e coesione",
+    "La luce del sole"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "L’acqua si attacca alle pareti dei tubicini (adesione) e le molecole si tengono per mano (coesione): è la capillarità."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cosa tiene insieme gli atomi in un metallo?",
+   "opzioni": [
+    "Elettroni condivisi a coppie",
+    "Un mare di elettroni liberi intorno agli ioni positivi",
+    "Ioni negativi fermi",
+    "Neutroni liberi"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Nei metalli gli elettroni si staccano e si muovono liberi tra gli ioni positivi, come una colla flessibile."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Perché i metalli conducono la corrente elettrica?",
+   "opzioni": [
+    "Hanno elettroni liberi di muoversi",
+    "Hanno più neutroni",
+    "Sono sempre freddi",
+    "Hanno protoni liberi"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "Quando colleghi un filo di rame alla corrente, gli elettroni liberi si muovono tutti insieme e trasportano l’energia."
+  }
+ ]
+}

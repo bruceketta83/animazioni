@@ -40,6 +40,23 @@ test('ogni lezione in lezioni.json ha la sua cartella, la copertina e una materi
   }
 });
 
+// I quiz veri (scritti da Matteo): ogni domanda ha un tipo noto e le risposte giuste esistono.
+test('ogni quiz.json è scritto bene', async () => {
+  for (const l of LEZIONI.lezioni.filter(l => l.quiz)) {
+    const q = JSON.parse(fs.readFileSync(path.join(__dirname, '..', l.id, 'quiz.json'), 'utf8'));
+    expect(q.domande.length, l.id).toBeGreaterThan(0);
+    q.domande.forEach((d, n) => {
+      const dove = `${l.id} domanda ${n + 1}`;
+      expect(['scelta', 'vf', 'completa', 'ordina', 'abbina', 'aperta', 'numero'], dove).toContain(d.tipo);
+      expect(d.testo, dove).toBeTruthy();
+      if (d.tipo === 'scelta') {
+        expect(d.giuste.length, dove).toBeGreaterThan(0);
+        for (const g of d.giuste) expect(d.opzioni[g], dove).toBeTruthy();
+      }
+    });
+  }
+});
+
 test('la pagina delle lezioni è divisa per materia, con i tasti in alto', async ({ page }) => {
   const errors = watch(page);
   await page.goto('./');
@@ -67,14 +84,20 @@ test('le schede mostrano cosa contiene la lezione', async ({ page }) => {
   await expect(atomo).toContainText('▶ Video');
   await expect(atomo).toContainText('❓ Quiz');
   await expect(atomo).toContainText('🃏 Flashcard');
-  await expect(page.locator('a.card[data-id="legami"] .contenuti')).not.toContainText('Quiz');
+  await expect(page.locator('a.card[data-id="europa"] .contenuti')).not.toContainText('Quiz');
 });
 
 test('la pagina della lezione torna alla materia e mostra «Dopo il video»', async ({ page }) => {
+  await page.goto('europa/');
+  await expect(page.locator('a.back')).toHaveText('← Geografia');
+  await expect(page.locator('a.back')).toHaveAttribute('href', '../#geografia');
+  await expect(page.locator('.dopo')).toHaveCount(0);
+
+  // Quiz vero: legami/quiz.json
   await page.goto('legami/');
   await expect(page.locator('a.back')).toHaveText('← Scienze');
-  await expect(page.locator('a.back')).toHaveAttribute('href', '../#scienze');
-  await expect(page.locator('.dopo')).toHaveCount(0);
+  await expect(page.locator('.dopo a[data-riquadro="quiz"]')).toContainText('26 domande');
+  await expect(page.locator('.dopo a[data-riquadro="flashcard"]')).toHaveCount(0);
 
   await conQuiz(page);
   await page.goto('atomo/');
