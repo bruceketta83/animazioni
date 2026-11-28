@@ -1,0 +1,252 @@
+{
+ "titolo": "Quiz: viaggio dentro la materia",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "scelta",
+   "testo": "Di che cosa è fatta una goccia d’acqua?",
+   "opzioni": [
+    "Di una sola grande particella",
+    "Di atomi, particelle piccolissime",
+    "Di luce",
+    "Di niente: è vuota"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Tutta la materia, anche una goccia d’acqua, è fatta di atomi."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cosa vuol dire la parola greca «átomos»?",
+   "opzioni": [
+    "Piccolissimo",
+    "Che gira intorno",
+    "Che non può essere diviso",
+    "Pieno di energia"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Per questo nel 1803 John Dalton descrisse l’atomo come una pallina che non si può dividere."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Oggi sappiamo che l’atomo non si può dividere.",
+   "giusta": false,
+   "spiegazione": "Dentro l’atomo ci sono particelle più piccole: le particelle subatomiche."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Abbina ogni particella alla sua carica.",
+   "coppie": [
+    [
+     "Protone",
+     "Carica positiva"
+    ],
+    [
+     "Neutrone",
+     "Nessuna carica"
+    ],
+    [
+     "Elettrone",
+     "Carica negativa"
+    ]
+   ],
+   "spiegazione": "L’elettrone è anche molto più leggero del protone e del neutrone."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Com’è fatto l’atomo?",
+   "testo": "Al centro dell’atomo c’è il ___, fatto di protoni e ___ stretti insieme.",
+   "risposte": [
+    [
+     "nucleo"
+    ],
+    [
+     "neutroni"
+    ]
+   ],
+   "spiegazione": "Intorno al nucleo girano gli elettroni."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Come si chiamano le zone intorno al nucleo dove girano gli elettroni?",
+   "opzioni": [
+    "Orbitali",
+    "Nuclei",
+    "Quark",
+    "Gruppi"
+   ],
+   "giuste": [
+    0
+   ]
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanti quark ci sono in un protone?",
+   "risposta": 3,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Protoni e neutroni sono fatti di quark. Gli elettroni invece non si possono dividere."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Se un atomo fosse grande come la cupola di San Pietro, quanto sarebbe grande il nucleo?",
+   "opzioni": [
+    "Come un’automobile",
+    "Come un pallone",
+    "Come una capocchia di spillo",
+    "Come tutta la cupola"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Il nucleo è piccolissimo: quasi tutto l’atomo è spazio vuoto."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Perché un atomo è neutro?",
+   "opzioni": [
+    "Non ha protoni",
+    "Ha tanti protoni quanti elettroni",
+    "Ha solo neutroni",
+    "Gli elettroni non hanno carica"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Le cariche + e − si bilanciano."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cosa decide di quale elemento è un atomo?",
+   "opzioni": [
+    "Il numero di neutroni",
+    "Il numero di protoni",
+    "Il colore",
+    "La grandezza"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Atomi con lo stesso numero di protoni formano un elemento chimico."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Abbina il numero di protoni all’elemento.",
+   "coppie": [
+    [
+     "2 protoni",
+     "Elio"
+    ],
+    [
+     "79 protoni",
+     "Oro"
+    ],
+    [
+     "118 protoni",
+     "Oganessio"
+    ]
+   ]
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanti elementi chimici conosciamo in tutto?",
+   "risposta": 118,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Alcuni si trovano in natura, gli altri sono stati creati in laboratorio."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "I simboli chimici",
+   "testo": "Il simbolo del ferro è ___ e quello del rame è ___.",
+   "risposte": [
+    [
+     "Fe"
+    ],
+    [
+     "Cu"
+    ]
+   ],
+   "opzioni": [
+    [
+     "F",
+     "Fe",
+     "Fr"
+    ],
+    [
+     "R",
+     "Ra",
+     "Cu"
+    ]
+   ],
+   "spiegazione": "Il simbolo è una lettera maiuscola, a volte seguita da una minuscola. Cu si legge lettera per lettera: «ci-u»."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Carbonio 12 e carbonio 14 sono isotopi. In che cosa sono diversi?",
+   "opzioni": [
+    "Nel numero di protoni",
+    "Nel numero di neutroni",
+    "Nel simbolo",
+    "Nel nome dell’elemento"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Stesso elemento, stessi protoni, ma neutroni diversi."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Il carbonio 14 ha 6 protoni. Quanti neutroni ha?",
+   "risposta": 8,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Numero di massa = protoni + neutroni, quindi 14 − 6 = 8."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "La tavola periodica",
+   "testo": "Nel 1869 il chimico russo ___ mise in ordine gli elementi nella tavola periodica. Le colonne si chiamano ___.",
+   "risposte": [
+    [
+     "Mendeleev",
+     "Mendeleiev",
+     "Mendeleyev"
+    ],
+    [
+     "gruppi"
+    ]
+   ],
+   "opzioni": [
+    null,
+    [
+     "gruppi",
+     "periodi",
+     "nuclei"
+    ]
+   ],
+   "spiegazione": "La tavola ha 18 gruppi (colonne) e 7 periodi (righe). Gli elementi dello stesso gruppo hanno proprietà simili."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Abbina ogni famiglia di elementi alla sua descrizione.",
+   "coppie": [
+    [
+     "Metalli",
+     "Lucenti, conducono calore ed elettricità"
+    ],
+    [
+     "Non metalli",
+     "Opachi, cattivi conduttori"
+    ],
+    [
+     "Semimetalli",
+     "A metà strada, come il silicio dei chip"
+    ]
+   ]
+  }
+ ]
+}

@@ -10,28 +10,28 @@
       "titolo": "L'Europa, penisola di penisole",
       "descrizione": "Confini, penisole e grandi regioni d'Europa.",
       "copertina": "img/europa.webp", "alt": "Il titolo Europe accanto al globo con l'Europa",
-      "durata": "2:00", "lingua": "In inglese", "quiz": false, "flashcard": false
+      "durata": "2:00", "lingua": "In inglese", "quiz": true, "flashcard": false
     },
     {
       "id": "triangoli", "materia": "geometria", "tipo": "video",
       "titolo": "I triangoli",
       "descrizione": "Classificazione per lati e per angoli, costruibilità e criteri di congruenza.",
       "copertina": "img/triangoli.webp", "alt": "Due triangoli con due lati e l'angolo compreso uguali: il criterio LAL",
-      "durata": "1:30", "quiz": false, "flashcard": false
+      "durata": "1:30", "quiz": true, "flashcard": false
     },
     {
       "id": "parallelogramma", "materia": "geometria", "tipo": "film",
       "titolo": "Il parallelogramma",
       "descrizione": "Lati, angoli, diagonali, perimetro e area. Poi rettangolo, rombo e quadrato.",
       "copertina": "img/parallelogramma.webp", "alt": "Un parallelogramma disegnato a inchiostro, con gli angoli di 53° e 127° colorati",
-      "durata": "1:24", "quiz": false, "flashcard": false
+      "durata": "1:24", "quiz": true, "flashcard": false
     },
     {
       "id": "atomo", "materia": "scienze", "tipo": "video",
       "titolo": "Viaggio dentro la materia: l'atomo",
       "descrizione": "Atomi, particelle subatomiche, quark, isotopi e la tavola periodica.",
       "copertina": "img/atomo.webp", "alt": "L'atomo: il nucleo di protoni e neutroni al centro e gli elettroni negli orbitali",
-      "durata": "1:46", "quiz": false, "flashcard": false
+      "durata": "1:46", "quiz": true, "flashcard": false
     },
     {
       "id": "legami", "materia": "scienze", "tipo": "video",
@@ -45,7 +45,7 @@
       "titolo": "La regola dell'ottetto",
       "descrizione": "Costruisci 8 molecole e guarda come gli atomi condividono o cedono elettroni.",
       "copertina": "img/ottetto.webp", "alt": "La molecola d'acqua: l'ossigeno con 8 elettroni e i due idrogeni con 2",
-      "quiz": false, "flashcard": false
+      "quiz": true, "flashcard": false
     }
   ]
 }

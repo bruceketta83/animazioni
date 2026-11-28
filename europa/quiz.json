@@ -1,0 +1,156 @@
+{
+ "titolo": "Quiz: Europe, a peninsula of peninsulas",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "scelta",
+   "testo": "Europe is the western peninsula of which supercontinent?",
+   "opzioni": [
+    "Africa",
+    "Eurasia",
+    "America",
+    "Oceania"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Europe is…",
+   "opzioni": [
+    "the largest continent",
+    "the second smallest continent",
+    "the smallest continent",
+    "an island"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "numero",
+   "testo": "How many countries of Europe are part of the European Union?",
+   "risposta": 27,
+   "tolleranza": 0,
+   "unita": ""
+  },
+  {
+   "tipo": "scelta",
+   "testo": "What is a peninsula?",
+   "opzioni": [
+    "Land surrounded by water on all sides",
+    "Land surrounded by water on three sides",
+    "A very high mountain",
+    "A big lake"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "An island has water on all sides. A peninsula has water on three sides."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Which are European peninsulas? (more than one answer)",
+   "opzioni": [
+    "Iberian",
+    "Arabian",
+    "Scandinavian",
+    "Balkan",
+    "Indochinese",
+    "Jutland"
+   ],
+   "giuste": [
+    0,
+    2,
+    3,
+    5
+   ],
+   "spiegazione": "The five peninsulas are Italian, Iberian, Jutland, Scandinavian and Balkan."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Water borders: match.",
+   "coppie": [
+    [
+     "North",
+     "Arctic Ocean"
+    ],
+    [
+     "West",
+     "Atlantic Ocean"
+    ],
+    [
+     "South",
+     "Mediterranean Sea"
+    ],
+    [
+     "East",
+     "Ural River"
+    ]
+   ]
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Mountain borders",
+   "testo": "The mountain borders are the ___ Mountains in the east and the ___ Mountains in the south.",
+   "risposte": [
+    [
+     "Ural"
+    ],
+    [
+     "Caucasus"
+    ]
+   ],
+   "opzioni": [
+    [
+     "Alps",
+     "Ural",
+     "Andes"
+    ],
+    [
+     "Caucasus",
+     "Pyrenees",
+     "Himalaya"
+    ]
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Europe extends from Iceland in the west to…",
+   "opzioni": [
+    "the Alps",
+    "the Ural Mountains",
+    "Portugal",
+    "the Atlantic Ocean"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "aperta",
+   "testo": "Which archipelago is in the far north of Europe?",
+   "risposte": [
+    "Svalbard",
+    "the Svalbard",
+    "Svalbard archipelago"
+   ]
+  },
+  {
+   "tipo": "vf",
+   "testo": "Greece and Malta are in the south of Europe.",
+   "giusta": true
+  },
+  {
+   "tipo": "ordina",
+   "testo": "Put the four major regions in the order of the video (1 to 4).",
+   "elementi": [
+    "Western Uplands",
+    "North European Lowland",
+    "Central Uplands",
+    "Alpine Mountains"
+   ]
+  }
+ ]
+}
