@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Flashcard</title>
+<meta name="description" content="Flashcard delle lezioni.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../comune/stile.css">
+</head>
+<body>
+<main>
+  <a class="back" id="back" href="../">← Tutte le lezioni</a>
+  <header><h1 id="titolo">Flashcard</h1></header>
+  <!-- Le carte si leggono da <lezione>/flashcard.json: flashcard/?lezione=atomo -->
+  <div id="carte" aria-live="polite"><p class="conta">Caricamento delle carte…</p></div>
+</main>
+<script src="../comune/flashcard.js"></script>
+</body>
+</html>

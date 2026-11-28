@@ -1,0 +1,109 @@
+/* Stile comune: pagina delle lezioni, quiz, flashcard e riquadri «Dopo il video».
+   Stessi colori delle pagine dei video (video.css). */
+:root { --bg: #ece6d8; --card: #f6f1e6; --fg: #1d1a16; --muted: #6b6357; --line: #d6ccb8; --acc: #b02e22; --ok: #2f7d5b; --ko: #b02e22; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #161412; --card: #201d1a; --fg: #eee6d6; --muted: #a39a8a; --line: #34302a; --ok: #6cc497; --ko: #ef8a7e; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #161412; --card: #201d1a; --fg: #eee6d6; --muted: #a39a8a; --line: #34302a; --ok: #6cc497; --ko: #ef8a7e; color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font: 19px/1.45 "Cormorant Garamond", Georgia, serif;
+  padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+}
+main { max-width: 960px; margin: 0 auto; }
+a.back { color: var(--muted); text-decoration: none; font-size: 17px; }
+a.back:hover { text-decoration: underline; }
+header { margin: 14px 0 18px; }
+h1 { font: 600 clamp(28px, 6vw, 42px)/1.1 "Cormorant SC", "Cormorant Garamond", Georgia, serif; letter-spacing: .05em; margin: 0 0 6px; }
+h1::before { content: ""; display: inline-block; width: .5em; height: .5em; background: var(--acc); margin-right: .35em; vertical-align: .08em; }
+header p { margin: 0; color: var(--muted); font-style: italic; }
+button, input, select { font: inherit; color: inherit; }
+
+/* Tasti delle materie: restano in alto mentre si scorre. */
+.materie-nav { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 0; margin-bottom: 8px; background: var(--bg); }
+.materie-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg); text-decoration: none; font-size: 18px; }
+.materie-nav a:hover, .materie-nav a:focus-visible { border-color: var(--colore, var(--acc)); outline: none; }
+.materie-nav .n { color: var(--muted); font-size: 15px; }
+
+/* Sezioni per materia */
+.materia { margin: 18px 0 30px; scroll-margin-top: 64px; }
+.materia h2 { display: flex; align-items: center; gap: 10px; font: 600 28px/1.2 "Cormorant SC", "Cormorant Garamond", Georgia, serif; letter-spacing: .04em; margin: 0 0 14px; padding-bottom: 6px; border-bottom: 3px solid var(--colore, var(--acc)); }
+.materia h2 .n { font: 16px "Cormorant Garamond", Georgia, serif; color: var(--muted); letter-spacing: 0; }
+
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: inherit; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+a.card:hover, a.card:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(0, 0, 0, .15); outline: none; }
+.card img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 446; object-fit: cover; background: #f2ecde; }
+.body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.card h3 { font: 600 24px/1.2 "Cormorant Garamond", Georgia, serif; margin: 0; }
+.card p { margin: 0; color: var(--muted); font-size: 17px; }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.meta span { font-size: 15px; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.contenuti { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 17px; }
+footer { margin-top: 32px; color: var(--muted); font-size: 15px; text-align: center; }
+footer a { color: var(--muted); }
+
+/* Riquadri «Dopo il video» nelle pagine delle lezioni */
+.dopo { margin: 22px 0 8px; }
+.dopo h2 { font: 600 24px/1.2 "Cormorant SC", "Cormorant Garamond", Georgia, serif; letter-spacing: .04em; margin: 0 0 10px; }
+.dopo .righe { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.dopo a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--fg); text-decoration: none; }
+.dopo a:hover, .dopo a:focus-visible { border-color: var(--acc); outline: none; }
+.dopo strong { display: block; font-size: 22px; }
+.dopo span { color: var(--muted); font-size: 16px; }
+
+/* Quiz e flashcard */
+.pannello { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 20px; }
+.avanzamento { height: 6px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 6px 0 14px; }
+.avanzamento div { height: 100%; background: var(--acc); width: 0; transition: width .3s; }
+.conta { color: var(--muted); font-size: 16px; }
+.domanda { font-size: 23px; line-height: 1.35; margin: 4px 0 6px; }
+.istruzione { color: var(--muted); font-style: italic; font-size: 17px; margin: 0 0 12px; }
+.immagine { display: block; max-width: 100%; height: auto; margin: 8px 0 12px; border-radius: 8px; }
+.opzioni { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; border: 0; }
+.opzione { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); cursor: pointer; min-height: 48px; }
+.opzione input { width: 20px; height: 20px; accent-color: var(--acc); flex: none; }
+.opzione.giusta { border-color: var(--ok); box-shadow: inset 4px 0 0 var(--ok); }
+.opzione.sbagliata { border-color: var(--ko); box-shadow: inset 4px 0 0 var(--ko); }
+.completa { font-size: 21px; line-height: 2.1; }
+.completa input, .completa select, .riga select, .numero input, .aperta input { min-height: 40px; padding: 2px 8px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); font-size: 19px; }
+.completa input { width: 9em; }
+.completa .giusta, .riga .giusta, .numero .giusta, .aperta .giusta { border-color: var(--ok); }
+.completa .sbagliata, .riga .sbagliata, .numero .sbagliata, .aperta .sbagliata { border-color: var(--ko); }
+.ordine { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ordine li { display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); min-height: 48px; }
+.ordine li .testo { flex: 1; }
+.ordine li button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); cursor: pointer; }
+.ordine li.giusta { border-color: var(--ok); }
+.ordine li.sbagliata { border-color: var(--ko); }
+.righe-abbina { display: flex; flex-direction: column; gap: 8px; }
+.riga { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: center; }
+.riga select { width: 100%; }
+.numero input, .aperta input { width: 100%; max-width: 360px; }
+.esito { margin-top: 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); }
+.esito.ok { border-color: var(--ok); }
+.esito.ko { border-color: var(--ko); }
+.esito .titolo { font-weight: 700; }
+.esito.ok .titolo { color: var(--ok); }
+.esito.ko .titolo { color: var(--ko); }
+.azioni { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn { min-height: 46px; padding: 8px 18px; border-radius: 10px; border: 1px solid var(--fg); background: transparent; cursor: pointer; font-size: 19px; text-decoration: none; color: var(--fg); display: inline-flex; align-items: center; }
+.btn.primario { background: var(--fg); color: var(--bg); }
+.btn:disabled { opacity: .4; cursor: default; }
+.punteggio { font: 600 48px/1.1 "Cormorant SC", "Cormorant Garamond", Georgia, serif; margin: 6px 0; }
+.errore { color: var(--ko); }
+
+/* Flashcard: la carta si gira */
+.carta { perspective: 1200px; cursor: pointer; margin: 6px 0 10px; }
+.carta .interno { position: relative; min-height: 240px; transition: transform .5s; transform-style: preserve-3d; }
+.carta.girata .interno { transform: rotateY(180deg); }
+.carta .faccia { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; border: 1px solid var(--line); border-radius: 14px; background: var(--bg); backface-visibility: hidden; font-size: 24px; line-height: 1.35; }
+.carta .retro { transform: rotateY(180deg); border-color: var(--acc); }
+.carta .faccia small { position: absolute; top: 10px; left: 14px; color: var(--muted); font-size: 15px; }
+.carta .faccia img { max-width: 100%; max-height: 140px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .avanzamento div { transition: none; }
+  a.card:hover { transform: none; }
+  .carta .interno { transition: none; }
+}
