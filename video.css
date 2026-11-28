@@ -17,3 +17,12 @@ video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; backgro
 p.desc { margin: 12px 2px 8px; font-size: 18px; color: var(--fg); }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; }
 .meta span { font-size: 15px; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+
+/* Riquadri «Dopo il video» (comune/lezione.js) */
+.dopo { margin: 22px 0 8px; }
+.dopo h2 { font: 600 24px/1.2 "Cormorant SC", "Cormorant Garamond", Georgia, serif; letter-spacing: .04em; margin: 0 0 10px; }
+.dopo .righe { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.dopo a { display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; color: var(--fg); text-decoration: none; }
+.dopo a:hover, .dopo a:focus-visible { border-color: var(--acc); outline: none; }
+.dopo strong { display: block; font-size: 22px; }
+.dopo span { color: var(--muted); font-size: 16px; }

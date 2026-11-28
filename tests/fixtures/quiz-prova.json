@@ -1,0 +1,13 @@
+{
+  "titolo": "Quiz di prova",
+  "domande": [
+    { "tipo": "scelta", "testo": "Quale particella ha carica positiva?", "opzioni": ["Elettrone", "Protone", "Neutrone"], "giuste": [1], "spiegazione": "Il protone è positivo." },
+    { "tipo": "scelta", "testo": "Quali particelle stanno nel nucleo?", "opzioni": ["Protoni", "Elettroni", "Neutroni"], "giuste": [0, 2] },
+    { "tipo": "vf", "testo": "L'elettrone è più leggero del protone.", "giusta": true },
+    { "tipo": "completa", "consegna": "Completa.", "testo": "Il nucleo contiene protoni e ___. Gli elettroni girano negli ___.", "risposte": [["neutroni"], ["orbitali", "orbite"]], "opzioni": [null, ["orbitali", "nuclei"]] },
+    { "tipo": "ordina", "testo": "Dal più piccolo al più grande.", "elementi": ["Quark", "Protone", "Nucleo", "Atomo"] },
+    { "tipo": "abbina", "testo": "Abbina.", "coppie": [["Protone", "positivo"], ["Elettrone", "negativo"], ["Neutrone", "neutro"]] },
+    { "tipo": "aperta", "testo": "Chi inventò la tavola periodica?", "risposte": ["Mendeleev", "Mendeleiev"] },
+    { "tipo": "numero", "testo": "Quanti protoni ha il carbonio?", "risposta": 6 }
+  ]
+}

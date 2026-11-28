@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz</title>
+<meta name="description" content="Quiz delle lezioni.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../comune/stile.css">
+</head>
+<body>
+<main>
+  <a class="back" id="back" href="../">← Tutte le lezioni</a>
+  <header><h1 id="titolo">Quiz</h1></header>
+  <!-- Il quiz si legge da <lezione>/quiz.json: quiz/?lezione=atomo -->
+  <div id="quiz" aria-live="polite"><p class="conta">Caricamento del quiz…</p></div>
+</main>
+<script src="../comune/quiz.js"></script>
+</body>
+</html>

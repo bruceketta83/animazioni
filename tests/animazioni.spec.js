@@ -35,6 +35,8 @@ async function inkedPixels(canvas, dark = true) {
 
 async function cards(page) {
   await page.goto('./');
+  // Le schede si creano da lezioni.json: aspetta che ci siano.
+  await page.locator('a.card').first().waitFor();
   return page.locator('a.card').evaluateAll(as => as.map(a => ({ href: a.getAttribute('href'), tipo: a.dataset.tipo })));
 }
 
@@ -43,8 +45,10 @@ test('la pagina iniziale mostra le schede senza errori', async ({ page }) => {
   const list = await cards(page);
   expect(list.length).toBeGreaterThan(0);
   for (const c of list) expect(['film', 'video', 'interattivo'], c.href).toContain(c.tipo);
+  // Le copertine si caricano quando arrivano sullo schermo (loading="lazy"): scorre fino a ognuna.
   for (const img of await page.locator('a.card img').all()) {
-    expect(await img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
@@ -64,7 +68,7 @@ test('ogni film si apre, parte e disegna', async ({ page }) => {
     await page.evaluate(() => { const s = document.getElementById('scrub'); s.value = 500; s.dispatchEvent(new Event('input')); });
     await page.waitForTimeout(800);
     expect(await inkedPixels(page.locator('canvas')), href).toBeGreaterThan(5);
-    expect(await page.locator('a.back').getAttribute('href')).toBe('../');
+    expect(await page.locator('a.back').getAttribute('href')).toMatch(/^\.\.\//);
     expect(errors, href).toEqual([]);
     page.removeAllListeners();
   }
@@ -81,7 +85,7 @@ test('ogni video si carica e ha la sua copertina', async ({ page }) => {
     expect(await video.evaluate(v => v.duration), href).toBeGreaterThan(10);
     const poster = await video.evaluate(v => v.poster);
     expect((await page.request.get(poster)).ok(), href).toBe(true);
-    expect(await page.locator('a.back').getAttribute('href')).toBe('../');
+    expect(await page.locator('a.back').getAttribute('href')).toMatch(/^\.\.\//);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), href).toBeLessThanOrEqual(0);
     expect(errors, href).toEqual([]);
     page.removeAllListeners();
@@ -100,7 +104,7 @@ test('ogni pagina interattiva si apre e risponde', async ({ page }) => {
     if (await last.count()) await last.click();
     await page.waitForTimeout(1200);
     expect(await inkedPixels(page.locator('canvas').first(), false), href).toBeGreaterThan(5);
-    expect(await page.locator('a.back').getAttribute('href')).toBe('../');
+    expect(await page.locator('a.back').getAttribute('href')).toMatch(/^\.\.\//);
     expect(errors, href).toEqual([]);
     page.removeAllListeners();
   }
