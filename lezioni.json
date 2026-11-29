@@ -1,6 +1,7 @@
 {
   "materie": [
     { "id": "geografia", "nome": "Geografia", "icona": "🌍", "colore": "#2f7d5b" },
+    { "id": "aritmetica", "nome": "Aritmetica", "icona": "🔢", "colore": "#7a4a9e" },
     { "id": "geometria", "nome": "Geometria", "icona": "📐", "colore": "#2f5d9a" },
     { "id": "scienze", "nome": "Scienze", "icona": "🔬", "colore": "#b02e22" }
   ],
@@ -11,6 +12,55 @@
       "descrizione": "Confini, penisole e grandi regioni d'Europa.",
       "copertina": "img/europa.webp", "alt": "Il titolo Europe accanto al globo con l'Europa",
       "durata": "2:00", "lingua": "In inglese", "quiz": true, "flashcard": false
+    },
+    {
+      "id": "insiemi", "materia": "aritmetica", "tipo": "schema",
+      "titolo": "Gli insiemi",
+      "descrizione": "Tre modi per scrivere un insieme, appartenenza, sottoinsieme, unione, intersezione e differenza.",
+      "copertina": "img/insiemi.webp", "alt": "Lo schema degli insiemi: titolo e legenda dei colori",
+      "quiz": false, "flashcard": false
+    },
+    {
+      "id": "proprieta-operazioni", "materia": "aritmetica", "tipo": "schema",
+      "titolo": "Le proprietà delle operazioni",
+      "descrizione": "Commutativa, associativa, dissociativa, distributiva e invariantiva: dove valgono e a che cosa servono.",
+      "copertina": "img/proprieta-operazioni.webp", "alt": "La tabella delle proprietà per addizione, sottrazione, moltiplicazione e divisione",
+      "quiz": false, "flashcard": false
+    },
+    {
+      "id": "potenze", "materia": "aritmetica", "tipo": "schema",
+      "titolo": "Le proprietà delle potenze",
+      "descrizione": "Base ed esponente, prodotto e quoziente di potenze, potenza di potenza, esponenti 0 e 1.",
+      "copertina": "img/potenze.webp", "alt": "La tabella delle proprietà delle potenze: stessa base e stesso esponente",
+      "quiz": false, "flashcard": false
+    },
+    {
+      "id": "mcd-mcm", "materia": "aritmetica", "tipo": "schema",
+      "titolo": "MCD e mcm",
+      "descrizione": "Scomposizione in fattori primi, criteri di divisibilità, Massimo Comune Divisore e minimo comune multiplo.",
+      "copertina": "img/mcd-mcm.webp", "alt": "La tabella che confronta MCD e mcm",
+      "quiz": false, "flashcard": false
+    },
+    {
+      "id": "segmenti", "materia": "geometria", "tipo": "schema",
+      "titolo": "I segmenti",
+      "descrizione": "Punto, retta, semiretta e segmento; segmenti consecutivi e adiacenti, confronto, somma, punto medio e asse.",
+      "copertina": "img/segmenti.webp", "alt": "Punto, retta, semiretta e segmento disegnati uno accanto all'altro",
+      "quiz": false, "flashcard": false
+    },
+    {
+      "id": "angoli", "materia": "geometria", "tipo": "schema",
+      "titolo": "Gli angoli",
+      "descrizione": "Angoli acuti, retti, ottusi, piatti e giri; complementari, supplementari, esplementari e opposti al vertice.",
+      "copertina": "img/angoli.webp", "alt": "La tabella degli angoli complementari, supplementari ed esplementari",
+      "quiz": false, "flashcard": false
+    },
+    {
+      "id": "operazioni-angoli", "materia": "geometria", "tipo": "schema",
+      "titolo": "Addizione e sottrazione di angoli",
+      "descrizione": "Gradi, primi e secondi: normalizzare un angolo, sommare e sottrarre con il prestito di 60.",
+      "copertina": "img/operazioni-angoli.webp", "alt": "Gradi, primi e secondi: la legenda dello schema",
+      "quiz": false, "flashcard": false
     },
     {
       "id": "triangoli", "materia": "geometria", "tipo": "video",

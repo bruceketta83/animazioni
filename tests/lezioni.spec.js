@@ -33,7 +33,7 @@ test('ogni lezione in lezioni.json ha la sua cartella, la copertina e una materi
     expect(ids.has(l.id), `id doppio: ${l.id}`).toBe(false);
     ids.add(l.id);
     expect(materie, l.id).toContain(l.materia);
-    expect(['video', 'film', 'interattivo'], l.id).toContain(l.tipo);
+    expect(['video', 'film', 'interattivo', 'schema'], l.id).toContain(l.tipo);
     expect(fs.existsSync(path.join(__dirname, '..', l.id, 'index.html')), l.id).toBe(true);
     expect(fs.existsSync(path.join(__dirname, '..', l.copertina)), l.copertina).toBe(true);
     if (l.quiz) expect(fs.existsSync(path.join(__dirname, '..', l.id, 'quiz.json')), `${l.id}/quiz.json`).toBe(true);

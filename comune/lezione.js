@@ -19,7 +19,7 @@
 
   const sez = document.createElement('section');
   sez.className = 'dopo';
-  const titolo = { video: 'Dopo il video', film: 'Dopo il film', interattivo: 'Mettiti alla prova' }[l.tipo] || 'Mettiti alla prova';
+  const titolo = { video: 'Dopo il video', film: 'Dopo il film', interattivo: 'Mettiti alla prova', schema: 'Mettiti alla prova' }[l.tipo] || 'Mettiti alla prova';
   sez.setAttribute('aria-label', titolo);
   const h = document.createElement('h2');
   h.textContent = titolo;

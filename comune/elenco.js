@@ -1,7 +1,7 @@
 /* Pagina delle lezioni: crea le sezioni per materia e le schede da lezioni.json.
    Ordine: le materie come in lezioni.json; dentro ogni materia, le lezioni come in lezioni.json
    (cioè nell'ordine delle lezioni, non per data). */
-const TIPI = { video: '▶ Video', film: '🎞 Film', interattivo: '🧪 Interattivo' };
+const TIPI = { video: '▶ Video', film: '🎞 Film', interattivo: '🧪 Interattivo', schema: '📄 Schema' };
 
 function crea(tag, attr = {}, testo) {
   const e = document.createElement(tag);
