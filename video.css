@@ -18,6 +18,13 @@ p.desc { margin: 12px 2px 8px; font-size: 18px; color: var(--fg); }
 .meta { display: flex; flex-wrap: wrap; gap: 6px; }
 .meta span { font-size: 15px; padding: 1px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
 
+/* Pagine degli schemi: il foglio A4 come immagine, toccandolo si apre grande. */
+a.schema { display: block; max-width: 900px; margin: 0 auto; }
+a.schema img { display: block; width: 100%; height: auto; background: #fff; border-radius: 6px; box-shadow: 0 4px 24px rgba(0, 0, 0, .18); }
+.azioni { display: flex; flex-wrap: wrap; gap: 10px; max-width: 900px; margin: 14px auto 0; }
+.btn { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 10px; color: var(--fg); text-decoration: none; font-size: 18px; }
+.btn:hover, .btn:focus-visible { border-color: var(--acc); outline: none; }
+
 /* Riquadri «Dopo il video» (comune/lezione.js) */
 .dopo { margin: 22px 0 8px; }
 .dopo h2 { font: 600 24px/1.2 "Cormorant SC", "Cormorant Garamond", Georgia, serif; letter-spacing: .04em; margin: 0 0 10px; }

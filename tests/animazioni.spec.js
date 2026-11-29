@@ -1,5 +1,5 @@
 // Pagina iniziale e contenuti: ogni scheda porta a una pagina che si apre e funziona senza errori.
-// Ogni scheda ha data-tipo: "film" (lettore a inchiostro), "video" (file MP4) o "interattivo".
+// Ogni scheda ha data-tipo: "film" (lettore a inchiostro), "video" (file MP4), "interattivo" o "schema" (foglio A4).
 const { test, expect } = require('@playwright/test');
 
 function watch(page) {
@@ -44,7 +44,7 @@ test('la pagina iniziale mostra le schede senza errori', async ({ page }) => {
   const errors = watch(page);
   const list = await cards(page);
   expect(list.length).toBeGreaterThan(0);
-  for (const c of list) expect(['film', 'video', 'interattivo'], c.href).toContain(c.tipo);
+  for (const c of list) expect(['film', 'video', 'interattivo', 'schema'], c.href).toContain(c.tipo);
   // Le copertine si caricano quando arrivano sullo schermo (loading="lazy"): scorre fino a ognuna.
   for (const img of await page.locator('a.card img').all()) {
     await img.scrollIntoViewIfNeeded();
@@ -104,6 +104,23 @@ test('ogni pagina interattiva si apre e risponde', async ({ page }) => {
     if (await last.count()) await last.click();
     await page.waitForTimeout(1200);
     expect(await inkedPixels(page.locator('canvas').first(), false), href).toBeGreaterThan(5);
+    expect(await page.locator('a.back').getAttribute('href')).toMatch(/^\.\.\//);
+    expect(errors, href).toEqual([]);
+    page.removeAllListeners();
+  }
+});
+
+test('ogni schema mostra il foglio e il PDF da scaricare', async ({ page }) => {
+  for (const { href } of (await cards(page)).filter(c => c.tipo === 'schema')) {
+    const errors = watch(page);
+    await page.goto(href);
+    const img = page.locator('a.schema img');
+    await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth > 1000), { message: href }).toBe(true);
+    // Il foglio A4 si vede tutto in larghezza, senza scorrimento orizzontale.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), href).toBeLessThanOrEqual(0);
+    const pdf = await page.request.get(new URL('schema.pdf', page.url()).href);
+    expect(pdf.ok(), href).toBe(true);
+    expect((await pdf.body()).subarray(0, 4).toString(), href).toBe('%PDF');
     expect(await page.locator('a.back').getAttribute('href')).toMatch(/^\.\.\//);
     expect(errors, href).toEqual([]);
     page.removeAllListeners();

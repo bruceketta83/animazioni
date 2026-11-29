@@ -15,6 +15,13 @@ Il repo si chiama ancora `animazioni`, così gli indirizzi già condivisi restan
 | Lezione | Materia | Cartella | Tipo | Durata |
 | :--- | :--- | :--- | :--- | :--- |
 | L'Europa, penisola di penisole (in inglese) | Geografia | [`europa/`](europa/) | video | 2:00 |
+| Gli insiemi | Aritmetica | [`insiemi/`](insiemi/) | schema | – |
+| Le proprietà delle operazioni | Aritmetica | [`proprieta-operazioni/`](proprieta-operazioni/) | schema | – |
+| Le proprietà delle potenze | Aritmetica | [`potenze/`](potenze/) | schema | – |
+| MCD e mcm | Aritmetica | [`mcd-mcm/`](mcd-mcm/) | schema | – |
+| I segmenti | Geometria | [`segmenti/`](segmenti/) | schema | – |
+| Gli angoli | Geometria | [`angoli/`](angoli/) | schema | – |
+| Addizione e sottrazione di angoli | Geometria | [`operazioni-angoli/`](operazioni-angoli/) | schema | – |
 | I triangoli | Geometria | [`triangoli/`](triangoli/) | video | 1:30 |
 | Il parallelogramma | Geometria | [`parallelogramma/`](parallelogramma/) | film | 1:24 |
 | Viaggio dentro la materia: l'atomo | Scienze | [`atomo/`](atomo/) | video | 1:46 |
@@ -27,6 +34,7 @@ Il repo si chiama ancora `animazioni`, così gli indirizzi già condivisi restan
 2. Metti la pagina:
    - **video**: copia `atomo/index.html` e cambia titolo e testi. Prepara il video senza ricodificarlo: `ffmpeg -i originale.mp4 -c copy -movflags +faststart trapezio/video.mp4`. Copertina del lettore: `ffmpeg -ss 30 -i trapezio/video.mp4 -frames:v 1 trapezio/poster.webp`. Ogni video sotto i 50 MB.
    - **film**: tieni il lettore con gli stessi `id` (`#big`, `#pp`, `#scrub`, `#tc`, `#err`), come `parallelogramma/`.
+   - **schema** (foglio A4 in PDF): copia `potenze/index.html` e cambia titolo e testi. Metti il PDF come `schema.pdf` e crea l'immagine: `pdftoppm -r 200 -png -singlefile schema.pdf s` e poi converti `s.png` in `schema.webp`. Nella pagina, `width` e `height` dell'immagine sono quelli del file.
    - **interattivo**: niente file da altri siti (CDN, Google Fonts). Se usa Tailwind, genera il CSS una volta e mettilo nella pagina, come `ottetto/`.
 3. Crea la copertina `img/trapezio.webp` (720 × 446).
 4. Aggiungi la lezione in `lezioni.json`, nella posizione giusta: dentro ogni materia, le lezioni compaiono nell'ordine del file (l'ordine delle lezioni, non la data).
