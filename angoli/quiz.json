@@ -1,0 +1,151 @@
+{
+ "titolo": "Quiz: gli angoli",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "abbina",
+   "testo": "Abbina il tipo di angolo alla sua ampiezza.",
+   "coppie": [
+    [
+     "Acuto",
+     "Meno di 90°"
+    ],
+    [
+     "Retto",
+     "Esattamente 90°"
+    ],
+    [
+     "Ottuso",
+     "Fra 90° e 180°"
+    ],
+    [
+     "Piatto",
+     "Esattamente 180°"
+    ],
+    [
+     "Giro",
+     "Esattamente 360°"
+    ]
+   ]
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Due angoli insieme: abbina.",
+   "coppie": [
+    [
+     "Complementari",
+     "Fanno 90°"
+    ],
+    [
+     "Supplementari",
+     "Fanno 180°"
+    ],
+    [
+     "Esplementari",
+     "Fanno 360°"
+    ]
+   ],
+   "spiegazione": "Complementari ha la C di Corto: il totale più piccolo."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un angolo misura 35°. Quanto misura il suo complementare?",
+   "risposta": 55,
+   "tolleranza": 0,
+   "unita": "°",
+   "spiegazione": "90° − 35° = 55°."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un angolo misura 120°. Quanto misura il suo supplementare?",
+   "risposta": 60,
+   "tolleranza": 0,
+   "unita": "°",
+   "spiegazione": "180° − 120° = 60°."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un angolo misura 100°. Quanto misura il suo esplementare?",
+   "risposta": 260,
+   "tolleranza": 0,
+   "unita": "°",
+   "spiegazione": "360° − 100° = 260°."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Un angolo ottuso ha il complementare.",
+   "giusta": false,
+   "spiegazione": "È già più grande di 90°: ha il supplementare, non il complementare."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Se allungo i lati di un angolo, la sua ampiezza aumenta.",
+   "giusta": false,
+   "spiegazione": "L’ampiezza non dipende da quanto sono lunghi i lati."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Come sono due angoli opposti al vertice?",
+   "opzioni": [
+    "Sempre uguali",
+    "Sempre complementari",
+    "Sempre supplementari",
+    "Sempre retti"
+   ],
+   "giuste": [
+    0
+   ]
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un angolo misura 47°. Quanto misura il suo opposto al vertice?",
+   "risposta": 47,
+   "tolleranza": 0,
+   "unita": "°"
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Due angoli adiacenti sono sempre…",
+   "opzioni": [
+    "complementari",
+    "supplementari",
+    "uguali",
+    "esplementari"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Gli altri due lati formano una retta, cioè un angolo piatto di 180°."
+  },
+  {
+   "tipo": "aperta",
+   "testo": "Come si chiama il punto dove si incontrano i due lati di un angolo?",
+   "risposte": [
+    "vertice",
+    "il vertice"
+   ]
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Come si misura",
+   "testo": "Si misura con il ___. 1° = ___ primi.",
+   "risposte": [
+    [
+     "goniometro"
+    ],
+    [
+     "60"
+    ]
+   ],
+   "opzioni": [
+    [
+     "righello",
+     "goniometro",
+     "compasso"
+    ],
+    null
+   ],
+   "spiegazione": "I gradi vanno di 60 in 60, come le ore e i minuti dell’orologio."
+  }
+ ]
+}

@@ -1,0 +1,148 @@
+{
+ "titolo": "Quiz: addizione e sottrazione di angoli",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "scelta",
+   "testo": "Quando un angolo è in forma normale?",
+   "opzioni": [
+    "Quando i gradi sono meno di 90",
+    "Quando primi e secondi sono tutti e due meno di 60",
+    "Quando non ci sono secondi",
+    "Quando i primi sono più di 60"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "vf",
+   "testo": "Per normalizzare un angolo si parte dai gradi.",
+   "giusta": false,
+   "spiegazione": "Si parte sempre dai secondi."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Normalizza 35° 75′ 130″.",
+   "opzioni": [
+    "35° 77′ 10″",
+    "36° 17′ 10″",
+    "36° 15′ 10″",
+    "37° 17′ 10″"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "130″ = 2′ 10″ → 35° 77′ 10″; 77′ = 1° 17′ → 36° 17′ 10″."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "25° 40′ 50″ + 12° 35′ 20″ = ?",
+   "opzioni": [
+    "37° 75′ 70″",
+    "38° 15′ 10″",
+    "38° 16′ 10″",
+    "37° 16′ 10″"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Prima sommo: 37° 75′ 70″. Poi normalizzo: 37° 76′ 10″ e poi 38° 16′ 10″."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Addizione",
+   "testo": "10° 50′ 40″ + 5° 20′ 30″ = ___° ___′ ___″",
+   "risposte": [
+    [
+     "16"
+    ],
+    [
+     "11"
+    ],
+    [
+     "10"
+    ]
+   ],
+   "spiegazione": "Somma: 15° 70′ 70″. Normalizzo: 15° 71′ 10″, poi 16° 11′ 10″."
+  },
+  {
+   "tipo": "ordina",
+   "testo": "Addizione di angoli: metti i passi in ordine.",
+   "elementi": [
+    "Scrivo gli angoli uno sotto l’altro, colonna per colonna",
+    "Sommo ogni colonna da sola, senza riporti",
+    "Normalizzo il risultato"
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Nella sottrazione di angoli, quanto vale il prestito?",
+   "opzioni": [
+    "10",
+    "60",
+    "100",
+    "90"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Il prestito vale sempre 60, non 10."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "50° 20′ 15″ − 23° 45′ 30″ = ?",
+   "opzioni": [
+    "27° 25′ 15″",
+    "26° 34′ 45″",
+    "27° 35′ 45″",
+    "26° 35′ 15″"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Prestiti: 50° 20′ 15″ diventa 49° 79′ 75″. Poi 49 − 23 = 26, 79 − 45 = 34, 75 − 30 = 45."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Sottrazione",
+   "testo": "30° 10′ − 12° 40′ = ___° ___′",
+   "risposte": [
+    [
+     "17"
+    ],
+    [
+     "30"
+    ]
+   ],
+   "spiegazione": "Prestito: 30° 10′ diventa 29° 70′. 29 − 12 = 17, 70 − 40 = 30."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Il complementare",
+   "testo": "90° − 35° 20′ = ___° ___′",
+   "risposte": [
+    [
+     "54"
+    ],
+    [
+     "40"
+    ]
+   ],
+   "spiegazione": "90° diventa 89° 60′. 89 − 35 = 54, 60 − 20 = 40."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Come controllo una sottrazione di angoli?",
+   "opzioni": [
+    "Rifaccio la sottrazione al contrario",
+    "Sommo il risultato all’angolo che ho tolto e devo ritrovare il primo angolo",
+    "Normalizzo il risultato",
+    "Non si può controllare"
+   ],
+   "giuste": [
+    1
+   ]
+  }
+ ]
+}

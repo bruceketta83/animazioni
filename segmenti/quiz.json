@@ -1,0 +1,134 @@
+{
+ "titolo": "Quiz: i segmenti",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "abbina",
+   "testo": "Abbina.",
+   "coppie": [
+    [
+     "Punto",
+     "Non ha né lunghezza né larghezza"
+    ],
+    [
+     "Retta",
+     "Non finisce mai, né di qua né di là"
+    ],
+    [
+     "Semiretta",
+     "Ha un inizio, ma non finisce"
+    ],
+    [
+     "Segmento",
+     "Ha due estremi, si può misurare"
+    ]
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Quale di questi si può misurare?",
+   "opzioni": [
+    "La retta",
+    "La semiretta",
+    "Il segmento",
+    "Tutti e tre"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Solo il segmento ha un inizio e una fine."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Due segmenti hanno un estremo in comune ma non stanno sulla stessa retta. Come si chiamano?",
+   "opzioni": [
+    "Adiacenti",
+    "Consecutivi",
+    "Congruenti",
+    "Paralleli"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "vf",
+   "testo": "I segmenti adiacenti sono anche consecutivi.",
+   "giusta": true,
+   "spiegazione": "In più sono dritti sulla stessa retta e insieme formano un segmento più lungo."
+  },
+  {
+   "tipo": "numero",
+   "testo": "AB = 5 cm e BC = 3 cm sono adiacenti. Quanto misura AC?",
+   "risposta": 8,
+   "tolleranza": 0,
+   "unita": "cm",
+   "spiegazione": "AB + BC = AC."
+  },
+  {
+   "tipo": "numero",
+   "testo": "AC = 12 cm e AB = 7 cm. Quanto misura BC?",
+   "risposta": 5,
+   "tolleranza": 0,
+   "unita": "cm",
+   "spiegazione": "AC − AB = BC: tolgo un pezzo."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanto fa 4 cm + 30 mm, in centimetri?",
+   "risposta": 7,
+   "tolleranza": 0,
+   "unita": "cm",
+   "spiegazione": "Prima uso la stessa unità: 30 mm = 3 cm."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cosa vuol dire AB ≅ CD?",
+   "opzioni": [
+    "AB è più lungo di CD",
+    "AB e CD sono congruenti: stessa lunghezza",
+    "AB e CD sono paralleli",
+    "AB e CD sono consecutivi"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Il trattino sotto il simbolo vuol dire «stessa forma e stessa misura»."
+  },
+  {
+   "tipo": "numero",
+   "testo": "AB = 10 cm e M è il punto medio. Quanto misura AM?",
+   "risposta": 5,
+   "tolleranza": 0,
+   "unita": "cm",
+   "spiegazione": "Il punto medio taglia il segmento in due parti uguali."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cos’è l’asse di un segmento?",
+   "opzioni": [
+    "Un altro segmento uguale",
+    "La retta che passa per il punto medio formando un angolo retto",
+    "Uno dei due estremi",
+    "La retta che contiene il segmento"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cos’è la distanza fra due punti?",
+   "opzioni": [
+    "Una retta",
+    "Il segmento che li unisce",
+    "Una semiretta",
+    "Un angolo"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "È la strada più corta."
+  }
+ ]
+}

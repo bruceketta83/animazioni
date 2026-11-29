@@ -1,0 +1,154 @@
+{
+ "titolo": "Quiz: le proprietà delle operazioni",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "abbina",
+   "testo": "Abbina ogni proprietà al suo esempio.",
+   "coppie": [
+    [
+     "Commutativa",
+     "7 + 3 = 3 + 7"
+    ],
+    [
+     "Associativa",
+     "25 + 7 + 3 = 25 + (7 + 3)"
+    ],
+    [
+     "Dissociativa",
+     "8 + 7 = 8 + (2 + 5)"
+    ],
+    [
+     "Distributiva",
+     "6 × 12 = (6 × 10) + (6 × 2)"
+    ],
+    [
+     "Invariantiva",
+     "63 − 28 = 65 − 30"
+    ]
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Con quali operazioni vale la proprietà commutativa? (più risposte giuste)",
+   "opzioni": [
+    "Addizione",
+    "Sottrazione",
+    "Moltiplicazione",
+    "Divisione"
+   ],
+   "giuste": [
+    0,
+    2
+   ],
+   "spiegazione": "Con − e ÷ non vale: 7 − 3 fa 4, ma 3 − 7 non fa 4."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Con quali operazioni vale la proprietà invariantiva? (più risposte giuste)",
+   "opzioni": [
+    "Addizione",
+    "Sottrazione",
+    "Moltiplicazione",
+    "Divisione"
+   ],
+   "giuste": [
+    1,
+    3
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Con quali operazioni vale la proprietà distributiva? (più risposte giuste)",
+   "opzioni": [
+    "Addizione",
+    "Sottrazione",
+    "Moltiplicazione",
+    "Divisione"
+   ],
+   "giuste": [
+    2,
+    3
+   ],
+   "spiegazione": "Nella divisione posso spezzare solo il primo numero."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Calcola con la distributiva: 6 × 12 = (6 × 10) + (6 × 2) = ?",
+   "risposta": 72,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "60 + 12 = 72."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Proprietà invariantiva",
+   "testo": "63 − 28 = (63 + 2) − (28 + ___) = ___",
+   "risposte": [
+    [
+     "2"
+    ],
+    [
+     "35"
+    ]
+   ],
+   "spiegazione": "Nella sottrazione aggiungo lo stesso numero a tutti e due: 65 − 30 = 35."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Calcola con l’invariantiva: 150 ÷ 50 = (150 ÷ 10) ÷ (50 ÷ 10) = ?",
+   "risposta": 3,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "15 ÷ 5 = 3."
+  },
+  {
+   "tipo": "vf",
+   "testo": "(40 + 8) ÷ 4 = (40 ÷ 4) + (8 ÷ 4)",
+   "giusta": true,
+   "spiegazione": "10 + 2 = 12, come 48 ÷ 4."
+  },
+  {
+   "tipo": "vf",
+   "testo": "48 ÷ (4 + 2) = (48 ÷ 4) + (48 ÷ 2)",
+   "giusta": false,
+   "spiegazione": "Nella divisione posso spezzare solo il primo numero: 48 ÷ 6 = 8, mentre 12 + 24 = 36."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Per fare 2 + 58 a mente penso 58 + 2. Quale proprietà uso?",
+   "opzioni": [
+    "Commutativa",
+    "Associativa",
+    "Invariantiva",
+    "Distributiva"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "Cambio l’ordine dei numeri e parto dal più comodo."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanto fa 9 × 0?",
+   "risposta": 0,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "× 0 azzera tutto."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Quanto fa 9 ÷ 0?",
+   "opzioni": [
+    "0",
+    "9",
+    "1",
+    "Non si può fare"
+   ],
+   "giuste": [
+    3
+   ],
+   "spiegazione": "Dividere per 0 non si può fare mai."
+  }
+ ]
+}
