@@ -1,0 +1,170 @@
+{
+ "titolo": "Quiz: gli insiemi",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "scelta",
+   "testo": "Quale di questi è un insieme?",
+   "opzioni": [
+    "Le vocali dell’alfabeto italiano",
+    "I film belli",
+    "I ragazzi simpatici",
+    "I numeri grandi"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "Un insieme si riconosce senza dubbi. «Belli», «simpatici» e «grandi» dipendono da chi giudica."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Abbina il modo di scrivere all’esempio.",
+   "coppie": [
+    [
+     "Per elencazione",
+     "A = {1, 3, 5, 7, 9}"
+    ],
+    [
+     "Per caratteristica",
+     "A = {x tali che x è dispari e x < 10}"
+    ],
+    [
+     "Con il diagramma",
+     "I pallini dentro una linea chiusa"
+    ]
+   ],
+   "spiegazione": "Cambia il modo di scriverlo, non l’insieme."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Appartiene o no?",
+   "testo": "A = {1, 3, 5, 7, 9}. Allora 3 ___ A e 4 ___ A.",
+   "risposte": [
+    [
+     "∈"
+    ],
+    [
+     "∉"
+    ]
+   ],
+   "opzioni": [
+    [
+     "∈",
+     "∉",
+     "⊂"
+    ],
+    [
+     "∈",
+     "∉",
+     "⊂"
+    ]
+   ],
+   "spiegazione": "La sbarra sopra un simbolo vuol dire sempre «no», come in ≠."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "A = {1, 2, 5, 7} e B = {5, 7}. Che cosa è vero?",
+   "opzioni": [
+    "A ⊂ B",
+    "B ⊂ A",
+    "A = B",
+    "A e B sono disgiunti"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Tutti gli elementi di B stanno in A. Il simbolo si apre verso l’insieme più grande."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "A = {1, 2, 3} e B = {3, 4}. Quanto fa A ∪ B?",
+   "opzioni": [
+    "{3}",
+    "{1, 2, 3, 3, 4}",
+    "{1, 2, 3, 4}",
+    "{1, 2}"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Nell’unione metto tutti gli elementi. Il 3 lo scrivo una volta sola."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "A = {1, 2, 3} e B = {3, 4}. Quanto fa A ∩ B?",
+   "opzioni": [
+    "{3}",
+    "{1, 2, 3, 4}",
+    "{1, 2}",
+    "∅"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "Nell’intersezione tengo solo gli elementi che stanno in tutti e due."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "A = {1, 2, 3} e B = {3, 4}. Quanto fa A − B?",
+   "opzioni": [
+    "{4}",
+    "{1, 2}",
+    "{3}",
+    "{1, 2, 4}"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Parto da A e tolgo gli elementi che stanno anche in B: tolgo il 3."
+  },
+  {
+   "tipo": "vf",
+   "testo": "A − B e B − A danno sempre lo stesso risultato.",
+   "giusta": false,
+   "spiegazione": "Nella differenza l’ordine conta: con A = {1, 2, 3} e B = {3, 4}, A − B = {1, 2} e B − A = {4}."
+  },
+  {
+   "tipo": "numero",
+   "testo": "A = {1, 2, 3, 4} e B = {3, 4, 5}. Quanti elementi ha A ∪ B?",
+   "risposta": 5,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "A ∪ B = {1, 2, 3, 4, 5}: il 3 e il 4 si scrivono una volta sola."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "A e B non hanno nessun elemento in comune. Quanto fa A ∩ B?",
+   "opzioni": [
+    "A",
+    "B",
+    "∅, l’insieme vuoto",
+    "{0}"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Due insiemi così si chiamano disgiunti."
+  },
+  {
+   "tipo": "vf",
+   "testo": "{1, 2} e {2, 1} sono lo stesso insieme.",
+   "giusta": true,
+   "spiegazione": "Negli insiemi l’ordine non conta."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Come si scrive l’insieme vuoto? (più risposte giuste)",
+   "opzioni": [
+    "∅",
+    "{ }",
+    "{∅}",
+    "{0}"
+   ],
+   "giuste": [
+    0,
+    1
+   ],
+   "spiegazione": "{∅} e {0} non sono vuoti: hanno un elemento dentro."
+  }
+ ]
+}

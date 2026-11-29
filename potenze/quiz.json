@@ -1,0 +1,158 @@
+{
+ "titolo": "Quiz: le proprietà delle potenze",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "completa",
+   "consegna": "Come è fatta una potenza",
+   "testo": "In 2⁵ il 2 si chiama ___ e il 5 si chiama ___.",
+   "risposte": [
+    [
+     "base"
+    ],
+    [
+     "esponente"
+    ]
+   ],
+   "opzioni": [
+    [
+     "base",
+     "esponente"
+    ],
+    [
+     "base",
+     "esponente"
+    ]
+   ],
+   "spiegazione": "La base è il numero che si ripete, l’esponente dice quante volte."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanto fa 2⁵?",
+   "risposta": 32,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "2 × 2 × 2 × 2 × 2 = 32."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "2³ × 2⁴ = ?",
+   "opzioni": [
+    "2⁷",
+    "2¹²",
+    "4⁷",
+    "2¹"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "Stessa base: sommo gli esponenti, 3 + 4 = 7."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "5⁶ ÷ 5² = ?",
+   "opzioni": [
+    "5³",
+    "5⁸",
+    "5⁴",
+    "1⁴"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Stessa base: sottraggo gli esponenti, 6 − 2 = 4."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "2³ × 5³ = ?",
+   "opzioni": [
+    "7³",
+    "10³",
+    "10⁶",
+    "7⁶"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Stesso esponente: moltiplico le basi, 2 × 5 = 10. 10³ = 1000."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanto fa 12² ÷ 4²?",
+   "risposta": 9,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Stesso esponente: divido le basi, (12 ÷ 4)² = 3² = 9."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "(3²)⁴ = ?",
+   "opzioni": [
+    "3⁶",
+    "3⁸",
+    "9⁴",
+    "3²⁴"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Potenza di potenza: moltiplico gli esponenti, 2 × 4 = 8. Qui si moltiplica, non si somma."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Esponenti 1 e 0: abbina.",
+   "coppie": [
+    [
+     "7¹",
+     "7"
+    ],
+    [
+     "7⁰",
+     "1"
+    ],
+    [
+     "0⁹",
+     "0"
+    ],
+    [
+     "0⁰",
+     "Non ha significato"
+    ]
+   ]
+  },
+  {
+   "tipo": "vf",
+   "testo": "2³ + 2⁴ = 2⁷",
+   "giusta": false,
+   "spiegazione": "Con + e − non c’è scorciatoia: 8 + 16 = 24, mentre 2⁷ = 128."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanto fa 2³ + 2⁴?",
+   "risposta": 24,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "8 + 16 = 24: calcolo le due potenze e sommo."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Con quali operazioni fra potenze valgono le proprietà? (più risposte giuste)",
+   "opzioni": [
+    "×",
+    "÷",
+    "+",
+    "−"
+   ],
+   "giuste": [
+    0,
+    1
+   ]
+  },
+  {
+   "tipo": "vf",
+   "testo": "2³ × 5⁴ si può scrivere come una sola potenza con le proprietà.",
+   "giusta": false,
+   "spiegazione": "Basi diverse ed esponenti diversi: calcolo le due potenze e le moltiplico."
+  }
+ ]
+}

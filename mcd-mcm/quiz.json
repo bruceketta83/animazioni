@@ -1,0 +1,165 @@
+{
+ "titolo": "Quiz: MCD e mcm",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "scelta",
+   "testo": "Come si scompone 36 in fattori primi?",
+   "opzioni": [
+    "2² × 3²",
+    "2 × 18",
+    "4 × 9",
+    "2³ × 3"
+   ],
+   "giuste": [
+    0
+   ],
+   "spiegazione": "36 : 2 = 18, 18 : 2 = 9, 9 : 3 = 3, 3 : 3 = 1."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Come si scompone 60 in fattori primi?",
+   "opzioni": [
+    "2² × 15",
+    "2² × 3 × 5",
+    "2 × 3 × 10",
+    "2³ × 5"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Il MCD",
+   "testo": "Per il MCD prendo solo i fattori ___ con l’esponente più ___.",
+   "risposte": [
+    [
+     "comuni"
+    ],
+    [
+     "piccolo"
+    ]
+   ],
+   "opzioni": [
+    [
+     "comuni",
+     "non comuni"
+    ],
+    [
+     "piccolo",
+     "grande"
+    ]
+   ]
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Il mcm",
+   "testo": "Per il mcm prendo ___ i fattori con l’esponente più ___.",
+   "risposte": [
+    [
+     "tutti"
+    ],
+    [
+     "grande"
+    ]
+   ],
+   "opzioni": [
+    [
+     "solo alcuni",
+     "tutti"
+    ],
+    [
+     "piccolo",
+     "grande"
+    ]
+   ],
+   "spiegazione": "Attenzione: il MASSIMO usa l’esponente più piccolo, il minimo il più grande."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanto fa il MCD di 36 e 60?",
+   "risposta": 12,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Comuni 2 e 3, esponente più piccolo: 2² × 3 = 12."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Quanto fa il mcm di 36 e 60?",
+   "risposta": 180,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Tutti i fattori, esponente più grande: 2² × 3² × 5 = 180."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Criteri di divisibilità: abbina.",
+   "coppie": [
+    [
+     "Per 2",
+     "Finisce con 0, 2, 4, 6, 8"
+    ],
+    [
+     "Per 3",
+     "La somma delle cifre si divide per 3"
+    ],
+    [
+     "Per 5",
+     "Finisce con 0 o 5"
+    ],
+    [
+     "Per 10",
+     "Finisce con 0"
+    ]
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Per quali numeri si divide 36? (più risposte giuste)",
+   "opzioni": [
+    "2",
+    "3",
+    "5",
+    "9",
+    "10"
+   ],
+   "giuste": [
+    0,
+    1,
+    3
+   ],
+   "spiegazione": "36 è pari; 3 + 6 = 9, quindi si divide per 3 e per 9; non finisce con 0 o 5."
+  },
+  {
+   "tipo": "numero",
+   "testo": "5 e 20: quanto fa il mcm?",
+   "risposta": 20,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Se uno è multiplo dell’altro, il mcm è il più grande e il MCD è il più piccolo."
+  },
+  {
+   "tipo": "numero",
+   "testo": "4 e 9: quanto fa il MCD?",
+   "risposta": 1,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "Non hanno fattori in comune: sono primi tra loro."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Il MCD può essere più grande dei numeri di partenza.",
+   "giusta": false,
+   "spiegazione": "Il MCD non è mai più grande dei numeri di partenza; il mcm non è mai più piccolo."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Il MCD di due numeri è 6 e il mcm è 36. Uno dei due è 12. Qual è l’altro?",
+   "risposta": 18,
+   "tolleranza": 0,
+   "unita": "",
+   "spiegazione": "MCD × mcm = prodotto dei due numeri: 6 × 36 = 216, e 216 ÷ 12 = 18."
+  }
+ ]
+}
