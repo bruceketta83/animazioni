@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Il parallelogramma — film a inchiostro</title>
+<title>I quadrilateri</title>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <style>
 :root{--bg:#ece6d8;--fg:#1d1a16;--muted:#6b6357;--bar:#e1d9c7;--acc:#b02e22;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -28,13 +28,35 @@ a.back:hover{text-decoration:underline}
 .dopo .righe{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .dopo a{display:block;padding:14px 16px;border:1px solid var(--bar);border-radius:12px;color:var(--fg);text-decoration:none}
 .dopo a:hover,.dopo a:focus-visible{border-color:var(--acc,currentColor);outline:none}.dopo strong{display:block;font-size:22px}.dopo span{color:var(--muted);font-size:16px}
+.capitoli{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.cap{font:600 18px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--fg);background:none;border:1px solid var(--bar);border-radius:999px;padding:8px 16px;cursor:pointer}
+.cap span{color:var(--muted);font-weight:500;margin-left:6px}
+.cap[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}.cap[aria-pressed="true"] span{color:#fbe3df}
+.materiali{margin:24px 0 8px}.materiali h2{font:600 24px/1.2 "Cormorant SC","Cormorant Garamond",Georgia,serif;letter-spacing:.04em;margin:0 0 10px}
+.pdfs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.pdf{display:block;border:1px solid var(--bar);border-radius:12px;overflow:hidden;color:var(--fg);text-decoration:none}
+.pdf:hover,.pdf:focus-visible{border-color:var(--acc);outline:none}
+.pdf img{display:block;width:100%;height:auto;background:#fff;border-bottom:1px solid var(--bar)}
+.pdf strong{display:block;font-size:22px;padding:10px 14px 0}.pdf span{display:block;color:var(--muted);font-size:16px;padding:2px 14px 12px}
 </style></head><body><main>
 <a class="back" href="../">← Tutte le lezioni</a>
-<h1>Il parallelogramma</h1>
+<h1>I quadrilateri</h1>
+<div class="capitoli" role="group" aria-label="Scegli il film">
+<button class="cap" data-film="0" aria-pressed="true">1 · I quadrilateri<span>0:46</span></button>
+<button class="cap" data-film="1" aria-pressed="false">2 · Il parallelogramma<span>1:24</span></button>
+</div>
 <div id="stage"><canvas id="c" width="1280" height="720"></canvas><button id="big" aria-label="Riproduci">▶</button></div>
 <div class="bar"><button id="pp" aria-label="Riproduci">▶</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Posizione"><span id="tc">0:00</span><button id="snd" aria-label="Audio">🔊</button><button id="fs" aria-label="Schermo intero">⛶</button></div>
-<p class="note">Film di 84 s per la scuola media. Stile “Chinese Ink Wash” della libreria <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> di Lemomo (LemoLab), motore di pennello e carta di riso usato sotto licenza MIT, con colori a pigmento aggiunti.</p>
+<p class="note">Due film per la scuola media: prima i quadrilateri (trapezi e deltoide), poi il parallelogramma con rettangolo, rombo e quadrato. Stile “Chinese Ink Wash” della libreria <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> di Lemomo (LemoLab), motore di pennello e carta di riso usato sotto licenza MIT, con colori a pigmento aggiunti.</p>
 <div id="err">Questo browser non supporta WebGL2: il film non si può mostrare.</div>
+<section class="materiali" aria-label="Ripasso e formule">
+<h2>Ripasso e formule</h2>
+<div class="pdfs">
+<a class="pdf" href="ripasso.pdf"><img src="ripasso.webp" width="640" height="360" alt="Prima pagina del ripasso: i sei quadrilateri disegnati in fila" loading="lazy"><strong>📄 Ripasso</strong><span>19 pagine con figure, esercizi e soluzioni · PDF</span></a>
+<a class="pdf" href="formulario.pdf"><img src="formulario.webp" width="640" height="360" alt="Il formulario: le schede del parallelogramma e del rettangolo" loading="lazy"><strong>📄 Formulario</strong><span>4 pagine A4 da stampare · PDF</span></a>
+</div>
+</section>
+<div id="dopo-qui"></div>
 </main>
 <script src="../comune/lezione.js"></script>
 <script type="module">
@@ -453,17 +475,18 @@ function layerSet(W = 1920, H = 1080) {
   return L;
 }
 
-// ===== Il parallelogramma: scenes, built on the Lemo-Opuscar ink-wash engine =====
+// ===== Shared: canvas, painting helpers, geometry helpers =====
 const PI = Math.PI, HP = PI / 2;
 const WW = 1920, HH = 1080, CW = 1280, CH = 720, RS = CW / WW;
-const DUR = 84;
 const OCHRE = [176, 112, 50], INDIGO = [58, 96, 140], GREEN = [84, 140, 96], VERM = [176, 46, 34];
 const SERIF = '"Cormorant Garamond", "Cormorant", Georgia, serif';
 const SC = '"Cormorant SC", "Cormorant Garamond", Georgia, serif';
 
 const canvas = document.getElementById('c');
 const comp = makeComp(canvas);
-const A = layerSet(CW, CH);
+let A = layerSet(CW, CH);
+const LA = A, LB = layerSet(CW, CH);
+const sm = (t, a, b) => ss(seg(t, a, b));
 
 // ---------- painting helpers ----------
 function edgeStroke(p0, p1, seed, o = {}) {
@@ -599,8 +622,29 @@ function sealPara(x, y, S, am = 1, seed = 5) {
   c.restore();
 }
 
+let AC = null, muted = false; const bufCache = {};
+function ks(freq) {
+  const sr = AC.sampleRate, dur = 3.4, n = Math.floor(sr * dur), Np = Math.max(2, Math.round(sr / freq));
+  const buf = AC.createBuffer(1, n, sr), out = buf.getChannelData(0), ring = new Float32Array(Np);
+  for (let i = 0; i < Np; i++) ring[i] = Math.random() * 2 - 1;
+  let idx = 0; const damp = .9965;
+  for (let i = 0; i < n; i++) { const nx = (idx + 1) % Np; const v = (ring[idx] + ring[nx]) * .5 * damp; out[i] = ring[idx]; ring[idx] = v; idx = nx; }
+  const fo = sr * .4; for (let i = 0; i < n; i++) out[i] *= Math.min(1, (n - i) / fo) * Math.min(1, i / 40);
+  return buf;
+}
+function pluck(f, g) {
+  if (!AC || muted) return;
+  const key = f.toFixed(2), b = bufCache[key] || (bufCache[key] = ks(f));
+  const s = AC.createBufferSource(); s.buffer = b;
+  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(3600, f * 7);
+  const gn = AC.createGain(); gn.gain.value = g * 1.3;
+  s.connect(lp).connect(gn).connect(AC.destination); s.start();
+}
+
+// ===== Film 2: Il parallelogramma =====
+const FILM_P = (() => {
+const DUR = 84;
 // ---------- timeline ----------
-const sm = (t, a, b) => ss(seg(t, a, b));
 const TH0 = Math.atan2(4, 3), D2R = PI / 180;
 const MB = monotone([[0, 6], [61.5, 6], [63.5, 6], [66, 6], [68, 5], [70.5, 5], [72.5, 4.5], [76.3, 4.5], [78.5, 6], [84, 6]]);
 const MS = monotone([[0, 5], [61.5, 5], [63.5, 4], [66, 4], [68, 5], [70.5, 5], [72.5, 4.5], [76.3, 4.5], [78.5, 5], [84, 5]]);
@@ -774,28 +818,197 @@ ev(57.5, N.A2, .25); ev(61.6, N.D3, .18); ev(63.5, N.A3, .14); ev(68, N.B3, .14)
 ev(76.3, N.A2, .25); ev(78.8, N.D2, .35); ev(79.4, N.A3, .12); ev(80, N.D4, .12); ev(80.6, N.E4, .12);
 ev(81.2, N.D3, .25); ev(81.25, N.A3, .18); ev(81.3, N.D4, .15);
 
-let AC = null, muted = false; const bufCache = {};
-function ks(freq) {
-  const sr = AC.sampleRate, dur = 3.4, n = Math.floor(sr * dur), Np = Math.max(2, Math.round(sr / freq));
-  const buf = AC.createBuffer(1, n, sr), out = buf.getChannelData(0), ring = new Float32Array(Np);
-  for (let i = 0; i < Np; i++) ring[i] = Math.random() * 2 - 1;
-  let idx = 0; const damp = .9965;
-  for (let i = 0; i < n; i++) { const nx = (idx + 1) % Np; const v = (ring[idx] + ring[nx]) * .5 * damp; out[i] = ring[idx]; ring[idx] = v; idx = nx; }
-  const fo = sr * .4; for (let i = 0; i < n; i++) out[i] *= Math.min(1, (n - i) / fo) * Math.min(1, i / 40);
-  return buf;
-}
-function pluck(f, g) {
-  if (!AC || muted) return;
-  const key = f.toFixed(2), b = bufCache[key] || (bufCache[key] = ks(f));
-  const s = AC.createBufferSource(); s.buffer = b;
-  const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(3600, f * 7);
-  const gn = AC.createGain(); gn.gain.value = g * 1.3;
-  s.connect(lp).connect(gn).connect(AC.destination); s.start();
-}
+return { DUR, render, EV, poster: 7.2, titolo: 'Il parallelogramma' };
+})();
 
-// ---------- player ----------
+// ===== Film 1: I quadrilateri =====
+const FILM_Q = (() => {
+  const S = [4.5, 9, 7, 8, 8, 9.5];               // titolo, generico, trapezio, tipi, area, deltoide
+  const T0 = S.reduce((a, d, i) => (a.push(i ? a[i - 1] + S[i - 1] : 0), a), []);
+  const DUR = T0[5] + S[5];
+  const BLOOM = { 2: 1, 4: 1, 5: 1 };              // scenes that open with an ink bloom
+  const Q = { A: [980, 740], B: [1620, 790], C: [1700, 270], D: [1110, 200] };
+  const ext = (p, q, e) => { const dx = q[0] - p[0], dy = q[1] - p[1], m = Math.hypot(dx, dy); return [[p[0] - dx / m * e, p[1] - dy / m * e], [q[0] + dx / m * e, q[1] + dy / m * e]]; };
+  const edge = (p, q, seed, prog = 1, am = 1) => { const [a, b] = ext(p, q, 12); line(a, b, seed, prog, am, { w: 11 }); };
+  const cen = (...P) => [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length];
+  const k = (t, a, b) => sm(t, a, b);
+  const win = (t, a, b, f = .4) => Math.min(sm(t, a, a + f), 1 - sm(t, b - f, b));
+  function chevron(p, q, n, seed, am) {
+    if (am <= 0) return;
+    const ex = q[0] - p[0], ey = q[1] - p[1], L = Math.hypot(ex, ey), ux = ex / L, uy = ey / L, mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
+    for (let i = 0; i < n; i++) {
+      const cx = mx + ux * (i * 20 - (n - 1) * 10), cy = my + uy * (i * 20 - (n - 1) * 10);
+      line([cx - ux * 17 + uy * 15, cy - uy * 17 - ux * 15], [cx, cy], seed + i * 2, 1, am, { w: 4.5, tone: TONE.nong, dry: .3, prof: 'tip' });
+      line([cx - ux * 17 - uy * 15, cy - uy * 17 + ux * 15], [cx, cy], seed + i * 2 + 1, 1, am, { w: 4.5, tone: TONE.nong, dry: .3, prof: 'tip' });
+    }
+  }
+  function sealQuad(x, y, Sz, am = 1, seed = 9) {
+    if (am <= 0) return;
+    const c = A.cc, jit = Sz * .02; c.save(); c.translate(x, y); c.beginPath();
+    for (let i = 0; i < 28; i++) {
+      const t = i / 28 * 4, side = Math.floor(t), u = t - side;
+      let px, py; if (side === 0) { px = u * Sz; py = 0; } else if (side === 1) { px = Sz; py = u * Sz; } else if (side === 2) { px = Sz - u * Sz; py = Sz; } else { px = 0; py = Sz - u * Sz; }
+      px += (vnoise(seed + i * 1.3) - .5) * jit * 2; py += (vnoise(seed + 40 + i * 1.3) - .5) * jit * 2; i ? c.lineTo(px, py) : c.moveTo(px, py);
+    }
+    c.closePath(); c.fillStyle = `rgba(${VERM.join(',')},${clamp(am)})`; c.fill();
+    c.globalCompositeOperation = 'destination-out'; c.strokeStyle = '#000'; c.fillStyle = '#000'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = Sz * .075;
+    const P = pts => { c.beginPath(); pts.forEach(([a, b], i) => { const X = a * Sz, Y = b * Sz; i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.stroke(); };
+    P([[.16, .78], [.82, .84], [.86, .22], [.3, .16], [.16, .78]]); P([[.16, .78], [.86, .22]]);
+    for (let i = 0; i < 50; i++) { const a = vnoise(seed + i * 3.7), b = vnoise(seed + 91 + i * 2.9); c.globalAlpha = .5 + .5 * vnoise(i * 1.1); c.beginPath(); c.arc(a * Sz, b * Sz, Sz * (.004 + .012 * vnoise(i * 5.3)), 0, 7); c.fill(); }
+    c.restore();
+  }
+  const sub = (t, a, b, text) => { if (t >= a && t <= b) inscription(text, 140, 905, Math.min(clamp((t - a) / .35), clamp((b - t) / .4)), 58); };
+  const wet = (str, x, y, size, t, t0, o = {}) => inkText(str, x, y, size, clamp((t - t0) / .45) * (o.am ?? 1), o);
+
+  // ---- the six scenes; each paints into the current layer A at local time t ----
+  const SC = [
+    // 0. Titolo: the brush paints a quadrilateral
+    t => {
+      const E = [[Q.D, Q.A], [Q.A, Q.B], [Q.B, Q.C], [Q.C, Q.D]];
+      wash([Q.A, Q.B, Q.C, Q.D], INDIGO, .26 * k(t, 1.8, 2.8), 7);
+      E.forEach(([p, q], i) => edge(p, q, 11 + i * 7, seg(t, .1 + i * .4, .8 + i * .4)));
+      const a = 1;
+      inkText('I QUADRILATERI', 140, 330, 76, a, { font: `600 76px ${SC_FONT}`, ls: 5 });
+      inkText('in inchiostro e colori', 144, 385, 34, a * .8);
+      sealQuad(140, 425, 66, k(t, 2.2, 2.6));
+    },
+    // 1. Lati, angoli, diagonali; due triangoli fanno 360°
+    t => {
+      const V = [Q.A, Q.B, Q.C, Q.D], E = [[Q.D, Q.A], [Q.A, Q.B], [Q.B, Q.C], [Q.C, Q.D]];
+      const ang = 1 - k(t, 4.4, 4.9);
+      wash(V, INDIGO, .26 * (1 - .6 * k(t, 4.6, 5.2)), 7);
+      wash([Q.A, Q.B, Q.C], OCHRE, .42 * k(t, 4.8, 5.4), 21);
+      wash([Q.A, Q.C, Q.D], GREEN, .38 * k(t, 5.2, 5.8), 22);
+      V.forEach((v, i) => angle(v, V[(i + 1) % 4], V[(i + 3) % 4], 64, i % 2 ? GREEN : OCHRE, 301 + i, seg(t, 1.0 + i * .35, 1.6 + i * .35), ang));
+      line(Q.A, Q.C, 401, seg(t, 2.6, 3.3), 1, { w: 6, tone: TONE.zhong, dry: .4 });
+      dashed(Q.B, Q.D, 402, seg(t, 3.0, 3.7), 1 - k(t, 4.4, 4.9));
+      E.forEach(([p, q], i) => edge(p, q, 11 + i * 7));
+      const c = cen(...V);
+      [['A', Q.A], ['B', Q.B], ['C', Q.C], ['D', Q.D]].forEach(([s, p], i) => {
+        const dx = p[0] - c[0], dy = p[1] - c[1], m = Math.hypot(dx, dy);
+        wet(s, p[0] + dx / m * 44, p[1] + dy / m * 44 + 15, 46, t, .2 + i * .15, { align: 'center', wt: 600 });
+      });
+      const pa = 1 - k(t, 4.4, 4.9);
+      wet('4 lati', 140, 420, 72, t, .6, { wt: 600, am: pa });
+      wet('4 angoli', 140, 510, 72, t, 1.4, { wt: 600, am: pa });
+      wet('2 diagonali', 140, 600, 72, t, 3.0, { wt: 600, am: pa });
+      const c1 = cen(Q.A, Q.B, Q.C), c2 = cen(Q.A, Q.C, Q.D);
+      wet('180°', c1[0], c1[1] + 16, 52, t, 5.4, { align: 'center', wt: 600 });
+      wet('180°', c2[0], c2[1] + 16, 52, t, 5.8, { align: 'center', wt: 600 });
+      wet('180° + 180°', 140, 470, 70, t, 6.3, { wt: 600 });
+      wet('= 360°', 140, 560, 80, t, 6.8, { wt: 600 });
+      sub(t, .4, 4.5, 'Un quadrilatero ha 4 lati, 4 angoli\ne 2 diagonali.');
+      sub(t, 4.8, 9, 'Una diagonale fa due triangoli:\ngli angoli sommano sempre 360°.');
+    },
+    // 2. Il trapezio: due basi parallele
+    t => {
+      const A_ = [900, 740], B_ = [1680, 740], C_ = [1380, 340], D_ = [1000, 340];
+      wash([A_, B_, C_, D_], INDIGO, .26 * k(t, 1.4, 2.1), 31);
+      colorStroke(A_, B_, OCHRE, 501, seg(t, 2.0, 2.6), 1);
+      colorStroke(D_, C_, OCHRE, 502, seg(t, 2.5, 3.0), 1);
+      [[A_, B_], [B_, C_], [C_, D_], [D_, A_]].forEach(([p, q], i) => edge(p, q, 61 + i * 5, seg(t, -.1 + i * .38, .5 + i * .38)));
+      chevron(A_, B_, 2, 520, k(t, 3.0, 3.3)); chevron(D_, C_, 2, 530, k(t, 3.1, 3.4));
+      wet('base maggiore', 1290, 805, 42, t, 3.4, { align: 'center', wt: 600 });
+      wet('base minore', 1190, 300, 42, t, 3.7, { align: 'center', wt: 600 });
+      wet('lato obliquo', 905, 555, 38, t, 4.0, { align: 'right' });
+      wet('lato obliquo', 1585, 555, 38, t, 4.2, { align: 'left' });
+      sub(t, .5, 7, 'Il trapezio ha solo due lati paralleli:\nle basi.');
+    },
+    // 3. Tre tipi di trapezio
+    t => {
+      const k1 = eio(seg(t, 2.4, 3.2)), k2 = eio(seg(t, 5.0, 5.8));
+      const xd = lerp(lerp(1000, 1100, k1), 900, k2), xc = lerp(lerp(1380, 1480, k1), 1280, k2);
+      const A_ = [900, 740], B_ = [1680, 740], C_ = [xc, 340], D_ = [xd, 340];
+      wash([A_, B_, C_, D_], INDIGO, .26, 31);
+      colorStroke(A_, B_, OCHRE, 501, 1, 1); colorStroke(D_, C_, OCHRE, 502, 1, 1);
+      [[A_, B_], [B_, C_], [C_, D_], [D_, A_]].forEach(([p, q], i) => edge(p, q, 61 + i * 5));
+      chevron(A_, B_, 2, 520, 1); chevron(D_, C_, 2, 530, 1);
+      const isoA = win(t, 3.2, 5.0), retA = k(t, 5.8, 6.2);
+      ticks(D_, A_, 1, 540, isoA); ticks(B_, C_, 1, 545, isoA);
+      rightMark(A_, B_, D_, retA, 550, 34); rightMark(D_, C_, A_, retA, 552, 34);
+      const P = [['scaleno', 'lati obliqui diversi', -1, 2.3], ['isoscele', 'lati obliqui uguali', 3.1, 5.0], ['rettangolo', 'due angoli retti', 5.7, 99]];
+      P.forEach(([a, b, t0, t1]) => { const w = win(t, t0, t1); inkText(a, 140, 470, 96, w, { wt: 600 }); inkText(b, 140, 545, 46, w * .9); });
+      sub(t, .4, 2.4, 'Tre tipi di trapezio.');
+    },
+    // 4. L'area del trapezio
+    t => {
+      const A_ = [900, 760], B_ = [1680, 760], C_ = [1485, 467.5], D_ = [1095, 467.5], H = [1485, 760];
+      wash([A_, B_, C_], OCHRE, .42 * k(t, 2.4, 3.0), 41);
+      wash([A_, C_, D_], INDIGO, .34 * k(t, 2.8, 3.4), 42);
+      [[A_, B_], [B_, C_], [C_, D_], [D_, A_]].forEach(([p, q], i) => edge(p, q, 101 + i * 5, seg(t, -.1 + i * .32, .45 + i * .32)));
+      line(A_, C_, 121, seg(t, 1.6, 2.3), 1, { w: 6, tone: TONE.zhong, dry: .4 });
+      dashed(C_, H, 125, seg(t, 3.0, 3.5), 1, TONE.nong, 5);
+      rightMark(H, B_, C_, k(t, 3.3, 3.6), 127);
+      wet('B = 8 cm', 1290, 820, 44, t, 1.0, { align: 'center', wt: 600 });
+      wet('b = 4 cm', 1290, 430, 44, t, 1.3, { align: 'center', wt: 600 });
+      wet('h = 3 cm', 1610, 625, 44, t, 3.6, { wt: 600 });
+      wet('Area = (B + b) × h : 2', 140, 400, 56, t, 3.9, { wt: 600 });
+      wet('= (8 + 4) × 3 : 2', 140, 480, 52, t, 4.8);
+      wet('= 18 cm²', 140, 560, 64, t, 5.6, { wt: 600 });
+      sub(t, .5, 8, 'Una diagonale fa due triangoli\ncon la stessa altezza.');
+    },
+    // 5. Il deltoide, poi il sigillo
+    t => {
+      const T = [1290, 200], L = [1090, 400], Bt = [1290, 800], R = [1490, 400], O = [1290, 400];
+      wash([T, R, Bt, L], INDIGO, .26 * k(t, 1.4, 2.1), 51);
+      colorStroke(T, R, OCHRE, 601, seg(t, 2.0, 2.5), 1); colorStroke(L, T, OCHRE, 602, seg(t, 2.0, 2.5), 1);
+      colorStroke(R, Bt, GREEN, 603, seg(t, 2.5, 3.0), 1); colorStroke(Bt, L, GREEN, 604, seg(t, 2.5, 3.0), 1);
+      [[T, R], [R, Bt], [Bt, L], [L, T]].forEach(([p, q], i) => edge(p, q, 141 + i * 5, seg(t, -.1 + i * .38, .5 + i * .38)));
+      const tk = k(t, 3.0, 3.3);
+      ticks(T, R, 1, 610, tk); ticks(L, T, 1, 612, tk); ticks(R, Bt, 2, 614, tk); ticks(Bt, L, 2, 618, tk);
+      dashed(T, Bt, 621, seg(t, 3.4, 4.0), 1, TONE.nong, 5); dashed(L, R, 622, seg(t, 3.6, 4.1), 1, TONE.nong, 5);
+      rightMark(O, R, Bt, k(t, 3.9, 4.2), 625);
+      wet('D = 6 cm', 1400, 645, 44, t, 4.2, { wt: 600 });
+      wet('d = 4 cm', 1530, 412, 44, t, 4.4, { wt: 600 });
+      wet('Area = D × d : 2', 140, 400, 56, t, 4.8, { wt: 600 });
+      wet('= 6 × 4 : 2 = 12 cm²', 140, 480, 52, t, 5.6);
+      sealQuad(140, 540, 72, k(t, 7.0, 7.4));
+      sub(t, .5, 9.5, 'Il deltoide: lati vicini uguali,\ndiagonali perpendicolari.');
+    },
+  ];
+  const SC_FONT = '"Cormorant SC", "Cormorant Garamond", Georgia, serif';
+
+  function paint(L, i, tl) {
+    A = L; L.clear();
+    const s = 1 + .025 * ss(clamp(tl / S[i]));      // one slow push on every scene
+    L.xf(RS * s, -(s - 1) * 860, -(s - 1) * 360);
+    SC[i](tl);
+    A = LA;
+  }
+  function render(t) {
+    t = clamp(t, 0, DUR - 1e-3);
+    const tq = Math.floor(t * 24) / 24;
+    let i = 0; while (i < 5 && tq >= T0[i + 1]) i++;
+    const tl = tq - T0[i];
+    if (BLOOM[i] && tl < 1) {
+      paint(LA, i - 1, S[i - 1]); paint(LB, i, tl);
+      comp(LA, LB, { paper: [0, 0, RS], paperB: [0, 0, RS], bleed: 4, bleedB: 4, rim: .8, rimB: .8, vig: .22, warm: .5, trans: [860, 350, eio(tl) * 2300, 1] });
+    } else {
+      paint(LA, i, tl);
+      comp(LA, null, { paper: [0, 0, RS], bleed: 4, rim: .8, vig: .22, warm: .5 });
+    }
+  }
+
+  // ---- sound ----
+  const EV = [], ev = (t, f, g = .25) => EV.push([t, f, g]);
+  const N = { D2: 73.42, A2: 110, D3: 146.83, E3: 164.81, Fs3: 185, A3: 220, B3: 246.94, D4: 293.66, E4: 329.63, Fs4: 369.99, A4: 440, B4: 493.88, D5: 587.33, E5: 659.25 };
+  ev(.2, N.D2, .45); [.1, .5, .9, 1.3].forEach((t, i) => ev(t, [N.A3, N.D4, N.E4, N.A4][i], .16)); ev(2.2, N.D5, .1);
+  let b = T0[1];
+  [1.0, 1.35, 1.7, 2.05].forEach((t, i) => ev(b + t, [N.D4, N.E4, N.Fs4, N.A4][i], .12));
+  ev(b + 2.6, N.A3, .15); ev(b + 4.8, N.D3, .18); ev(b + 5.2, N.A3, .14); ev(b + 6.3, N.D4, .14); ev(b + 6.8, N.Fs4, .14);
+  b = T0[2]; ev(b, N.B3, .2); [.4, .8, 1.1].forEach((t, i) => ev(b + t, [N.D4, N.Fs4, N.E4][i], .13)); ev(b + 2.0, N.Fs4, .12); ev(b + 2.5, N.A4, .12);
+  b = T0[3]; ev(b + 2.4, N.D4, .14); ev(b + 3.2, N.A4, .12); ev(b + 5.0, N.E4, .14); ev(b + 5.8, N.B4, .12);
+  b = T0[4]; ev(b, N.A2, .25); ev(b + 1.6, N.A3, .14); ev(b + 2.4, N.E4, .12); ev(b + 2.8, N.Cs4 || 277.18, .12); ev(b + 5.6, N.A4, .16);
+  b = T0[5]; ev(b, N.D3, .22); [.3, .7, 1.1].forEach((t, i) => ev(b + t, [N.Fs4, N.A4, N.B4][i], .12)); ev(b + 5.6, N.D5, .12);
+  ev(b + 7.0, N.D2, .4); ev(b + 7.02, N.A3, .2); ev(b + 7.04, N.D4, .18); ev(b + 7.06, N.Fs4, .15);
+  return { DUR, render, EV, poster: 3.2, titolo: 'I quadrilateri' };
+})();
+
+// ---------- player: one stage, two films ----------
+const FILMS = [FILM_Q, FILM_P];
+let F = FILMS[0], DUR = F.DUR;
 const $ = id => document.getElementById(id);
-let t = 7.2, playing = false, last = 0, lastFrame = -1, scrubbing = false;
+let t = F.poster, playing = false, last = 0, lastFrame = -1, scrubbing = false, started = false;
 const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 function ui() {
   $('pp').textContent = playing ? '❚❚' : '▶';
@@ -811,8 +1024,13 @@ function play() {
   if (t >= DUR - .05 || !started) { t = 0; started = true; }
   playing = true; last = performance.now(); ui();
 }
-let started = false;
 function pause() { playing = false; ui(); }
+function choose(n) {
+  F = FILMS[n]; DUR = F.DUR; t = F.poster; playing = false; started = false; lastFrame = -1;
+  document.querySelectorAll('.cap').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.film === n)));
+  ui();
+}
+document.querySelectorAll('.cap').forEach(b => b.addEventListener('click', () => choose(+b.dataset.film)));
 $('pp').onclick = () => playing ? pause() : play();
 $('big').onclick = play;
 $('snd').onclick = () => { muted = !muted; ui(); };
@@ -824,17 +1042,17 @@ function tick(now) {
   if (playing && !scrubbing) {
     const dt = Math.min(.1, (now - last) / 1000); last = now;
     const t0 = t; t = Math.min(DUR, t + dt);
-    for (const e of EV) if (e[0] > t0 && e[0] <= t) pluck(e[1], e[2]);
+    for (const e of F.EV) if (e[0] > t0 && e[0] <= t) pluck(e[1], e[2]);
     if (t >= DUR) { playing = false; }
   }
   const fi = Math.floor(t * 24);
-  if (fi !== lastFrame) { render(t); lastFrame = fi; }
+  if (fi !== lastFrame) { F.render(t); lastFrame = fi; }
   ui();
   requestAnimationFrame(tick);
 }
 (async () => {
   try { await Promise.race([Promise.all([document.fonts.load(`italic 500 40px "Cormorant Garamond"`), document.fonts.load(`italic 600 40px "Cormorant Garamond"`), document.fonts.load(`600 40px "Cormorant SC"`)]), new Promise(r => setTimeout(r, 2500))]); } catch (e) { }
-  render(t); lastFrame = Math.floor(t * 24); ui(); requestAnimationFrame(tick);
+  F.render(t); lastFrame = Math.floor(t * 24); ui(); requestAnimationFrame(tick);
 })();
 
 } catch (e) { document.getElementById('err').style.display='block'; console.error(e); }

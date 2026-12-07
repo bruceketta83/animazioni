@@ -70,11 +70,11 @@
       "durata": "1:30", "quiz": true, "flashcard": false
     },
     {
-      "id": "parallelogramma", "materia": "geometria", "tipo": "film",
-      "titolo": "Il parallelogramma",
-      "descrizione": "Lati, angoli, diagonali, perimetro e area. Poi rettangolo, rombo e quadrato.",
-      "copertina": "img/parallelogramma.webp", "alt": "Un parallelogramma disegnato a inchiostro, con gli angoli di 53° e 127° colorati",
-      "durata": "1:24", "quiz": true, "flashcard": false
+      "id": "quadrilateri", "materia": "geometria", "tipo": "film",
+      "titolo": "I quadrilateri",
+      "descrizione": "Due film: quadrilateri, trapezi e deltoide; poi parallelogramma, rettangolo, rombo e quadrato. Con ripasso e formulario in PDF.",
+      "copertina": "img/quadrilateri.webp", "alt": "Un quadrilatero disegnato a inchiostro, diviso da una diagonale in due triangoli di 180°",
+      "durata": "0:46 + 1:24", "quiz": true, "flashcard": false
     },
     {
       "id": "atomo", "materia": "scienze", "tipo": "video",
