@@ -1,0 +1,302 @@
+{
+ "titolo": "Quiz: i quadrilateri",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "scelta",
+   "testo": "Quanto fa la somma dei 4 angoli di un quadrilatero?",
+   "opzioni": [
+    "180°",
+    "270°",
+    "360°",
+    "400°"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Una diagonale divide il quadrilatero in due triangoli: 180° + 180° = 360°."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Tre angoli di un quadrilatero misurano 80°, 100° e 70°. Quanto misura il quarto angolo?",
+   "risposta": 110,
+   "tolleranza": 0,
+   "unita": "°",
+   "spiegazione": "80° + 100° + 70° = 250°. Poi 360° − 250° = 110°."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Perimetro e area",
+   "testo": "Il perimetro si misura in ___. L’area si misura in ___.",
+   "risposte": [
+    [
+     "cm"
+    ],
+    [
+     "cm²"
+    ]
+   ],
+   "opzioni": [
+    [
+     "cm",
+     "cm²",
+     "°"
+    ],
+    [
+     "cm",
+     "cm²",
+     "°"
+    ]
+   ],
+   "spiegazione": "Il perimetro è la lunghezza del recinto (cm). L’area conta le piastrelle da 1 cm² che stanno dentro."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Il trapezio ha due coppie di lati paralleli.",
+   "giusta": false,
+   "spiegazione": "Il trapezio ha una sola coppia di lati paralleli: le basi."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "I tre tipi di trapezio: abbina.",
+   "coppie": [
+    [
+     "Scaleno",
+     "lati obliqui diversi"
+    ],
+    [
+     "Isoscele",
+     "lati obliqui uguali"
+    ],
+    [
+     "Rettangolo",
+     "due angoli retti"
+    ]
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Qual è la formula dell’area del trapezio?",
+   "opzioni": [
+    "A = B × b",
+    "A = (B + b) × h : 2",
+    "A = (B + b) × 2",
+    "A = B × h"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Due trapezi uguali formano un parallelogramma con base B + b: la sua area è (B + b) × h, il trapezio ne è la metà."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un trapezio ha B = 8 cm, b = 4 cm e h = 3 cm. Quanto misura l’area?",
+   "risposta": 18,
+   "tolleranza": 0,
+   "unita": "cm²",
+   "spiegazione": "(8 + 4) × 3 : 2 = 12 × 3 : 2 = 36 : 2 = 18 cm²."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un trapezio ha B = 10 cm, b = 4 cm e i lati obliqui di 5 cm ciascuno. Quanto misura il perimetro?",
+   "risposta": 24,
+   "tolleranza": 0,
+   "unita": "cm",
+   "spiegazione": "10 + 4 + 5 + 5 = 24 cm."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Il deltoide è un parallelogramma.",
+   "giusta": false,
+   "spiegazione": "Nel deltoide sono uguali i lati vicini, non i lati opposti: non ha lati paralleli."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un deltoide ha le diagonali D = 6 cm e d = 4 cm. Quanto misura l’area?",
+   "risposta": 12,
+   "tolleranza": 0,
+   "unita": "cm²",
+   "spiegazione": "6 × 4 : 2 = 24 : 2 = 12 cm². Il deltoide è metà del rettangolo 6 × 4."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Come si forma un parallelogramma?",
+   "opzioni": [
+    "Con quattro lati qualsiasi",
+    "Con due coppie di rette parallele che si incrociano",
+    "Con due triangoli equilateri",
+    "Con un cerchio e un quadrato"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "vf",
+   "testo": "Nel parallelogramma i lati opposti sono paralleli e uguali.",
+   "giusta": true
+  },
+  {
+   "tipo": "vf",
+   "testo": "Nel parallelogramma tutti e quattro gli angoli sono uguali.",
+   "giusta": false,
+   "spiegazione": "Sono uguali gli angoli opposti: due acuti e due ottusi. Quattro angoli uguali (retti) ci sono solo nel rettangolo."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un angolo del parallelogramma misura 53°. Quanto misura l’angolo vicino, sullo stesso lato?",
+   "risposta": 127,
+   "tolleranza": 0,
+   "unita": "°",
+   "spiegazione": "Due angoli vicini sommano sempre 180°: 180° − 53° = 127°."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Gli angoli del parallelogramma",
+   "testo": "Due angoli vicini, sullo stesso lato, sommano sempre ___ gradi. Gli angoli opposti sono ___.",
+   "risposte": [
+    [
+     "180"
+    ],
+    [
+     "uguali"
+    ]
+   ],
+   "opzioni": [
+    null,
+    [
+     "uguali",
+     "diversi",
+     "retti"
+    ]
+   ]
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Che cosa fanno le diagonali del parallelogramma?",
+   "opzioni": [
+    "Sono sempre uguali",
+    "Si tagliano a metà nel loro punto d’incontro",
+    "Sono parallele",
+    "Non si incontrano"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "numero",
+   "testo": "I lati di un parallelogramma misurano 6 cm e 5 cm. Quanto misura il perimetro?",
+   "risposta": 22,
+   "tolleranza": 0,
+   "unita": "cm",
+   "spiegazione": "Perimetro = 2 × (6 + 5) = 22 cm."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Com’è l’altezza rispetto alla base?",
+   "opzioni": [
+    "Parallela",
+    "Perpendicolare",
+    "Uguale al lato obliquo",
+    "Sempre uguale alla base"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "numero",
+   "testo": "Base 6 cm, altezza 4 cm. Quanto misura l’area?",
+   "risposta": 24,
+   "tolleranza": 0,
+   "unita": "cm²",
+   "spiegazione": "Area = base × altezza = 6 × 4 = 24 cm²."
+  },
+  {
+   "tipo": "vf",
+   "testo": "L’area del parallelogramma si calcola con base × lato obliquo.",
+   "giusta": false,
+   "spiegazione": "Si usa l’altezza, non il lato obliquo: 6 × 5 = 30 sarebbe sbagliato."
+  },
+  {
+   "tipo": "scelta",
+   "testo": "Perché l’area del parallelogramma è base × altezza?",
+   "opzioni": [
+    "Perché ha 4 lati",
+    "Si taglia un triangolo, si sposta dall’altra parte e si ottiene un rettangolo con la stessa area",
+    "Perché le diagonali si tagliano a metà",
+    "Perché gli angoli vicini fanno 180°"
+   ],
+   "giuste": [
+    1
+   ]
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un parallelogramma ha base 8 cm e altezza 5 cm. Quanto misura l’area?",
+   "risposta": 40,
+   "tolleranza": 0,
+   "unita": "cm²",
+   "spiegazione": "8 × 5 = 40 cm²."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Parallelogrammi speciali: abbina.",
+   "coppie": [
+    [
+     "Rettangolo",
+     "4 angoli retti"
+    ],
+    [
+     "Rombo",
+     "4 lati uguali"
+    ],
+    [
+     "Quadrato",
+     "4 lati uguali e 4 angoli retti"
+    ]
+   ]
+  },
+  {
+   "tipo": "vf",
+   "testo": "Il quadrato è un parallelogramma.",
+   "giusta": true,
+   "spiegazione": "Ha i lati opposti paralleli e uguali: è un rettangolo e anche un rombo."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un rombo ha le diagonali D = 8 cm e d = 6 cm. Quanto misura l’area?",
+   "risposta": 24,
+   "tolleranza": 0,
+   "unita": "cm²",
+   "spiegazione": "8 × 6 : 2 = 48 : 2 = 24 cm²."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un quadrato ha il lato di 6 cm. Quanto misura il perimetro?",
+   "risposta": 24,
+   "tolleranza": 0,
+   "unita": "cm",
+   "spiegazione": "4 × 6 = 24 cm."
+  },
+  {
+   "tipo": "numero",
+   "testo": "Un rettangolo ha l’area di 48 cm² e la base di 8 cm. Quanto misura l’altezza?",
+   "risposta": 6,
+   "tolleranza": 0,
+   "unita": "cm",
+   "spiegazione": "h = A : b = 48 : 8 = 6 cm. Controllo: 8 × 6 = 48."
+  },
+  {
+   "tipo": "ordina",
+   "testo": "Dal più generale al più particolare:",
+   "elementi": [
+    "Quadrilatero",
+    "Parallelogramma",
+    "Rettangolo",
+    "Quadrato"
+   ]
+  }
+ ]
+}

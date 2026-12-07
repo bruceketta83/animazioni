@@ -102,7 +102,7 @@ test('la pagina della lezione torna alla materia e mostra «Dopo il video»', as
   await expect(page.locator('.dopo a[data-riquadro="flashcard"]')).toHaveCount(0);
 
   // Film e pagina interattiva: stessi riquadri, con un titolo adatto.
-  await page.goto('parallelogramma/');
+  await page.goto('quadrilateri/');
   await expect(page.locator('a.back')).toHaveText('← Geometria');
   await expect(page.locator('.dopo h2')).toHaveText('Dopo il film');
   await page.goto('ottetto/');
@@ -213,4 +213,22 @@ test('un quiz che non esiste mostra un messaggio chiaro', async ({ page }) => {
   await expect(page.locator('#quiz')).toContainText('Non riesco a caricare il quiz');
   await page.goto('quiz/?lezione=../../x');
   await expect(page.locator('#quiz')).toContainText('Quiz non trovato');
+});
+
+test('la lezione dei quadrilateri ha due film, il ripasso e il formulario in PDF', async ({ page }) => {
+  const errors = watch(page);
+  await page.goto('quadrilateri/');
+  await expect(page.locator('.cap')).toHaveCount(2);
+  await expect(page.locator('#tc')).toContainText('/ 0:46');
+  await page.click('.cap[data-film="1"]');
+  await expect(page.locator('.cap[data-film="1"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('#tc')).toContainText('/ 1:24');
+  for (const f of ['ripasso.pdf', 'formulario.pdf']) {
+    await expect(page.locator(`a.pdf[href="${f}"]`)).toBeVisible();
+    const r = await page.request.get(new URL(f, page.url()).href);
+    expect(r.ok(), f).toBe(true);
+    expect((await r.body()).subarray(0, 4).toString(), f).toBe('%PDF');
+  }
+  await expect(page.locator('.dopo a[data-riquadro="quiz"]')).toContainText('28 domande');
+  expect(errors).toEqual([]);
 });
