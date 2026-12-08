@@ -27,7 +27,7 @@ Il repo si chiama ancora `animazioni`, così gli indirizzi già condivisi restan
 | Viaggio dentro la materia: l'atomo | Scienze | [`atomo/`](atomo/) | video | 1:46 |
 | Atomi e legami chimici | Scienze | [`legami/`](legami/) | video | 3:00 |
 | La regola dell'ottetto | Scienze | [`ottetto/`](ottetto/) | interattivo | – |
-| I verbi irregolari al presente | Spagnolo | [`verbi-spagnolo/`](verbi-spagnolo/) | interattivo | – |
+| I verbi irregolari al presente | Spagnolo | [`verbi-spagnolo/`](verbi-spagnolo/) | interattivo + schema PDF | – |
 
 ## Come aggiungere una lezione
 
@@ -97,6 +97,7 @@ Ogni carta può avere `"immagine"` (fronte) e `"immagine_retro"`.
 - `fonts/`: Cormorant Garamond e Cormorant SC (SIL Open Font License 1.1), ridotti all'alfabeto latino. Licenza di Plus Jakarta Sans, incorporato in `ottetto/`.
 - `img/`: le copertine.
 - `quadrilateri/`: i due film in un solo lettore, `ripasso.pdf` (presentazione 16:9), `formulario.pdf` (A4) con le loro anteprime `.webp`, e il quiz.
+- `verbi-spagnolo/`: l'allenamento sui verbi e `schema.pdf` (2 pagine A4) con la sua anteprima `schema.webp`.
 - `tests/`: test automatici (Playwright). Controllano `lezioni.json`, la pagina per materia, ogni lezione secondo il suo tipo, il motore dei quiz con tutti i tipi di domanda (quiz di prova in `tests/fixtures/`) e le flashcard.
 
 ## Crediti

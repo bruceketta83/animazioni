@@ -101,7 +101,7 @@
     {
       "id": "verbi-spagnolo", "materia": "spagnolo", "tipo": "interattivo",
       "titolo": "I verbi irregolari al presente",
-      "descrizione": "41 verbi: sombrero (yo hago) e bota (e→ie, o→ue, e→i). Risposta multipla, risposta aperta e interrogazione orale.",
+      "descrizione": "42 verbi: sombrero (yo hago) e bota (e→ie, o→ue, e→i). Risposta multipla, risposta aperta, interrogazione orale e schema in PDF.",
       "copertina": "img/verbi-spagnolo.webp", "alt": "La domanda HACER, Yo: quattro risposte e la giusta, hago, in verde",
       "quiz": false, "flashcard": false
     }
