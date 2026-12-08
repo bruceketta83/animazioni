@@ -110,6 +110,9 @@ test('la pagina della lezione torna alla materia e mostra «Dopo il video»', as
   await expect(page.locator('a.back')).toHaveAttribute('aria-label', 'Scienze');
   await expect(page.locator('a.back')).toHaveText('←');
   await expect(page.locator('#dopo-qui .dopo h2')).toHaveText('Mettiti alla prova');
+  await page.goto('verbi-spagnolo/');
+  await expect(page.locator('a.back')).toHaveText('← Spagnolo');
+  await expect(page.locator('a.back')).toHaveAttribute('href', '../#spagnolo');
 
   await page.goto('atomo/');
   await expect(page.locator('.dopo a[data-riquadro="quiz"]')).toContainText('8 domande');

@@ -3,7 +3,8 @@
     { "id": "geografia", "nome": "Geografia", "icona": "🌍", "colore": "#2f7d5b" },
     { "id": "aritmetica", "nome": "Aritmetica", "icona": "🔢", "colore": "#7a4a9e" },
     { "id": "geometria", "nome": "Geometria", "icona": "📐", "colore": "#2f5d9a" },
-    { "id": "scienze", "nome": "Scienze", "icona": "🔬", "colore": "#b02e22" }
+    { "id": "scienze", "nome": "Scienze", "icona": "🔬", "colore": "#b02e22" },
+    { "id": "spagnolo", "nome": "Spagnolo", "icona": "🇪🇸", "colore": "#b8730a" }
   ],
   "lezioni": [
     {
@@ -96,6 +97,13 @@
       "descrizione": "Costruisci 8 molecole e guarda come gli atomi condividono o cedono elettroni.",
       "copertina": "img/ottetto.webp", "alt": "La molecola d'acqua: l'ossigeno con 8 elettroni e i due idrogeni con 2",
       "quiz": true, "flashcard": false
+    },
+    {
+      "id": "verbi-spagnolo", "materia": "spagnolo", "tipo": "interattivo",
+      "titolo": "I verbi irregolari al presente",
+      "descrizione": "41 verbi: sombrero (yo hago) e bota (e→ie, o→ue, e→i). Risposta multipla, risposta aperta e interrogazione orale.",
+      "copertina": "img/verbi-spagnolo.webp", "alt": "La domanda HACER, Yo: quattro risposte e la giusta, hago, in verde",
+      "quiz": false, "flashcard": false
     }
   ]
 }

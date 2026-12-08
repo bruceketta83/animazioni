@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Allenamento sui verbi irregolari spagnoli al presente: risposta multipla, risposta aperta e interrogazione orale." />
+  <title>Verbi Irregolari Spagnoli — Presente de Indicativo</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --accent: #a855f7;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      background: var(--card);
+      padding: 16px 20px;
+      border-radius: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid #334155;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stat-pill {
+      background: var(--bg);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid #334155;
+    }
+
+    .controls-bar {
+      background: var(--card);
+      padding: 14px;
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      border: 1px solid #334155;
+    }
+
+    @media (max-width: 600px) {
+      .controls-bar { grid-template-columns: 1fr; }
+    }
+
+    select, button, input[type="text"] {
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: var(--bg);
+      color: var(--text);
+      padding: 10px 12px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:hover { opacity: 0.92; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background: var(--card);
+      border: 1px solid #334155;
+      padding: 12px 8px;
+      font-size: 0.92rem;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .quiz-card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 24px;
+      border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+    }
+
+    .badge.srs { background: rgba(245, 158, 11, 0.2); color: #fcd34d; }
+
+    .prompt-box {
+      text-align: center;
+      padding: 12px 0;
+    }
+
+    .infinitive {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0;
+      color: #fff;
+    }
+
+    .meaning {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 4px;
+    }
+
+    .person-target {
+      margin-top: 14px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: var(--bg);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 12px;
+      border: 1px solid #334155;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+
+    .option-btn {
+      background: var(--bg);
+      border: 2px solid #334155;
+      padding: 16px;
+      font-size: 1.15rem;
+      border-radius: 12px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.2);
+      color: #fca5a5;
+    }
+
+    .open-area {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .accent-bar {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .accent-btn {
+      padding: 6px 12px;
+      background: var(--card-light);
+      font-size: 1rem;
+      min-width: 38px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-row input {
+      flex: 1;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+
+    .oral-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .mic-btn {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--primary);
+      border: none;
+      font-size: 2rem;
+      color: white;
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7);
+    }
+
+    .mic-btn.listening {
+      background: var(--danger);
+      animation: pulse 1.3s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 18px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    .transcript-box {
+      background: var(--bg);
+      padding: 12px 16px;
+      border-radius: 12px;
+      width: 100%;
+      text-align: center;
+      border: 1px dashed #475569;
+      min-height: 48px;
+      color: var(--muted);
+    }
+
+    .handsfree-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: rgba(168, 85, 247, 0.15);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .feedback {
+      padding: 16px;
+      border-radius: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .feedback.show { display: flex; }
+    .feedback.ok { background: rgba(16, 185, 129, 0.15); border: 1px solid var(--success); }
+    .feedback.ko { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); }
+
+    .irreg-highlight {
+      color: #fbbf24;
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    .action-footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: white; }
+    .btn-secondary { background: var(--card-light); }
+
+    /* Modal / Drawer Conjugation Table */
+    .table-drawer {
+      background: var(--bg);
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 14px;
+      display: none;
+    }
+    .table-drawer.open { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.95rem; }
+    td, th { padding: 8px; border-bottom: 1px solid #1e293b; text-align: left; }
+    th { color: var(--muted); font-weight: 600; }
+
+    /* Link per tornare alla materia (il testo lo scrive comune/lezione.js) */
+    a.back {
+      align-self: flex-start;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 6px 12px;
+      border: 1px solid #334155;
+      border-radius: 10px;
+    }
+    a.back:hover { color: #fff; background: var(--card); }
+
+    /* Riquadri del quiz e delle flashcard (comune/lezione.js) */
+    .dopo h2 { font-size: 1.1rem; margin: 0 0 10px; }
+    .dopo .righe { display: grid; gap: 10px; }
+    .dopo a { display: block; padding: 14px 16px; border: 1px solid #334155; border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; }
+    .dopo a span { display: block; color: var(--muted); font-size: 0.9rem; }
+
+    .backup-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <a class="back" href="../">← Lezioni</a>
+  <header>
+    <h1>🇪🇸 Verbi Irregolari (Presente)</h1>
+    <div class="stats">
+      <div class="stat-pill">✅ Corrette: <strong id="statOk">0</strong></div>
+      <div class="stat-pill">❌ Errori: <strong id="statKo">0</strong></div>
+      <div class="stat-pill">🔥 Serie: <strong id="statStreak">0</strong></div>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <select id="groupFilter">
+      <option value="all">📚 Tutti i gruppi (41 verbi)</option>
+      <option value="sombrero">👒 Verbi Sombrero (1ª pers. yo)</option>
+      <option value="e_ie">👢 Bota: E → IE (Dittongazione)</option>
+      <option value="o_ue">👢 Bota: O → UE (Dittongazione)</option>
+      <option value="e_i">👢 Bota: E → I (Solo -IR)</option>
+      <option value="weak">⚠️ Solo verbi da ripassare (SRS)</option>
+    </select>
+
+    <select id="questionType">
+      <option value="conjugation">🎯 Coniugazione diretta (Pronome + Verbo)</option>
+      <option value="sentence">💬 Frase contestuale da completare / tradurre</option>
+    </select>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-mode="mc">1. Risposta Multipla</button>
+    <button class="tab-btn" data-mode="open">2. Risposta Aperta</button>
+    <button class="tab-btn" data-mode="oral">3. Interrogazione Orale 🎙️</button>
+  </div>
+
+  <main class="quiz-card">
+    <div class="badge-row">
+      <span class="badge" id="groupBadge">Gruppo</span>
+      <span class="badge srs" id="srsBadge">Livello SRS: Nuovo</span>
+    </div>
+
+    <div class="prompt-box">
+      <h2 class="infinitive" id="verbInfinitive">...</h2>
+      <div class="meaning" id="verbMeaning">...</div>
+      <div class="person-target" id="targetPrompt">...</div>
+      <div id="contextHint" style="margin-top:10px; color:#cbd5e1; font-style:italic;"></div>
+    </div>
+
+    <!-- MODE 1: MULTIPLE CHOICE -->
+    <div id="modeMC" class="options-grid"></div>
+
+    <!-- MODE 2: OPEN ANSWER -->
+    <div id="modeOpen" class="open-area" style="display:none;">
+      <div class="accent-bar">
+        <button type="button" class="accent-btn" onclick="insertChar('á')">á</button>
+        <button type="button" class="accent-btn" onclick="insertChar('é')">é</button>
+        <button type="button" class="accent-btn" onclick="insertChar('í')">í</button>
+        <button type="button" class="accent-btn" onclick="insertChar('ó')">ó</button>
+        <button type="button" class="accent-btn" onclick="insertChar('ú')">ú</button>
+        <button type="button" class="accent-btn" onclick="insertChar('ñ')">ñ</button>
+      </div>
+      <div class="input-row">
+        <input type="text" id="openInput" placeholder="Scrivi la forma coniugata..." autocomplete="off" autocapitalize="none" />
+        <button type="button" class="btn-primary" onclick="checkOpenAnswer()">Verifica</button>
+      </div>
+    </div>
+
+    <!-- MODE 3: ORAL INTERROGATION -->
+    <div id="modeOral" class="oral-area" style="display:none;">
+      <div class="handsfree-bar">
+        <input type="checkbox" id="handsFreeToggle" />
+        <label for="handsFreeToggle"><strong>Modalità "Solo Voce" (Hands-Free):</strong> legge la domanda, attiva il microfono e passa al prossimo in automatico.</label>
+      </div>
+
+      <button type="button" class="mic-btn" id="micBtn" onclick="startOralRecognition()" title="Parla in spagnolo">🎙️</button>
+      <div style="font-size:0.88rem; color:var(--muted);" id="oralStatus">Premi il microfono e pronuncia il verbo coniugato (es. "yo hago" oppure "hago")</div>
+      <div class="transcript-box" id="transcriptBox">In attesa della tua voce...</div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="feedback" id="feedbackBox"></div>
+
+    <!-- CONJUGATION TABLE DRAWER -->
+    <div class="table-drawer" id="tableDrawer">
+      <strong id="tableTitle">Coniugazione Completa</strong>
+      <table>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="action-footer">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="btn-secondary" onclick="speakTarget()">🔊 Ascolta Pronuncia</button>
+        <button type="button" class="btn-secondary" onclick="toggleTable()">📖 Tabella Verbo</button>
+      </div>
+      <button type="button" class="btn-primary" id="nextBtn" onclick="nextQuestion()">Prossimo Verbo ➡️</button>
+    </div>
+  </main>
+
+  <div class="backup-bar">
+    <button type="button" class="btn-secondary" style="padding:6px 10px; font-size:0.8rem;" onclick="exportProgress()">💾 Esporta Progressi</button>
+    <button type="button" class="btn-secondary" style="padding:6px 10px; font-size:0.8rem;" onclick="importProgress()">📂 Importa</button>
+    <button type="button" class="btn-secondary" style="padding:6px 10px; font-size:0.8rem;" onclick="resetProgress()">🗑️ Azzera</button>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// 1. DATABASE COMPLETO DEI 41 VERBI DELLE LAVAGNE
+// ==========================================
+const VERBS = [
+  // --- GRUPPO 1: SOMBRERO (Irregolari solo alla 1ª persona yo + superverbi) ---
+  {
+    inf: "hacer", it: "fare", group: "sombrero", label: "Sombrero (yo → hago)",
+    conj: { yo: "hago", tu: "haces", el: "hace", nosotros: "hacemos", vosotros: "hacéis", ellos: "hacen" },
+    highlight: { yo: ["ha", "go", ""] },
+    sentences: [
+      { p: "yo", it: "Io faccio i compiti.", es: "Yo hago los deberes." },
+      { p: "ellos", it: "Loro fanno sport.", es: "Ellos hacen deporte." }
+    ]
+  },
+  {
+    inf: "ir", it: "andare (superverbo)", group: "sombrero", label: "Sombrero / Superverbo",
+    conj: { yo: "voy", tu: "vas", el: "va", nosotros: "vamos", vosotros: "vais", ellos: "van" },
+    highlight: { yo: ["", "voy", ""], tu: ["", "vas", ""], el: ["", "va", ""], nosotros: ["", "vamos", ""], vosotros: ["", "vais", ""], ellos: ["", "van", ""] },
+    sentences: [
+      { p: "yo", it: "Io vado a scuola.", es: "Yo voy a la escuela." },
+      { p: "nosotros", it: "Noi andiamo al cinema.", es: "Nosotros vamos al cine." }
+    ]
+  },
+  {
+    inf: "dar", it: "dare", group: "sombrero", label: "Sombrero (yo → doy)",
+    conj: { yo: "doy", tu: "das", el: "da", nosotros: "damos", vosotros: "dais", ellos: "dan" },
+    highlight: { yo: ["d", "oy", ""] },
+    sentences: [
+      { p: "yo", it: "Io do un regalo.", es: "Yo doy un regalo." },
+      { p: "tu", it: "Tu dai una mano.", es: "Tú das una mano." }
+    ]
+  },
+  {
+    inf: "poner", it: "mettere / porre", group: "sombrero", label: "Sombrero (yo → pongo)",
+    conj: { yo: "pongo", tu: "pones", el: "pone", nosotros: "ponemos", vosotros: "ponéis", ellos: "ponen" },
+    highlight: { yo: ["pon", "go", ""] },
+    sentences: [
+      { p: "yo", it: "Io metto il libro sul tavolo.", es: "Yo pongo el libro en la mesa." },
+      { p: "el", it: "Lui mette la musica.", es: "Él pone la música." }
+    ]
+  },
+  {
+    inf: "salir", it: "uscire", group: "sombrero", label: "Sombrero (yo → salgo)",
+    conj: { yo: "salgo", tu: "sales", el: "sale", nosotros: "salimos", vosotros: "salís", ellos: "salen" },
+    highlight: { yo: ["sal", "go", ""] },
+    sentences: [
+      { p: "yo", it: "Io esco con gli amici.", es: "Yo salgo con los amigos." },
+      { p: "vosotros", it: "Voi uscite presto.", es: "Vosotros salís temprano." }
+    ]
+  },
+  {
+    inf: "ver", it: "vedere", group: "sombrero", label: "Sombrero (yo → veo)",
+    conj: { yo: "veo", tu: "ves", el: "ve", nosotros: "vemos", vosotros: "veis", ellos: "ven" },
+    highlight: { yo: ["v", "e", "o"] },
+    sentences: [
+      { p: "yo", it: "Io vedo un film.", es: "Yo veo una película." },
+      { p: "ellos", it: "Loro vedono la televisione.", es: "Ellos ven la televisión." }
+    ]
+  },
+  {
+    inf: "estar", it: "stare / essere (luogo/stato)", group: "sombrero", label: "Sombrero (yo → estoy)",
+    conj: { yo: "estoy", tu: "estás", el: "está", nosotros: "estamos", vosotros: "estáis", ellos: "están" },
+    highlight: { yo: ["est", "oy", ""] },
+    sentences: [
+      { p: "yo", it: "Io sto molto bene.", es: "Yo estoy muy bien." },
+      { p: "tu", it: "Dove sei?", es: "¿Dónde estás?" }
+    ]
+  },
+
+  // --- GRUPPO 2: BOTA E -> IE ---
+  {
+    inf: "cerrar", it: "chiudere", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "cierro", tu: "cierras", el: "cierra", nosotros: "cerramos", vosotros: "cerráis", ellos: "cierran" },
+    highlight: { yo: ["c", "ie", "rro"], tu: ["c", "ie", "rras"], el: ["c", "ie", "rra"], ellos: ["c", "ie", "rran"] },
+    sentences: [
+      { p: "yo", it: "Io chiudo la porta.", es: "Yo cierro la puerta." },
+      { p: "nosotros", it: "Noi chiudiamo la finestra.", es: "Nosotros cerramos la ventana." }
+    ]
+  },
+  {
+    inf: "merendar", it: "far merenda", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "meriendo", tu: "meriendas", el: "merienda", nosotros: "merendamos", vosotros: "merendáis", ellos: "meriendan" },
+    highlight: { yo: ["mer", "ie", "ndo"], tu: ["mer", "ie", "ndas"], el: ["mer", "ie", "nda"], ellos: ["mer", "ie", "ndan"] },
+    sentences: [
+      { p: "yo", it: "Io faccio merenda alle cinque.", es: "Yo meriendo a las cinco." },
+      { p: "ellos", it: "Loro fanno merenda al parco.", es: "Ellos meriendan en el parque." }
+    ]
+  },
+  {
+    inf: "despertarse", it: "svegliarsi (riflessivo)", group: "e_ie", label: "Bota: E → IE (Riflessivo)",
+    conj: { yo: "me despierto", tu: "te despiertas", el: "se despierta", nosotros: "nos despertamos", vosotros: "os despertáis", ellos: "se despiertan" },
+    highlight: { yo: ["me desp", "ie", "rto"], tu: ["te desp", "ie", "rtas"], el: ["se desp", "ie", "rta"], ellos: ["se desp", "ie", "rtan"] },
+    sentences: [
+      { p: "yo", it: "Io mi sveglio alle sette.", es: "Yo me despierto a las siete." },
+      { p: "tu", it: "Tu ti svegli tardi.", es: "Tú te despiertas tarde." }
+    ]
+  },
+  {
+    inf: "tender", it: "stendere", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "tiendo", tu: "tiendes", el: "tiende", nosotros: "tendemos", vosotros: "tendéis", ellos: "tienden" },
+    highlight: { yo: ["t", "ie", "ndo"], tu: ["t", "ie", "ndes"], el: ["t", "ie", "nde"], ellos: ["t", "ie", "nden"] },
+    sentences: [
+      { p: "el", it: "Lui stende i panni.", es: "Él tiende la ropa." }
+    ]
+  },
+  {
+    inf: "pensar", it: "pensare", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "pienso", tu: "piensas", el: "piensa", nosotros: "pensamos", vosotros: "pensáis", ellos: "piensan" },
+    highlight: { yo: ["p", "ie", "nso"], tu: ["p", "ie", "nsas"], el: ["p", "ie", "nsa"], ellos: ["p", "ie", "nsan"] },
+    sentences: [
+      { p: "yo", it: "Io penso che sia vero.", es: "Yo pienso que es verdad." },
+      { p: "vosotros", it: "Voi pensate molto.", es: "Vosotros pensáis mucho." }
+    ]
+  },
+  {
+    inf: "entender", it: "capire", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "entiendo", tu: "entiendes", el: "entiende", nosotros: "entendemos", vosotros: "entendéis", ellos: "entienden" },
+    highlight: { yo: ["ent", "ie", "ndo"], tu: ["ent", "ie", "ndes"], el: ["ent", "ie", "nde"], ellos: ["ent", "ie", "nden"] },
+    sentences: [
+      { p: "yo", it: "Io non capisco.", es: "Yo no entiendo." },
+      { p: "tu", it: "Tu capisci lo spagnolo?", es: "¿Tú entiendes el español?" }
+    ]
+  },
+  {
+    inf: "empezar", it: "iniziare", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "empiezo", tu: "empiezas", el: "empieza", nosotros: "empezamos", vosotros: "empezáis", ellos: "empiezan" },
+    highlight: { yo: ["emp", "ie", "zo"], tu: ["emp", "ie", "zas"], el: ["emp", "ie", "za"], ellos: ["emp", "ie", "zan"] },
+    sentences: [
+      { p: "el", it: "La lezione inizia adesso.", es: "La clase empieza ahora." },
+      { p: "nosotros", it: "Noi iniziamo a studiare.", es: "Nosotros empezamos a estudiar." }
+    ]
+  },
+  {
+    inf: "sugerir", it: "suggerire", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "sugiero", tu: "sugieres", el: "sugiere", nosotros: "sugerimos", vosotros: "sugerís", ellos: "sugieren" },
+    highlight: { yo: ["sug", "ie", "ro"], tu: ["sug", "ie", "res"], el: ["sug", "ie", "re"], ellos: ["sug", "ie", "ren"] },
+    sentences: [
+      { p: "yo", it: "Io suggerisco questo libro.", es: "Yo sugiero este libro." }
+    ]
+  },
+  {
+    inf: "perder", it: "perdere", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "pierdo", tu: "pierdes", el: "pierde", nosotros: "perdemos", vosotros: "perdéis", ellos: "pierden" },
+    highlight: { yo: ["p", "ie", "rdo"], tu: ["p", "ie", "rdes"], el: ["p", "ie", "rde"], ellos: ["p", "ie", "rden"] },
+    sentences: [
+      { p: "yo", it: "Io perdo sempre le chiavi.", es: "Yo siempre pierdo las llaves." }
+    ]
+  },
+  {
+    inf: "mentir", it: "mentire", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "miento", tu: "mientes", el: "miente", nosotros: "mentimos", vosotros: "mentís", ellos: "mienten" },
+    highlight: { yo: ["m", "ie", "nto"], tu: ["m", "ie", "ntes"], el: ["m", "ie", "nte"], ellos: ["m", "ie", "nten"] },
+    sentences: [
+      { p: "el", it: "Lui non mente mai.", es: "Él nunca miente." }
+    ]
+  },
+  {
+    inf: "divertirse", it: "divertirsi (riflessivo)", group: "e_ie", label: "Bota: E → IE (Riflessivo)",
+    conj: { yo: "me divierto", tu: "te diviertes", el: "se divierte", nosotros: "nos divertimos", vosotros: "os divertís", ellos: "se divierten" },
+    highlight: { yo: ["me div", "ie", "rto"], tu: ["te div", "ie", "rtes"], el: ["se div", "ie", "rte"], ellos: ["se div", "ie", "rten"] },
+    sentences: [
+      { p: "ellos", it: "Loro si divertono alla festa.", es: "Ellos se divierten en la fiesta." },
+      { p: "nosotros", it: "Noi ci divertiamo molto.", es: "Nosotros nos divertimos mucho." }
+    ]
+  },
+  {
+    inf: "encender", it: "accendere", group: "e_ie", label: "Bota: E → IE",
+    conj: { yo: "enciendo", tu: "enciendes", el: "enciende", nosotros: "encendemos", vosotros: "encendéis", ellos: "encienden" },
+    highlight: { yo: ["enc", "ie", "ndo"], tu: ["enc", "ie", "ndes"], el: ["enc", "ie", "nde"], ellos: ["enc", "ie", "nden"] },
+    sentences: [
+      { p: "yo", it: "Io accendo la luce.", es: "Yo enciendo la luz." }
+    ]
+  },
+
+  // --- GRUPPO 3: BOTA O -> UE ---
+  {
+    inf: "volver", it: "tornare", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "vuelvo", tu: "vuelves", el: "vuelve", nosotros: "volvemos", vosotros: "volvéis", ellos: "vuelven" },
+    highlight: { yo: ["v", "ue", "lvo"], tu: ["v", "ue", "lves"], el: ["v", "ue", "lve"], ellos: ["v", "ue", "lven"] },
+    sentences: [
+      { p: "yo", it: "Io torno a casa alle otto.", es: "Yo vuelvo a casa a las ocho." },
+      { p: "nosotros", it: "Noi torniamo domani.", es: "Nosotros volvemos mañana." }
+    ]
+  },
+  {
+    inf: "acostarse", it: "andare a letto (riflessivo)", group: "o_ue", label: "Bota: O → UE (Riflessivo)",
+    conj: { yo: "me acuesto", tu: "te acuestas", el: "se acuesta", nosotros: "nos acostamos", vosotros: "os acostáis", ellos: "se acuestan" },
+    highlight: { yo: ["me ac", "ue", "sto"], tu: ["te ac", "ue", "stas"], el: ["se ac", "ue", "sta"], ellos: ["se ac", "ue", "stan"] },
+    sentences: [
+      { p: "yo", it: "Io vado a letto presto.", es: "Yo me acuesto temprano." },
+      { p: "tu", it: "Tu vai a letto tardi.", es: "Tú te acuestas tarde." }
+    ]
+  },
+  {
+    inf: "dormir", it: "dormire", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "duermo", tu: "duermes", el: "duerme", nosotros: "dormimos", vosotros: "dormís", ellos: "duermen" },
+    highlight: { yo: ["d", "ue", "rmo"], tu: ["d", "ue", "rmes"], el: ["d", "ue", "rme"], ellos: ["d", "ue", "rmen"] },
+    sentences: [
+      { p: "yo", it: "Io dormo otto ore.", es: "Yo duermo ocho horas." },
+      { p: "vosotros", it: "Voi dormite bene.", es: "Vosotros dormís bien." }
+    ]
+  },
+  {
+    inf: "soñar", it: "sognare", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "sueño", tu: "sueñas", el: "sueña", nosotros: "soñamos", vosotros: "soñáis", ellos: "sueñan" },
+    highlight: { yo: ["s", "ue", "ño"], tu: ["s", "ue", "ñas"], el: ["s", "ue", "ña"], ellos: ["s", "ue", "ñan"] },
+    sentences: [
+      { p: "yo", it: "Io sogno di viaggiare.", es: "Yo sueño con viajar." }
+    ]
+  },
+  {
+    inf: "mover", it: "muovere", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "muevo", tu: "mueves", el: "mueve", nosotros: "movemos", vosotros: "movéis", ellos: "mueven" },
+    highlight: { yo: ["m", "ue", "vo"], tu: ["m", "ue", "ves"], el: ["m", "ue", "ve"], ellos: ["m", "ue", "ven"] },
+    sentences: [
+      { p: "ellos", it: "Loro muovono il tavolo.", es: "Ellos mueven la mesa." }
+    ]
+  },
+  {
+    inf: "llover", it: "piovere (impersonale)", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "lluevo", tu: "llueves", el: "llueve", nosotros: "llovemos", vosotros: "llovéis", ellos: "llueven" },
+    highlight: { el: ["ll", "ue", "ve"] },
+    sentences: [
+      { p: "el", it: "Oggi piove molto.", es: "Hoy llueve mucho." }
+    ]
+  },
+  {
+    inf: "doler", it: "far male", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "duelo", tu: "dueles", el: "duele", nosotros: "dolemos", vosotros: "doléis", ellos: "duelen" },
+    highlight: { el: ["d", "ue", "le"], ellos: ["d", "ue", "len"] },
+    sentences: [
+      { p: "el", it: "Mi fa male la testa.", es: "Me duele la cabeza." },
+      { p: "ellos", it: "Mi fanno male i piedi.", es: "Me duelen los pies." }
+    ]
+  },
+  {
+    inf: "morir", it: "morire", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "muero", tu: "mueres", el: "muere", nosotros: "morimos", vosotros: "morís", ellos: "mueren" },
+    highlight: { yo: ["m", "ue", "ro"], tu: ["m", "ue", "res"], el: ["m", "ue", "re"], ellos: ["m", "ue", "ren"] },
+    sentences: [
+      { p: "yo", it: "Io muoio di fame!", es: "¡Yo muero de hambre!" }
+    ]
+  },
+  {
+    inf: "poder", it: "potere", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "puedo", tu: "puedes", el: "puede", nosotros: "podemos", vosotros: "podéis", ellos: "pueden" },
+    highlight: { yo: ["p", "ue", "do"], tu: ["p", "ue", "des"], el: ["p", "ue", "de"], ellos: ["p", "ue", "den"] },
+    sentences: [
+      { p: "yo", it: "Io posso aiutarti.", es: "Yo puedo ayudarte." },
+      { p: "nosotros", it: "Noi possiamo entrare.", es: "Nosotros podemos entrar." }
+    ]
+  },
+  {
+    inf: "encontrar", it: "trovare", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "encuentro", tu: "encuentras", el: "encuentra", nosotros: "encontramos", vosotros: "encontráis", ellos: "encuentran" },
+    highlight: { yo: ["enc", "ue", "ntro"], tu: ["enc", "ue", "ntras"], el: ["enc", "ue", "ntra"], ellos: ["enc", "ue", "ntran"] },
+    sentences: [
+      { p: "yo", it: "Io non trovo il telefono.", es: "Yo no encuentro el teléfono." }
+    ]
+  },
+  {
+    inf: "recordar", it: "ricordare", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "recuerdo", tu: "recuerdas", el: "recuerda", nosotros: "recordamos", vosotros: "recordáis", ellos: "recuerdan" },
+    highlight: { yo: ["rec", "ue", "rdo"], tu: ["rec", "ue", "rdas"], el: ["rec", "ue", "rda"], ellos: ["rec", "ue", "rdan"] },
+    sentences: [
+      { p: "yo", it: "Io ricordo il tuo nome.", es: "Yo recuerdo tu nombre." }
+    ]
+  },
+  {
+    inf: "acordarse", it: "ricordarsi (riflessivo)", group: "o_ue", label: "Bota: O → UE (Riflessivo)",
+    conj: { yo: "me acuerdo", tu: "te acuerdas", el: "se acuerda", nosotros: "nos acordamos", vosotros: "os acordáis", ellos: "se acuerdan" },
+    highlight: { yo: ["me ac", "ue", "rdo"], tu: ["te ac", "ue", "rdas"], el: ["se ac", "ue", "rda"], ellos: ["se ac", "ue", "rdan"] },
+    sentences: [
+      { p: "tu", it: "Tu ti ricordi di me?", es: "¿Tú te acuerdas de mí?" }
+    ]
+  },
+  {
+    inf: "resolver", it: "risolvere", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "resuelvo", tu: "resuelves", el: "resuelve", nosotros: "resolvemos", vosotros: "resolvéis", ellos: "resuelven" },
+    highlight: { yo: ["res", "ue", "lvo"], tu: ["res", "ue", "lves"], el: ["res", "ue", "lve"], ellos: ["res", "ue", "lven"] },
+    sentences: [
+      { p: "ellos", it: "Loro risolvono il problema.", es: "Ellos resuelven el problema." }
+    ]
+  },
+  {
+    inf: "contar", it: "contare / raccontare", group: "o_ue", label: "Bota: O → UE",
+    conj: { yo: "cuento", tu: "cuentas", el: "cuenta", nosotros: "contamos", vosotros: "contáis", ellos: "cuentan" },
+    highlight: { yo: ["c", "ue", "nto"], tu: ["c", "ue", "ntas"], el: ["c", "ue", "nta"], ellos: ["c", "ue", "ntan"] },
+    sentences: [
+      { p: "el", it: "Lui racconta una storia.", es: "Él cuenta una historia." }
+    ]
+  },
+
+  // --- GRUPPO 4: BOTA E -> I (Solo -IR + variazioni ortografiche) ---
+  {
+    inf: "conseguir", it: "riuscire / ottenere", group: "e_i", label: "Bota: E → I (yo → consigo)",
+    conj: { yo: "consigo", tu: "consigues", el: "consigue", nosotros: "conseguimos", vosotros: "conseguís", ellos: "consiguen" },
+    highlight: { yo: ["cons", "ig", "o"], tu: ["cons", "i", "gues"], el: ["cons", "i", "gue"], ellos: ["cons", "i", "guen"] },
+    sentences: [
+      { p: "yo", it: "Io riesco a farlo.", es: "Yo consigo hacerlo." }
+    ]
+  },
+  {
+    inf: "corregir", it: "correggere", group: "e_i", label: "Bota: E → I (yo → corrijo)",
+    conj: { yo: "corrijo", tu: "corriges", el: "corrige", nosotros: "corregimos", vosotros: "corregís", ellos: "corrigen" },
+    highlight: { yo: ["corr", "ij", "o"], tu: ["corr", "i", "ges"], el: ["corr", "i", "ge"], ellos: ["corr", "i", "gen"] },
+    sentences: [
+      { p: "yo", it: "Io correggo gli esercizi.", es: "Yo corrijo los ejercicios." },
+      { p: "el", it: "Il professore corregge l'esame.", es: "El profesor corrige el examen." }
+    ]
+  },
+  {
+    inf: "despedirse", it: "salutare quando si va via (riflessivo)", group: "e_i", label: "Bota: E → I (Riflessivo)",
+    conj: { yo: "me despido", tu: "te despides", el: "se despide", nosotros: "nos despedimos", vosotros: "os despedís", ellos: "se despiden" },
+    highlight: { yo: ["me desp", "i", "do"], tu: ["te desp", "i", "des"], el: ["se desp", "i", "de"], ellos: ["se desp", "i", "den"] },
+    sentences: [
+      { p: "nosotros", it: "Noi salutiamo prima di partire.", es: "Nosotros nos despedimos antes de salir." },
+      { p: "yo", it: "Io saluto i miei amici.", es: "Yo me despido de mis amigos." }
+    ]
+  },
+  {
+    inf: "pedir", it: "chiedere per ottenere", group: "e_i", label: "Bota: E → I",
+    conj: { yo: "pido", tu: "pides", el: "pide", nosotros: "pedimos", vosotros: "pedís", ellos: "piden" },
+    highlight: { yo: ["p", "i", "do"], tu: ["p", "i", "des"], el: ["p", "i", "de"], ellos: ["p", "i", "den"] },
+    sentences: [
+      { p: "yo", it: "Io ordino (chiedo) un caffè.", es: "Yo pido un café." },
+      { p: "ellos", it: "Loro chiedono aiuto.", es: "Ellos piden ayuda." }
+    ]
+  },
+  {
+    inf: "elegir", it: "scegliere", group: "e_i", label: "Bota: E → I (yo → elijo)",
+    conj: { yo: "elijo", tu: "eliges", el: "elige", nosotros: "elegimos", vosotros: "elegís", ellos: "eligen" },
+    highlight: { yo: ["el", "ij", "o"], tu: ["el", "i", "ges"], el: ["el", "i", "ge"], ellos: ["el", "i", "gen"] },
+    sentences: [
+      { p: "yo", it: "Io scelgo questo vestito.", es: "Yo elijo este vestido." },
+      { p: "tu", it: "Tu scegli il ristorante.", es: "Tú eliges el restaurante." }
+    ]
+  },
+  {
+    inf: "repetir", it: "ripetere", group: "e_i", label: "Bota: E → I",
+    conj: { yo: "repito", tu: "repites", el: "repite", nosotros: "repetimos", vosotros: "repetís", ellos: "repiten" },
+    highlight: { yo: ["rep", "i", "to"], tu: ["rep", "i", "tes"], el: ["rep", "i", "te"], ellos: ["rep", "i", "ten"] },
+    sentences: [
+      { p: "tu", it: "Puoi ripetere, per favore?", es: "¿Repites, por favor?" }
+    ]
+  },
+  {
+    inf: "seguir", it: "andare avanti / continuare / seguire", group: "e_i", label: "Bota: E → I (yo → sigo)",
+    conj: { yo: "sigo", tu: "sigues", el: "sigue", nosotros: "seguimos", vosotros: "seguís", ellos: "siguen" },
+    highlight: { yo: ["s", "ig", "o"], tu: ["s", "i", "gues"], el: ["s", "i", "gue"], ellos: ["s", "i", "guen"] },
+    sentences: [
+      { p: "yo", it: "Io continuo a studiare.", es: "Yo sigo estudiando." },
+      { p: "ellos", it: "Loro seguono le istruzioni.", es: "Ellos siguen las instrucciones." }
+    ]
+  },
+  {
+    inf: "servir", it: "servire", group: "e_i", label: "Bota: E → I",
+    conj: { yo: "sirvo", tu: "sirves", el: "sirve", nosotros: "servimos", vosotros: "servís", ellos: "sirven" },
+    highlight: { yo: ["s", "i", "rvo"], tu: ["s", "i", "rves"], el: ["s", "i", "rve"], ellos: ["s", "i", "rven"] },
+    sentences: [
+      { p: "el", it: "A cosa serve questo?", es: "¿Para qué sirve esto?" }
+    ]
+  },
+  {
+    inf: "vestirse", it: "vestirsi (riflessivo)", group: "e_i", label: "Bota: E → I (Riflessivo)",
+    conj: { yo: "me visto", tu: "te vistes", el: "se viste", nosotros: "nos vestimos", vosotros: "os vestís", ellos: "se visten" },
+    highlight: { yo: ["me v", "i", "sto"], tu: ["te v", "i", "stes"], el: ["se v", "i", "ste"], ellos: ["se v", "i", "sten"] },
+    sentences: [
+      { p: "yo", it: "Io mi vesto velocemente.", es: "Yo me visto rápido." },
+      { p: "vosotros", it: "Voi vi vestite bene.", es: "Vosotros os vestís bien." }
+    ]
+  }
+];
+
+const PERSONS = [
+  { key: "yo", label: "Yo (Io)" },
+  { key: "tu", label: "Tú (Tu)" },
+  { key: "el", label: "Él / Ella / Usted" },
+  { key: "nosotros", label: "Nosotros/as (Noi)" },
+  { key: "vosotros", label: "Vosotros/as (Voi)" },
+  { key: "ellos", label: "Ellos / Ellas / Ustedes" }
+];
+
+// ==========================================
+// 2. STATO E SPACED REPETITION (LOCALSTORAGE)
+// ==========================================
+let state = {
+  mode: "mc",
+  currentVerb: null,
+  currentPerson: null,
+  currentSentence: null,
+  answered: false,
+  ok: 0,
+  ko: 0,
+  streak: 0,
+  srs: {} // { "hacer_yo": { score: 0 } } -> punteggio negativo = sbagliato spesso
+};
+
+function loadProgress() {
+  const saved = localStorage.getItem("es_verbs_trainer_v1");
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      state.ok = parsed.ok || 0;
+      state.ko = parsed.ko || 0;
+      state.streak = parsed.streak || 0;
+      state.srs = parsed.srs || {};
+    } catch (e) {}
+  }
+  updateStatsUI();
+}
+
+function saveProgress() {
+  localStorage.setItem("es_verbs_trainer_v1", JSON.stringify({
+    ok: state.ok,
+    ko: state.ko,
+    streak: state.streak,
+    srs: state.srs
+  }));
+  updateStatsUI();
+}
+
+function updateStatsUI() {
+  document.getElementById("statOk").textContent = state.ok;
+  document.getElementById("statKo").textContent = state.ko;
+  document.getElementById("statStreak").textContent = state.streak;
+}
+
+function getSrsKey(verb, personKey) {
+  return `${verb.inf}_${personKey}`;
+}
+
+function recordSrs(verb, personKey, isCorrect) {
+  const k = getSrsKey(verb, personKey);
+  if (!state.srs[k]) state.srs[k] = { score: 0 };
+  if (isCorrect) {
+    state.srs[k].score = Math.min(5, state.srs[k].score + 1);
+    state.ok++;
+    state.streak++;
+  } else {
+    state.srs[k].score = Math.max(-5, state.srs[k].score - 2);
+    state.ko++;
+    state.streak = 0;
+  }
+  saveProgress();
+}
+
+// ==========================================
+// 3. GENERAZIONE DOMANDE & DISTRATTORI
+// ==========================================
+function getFilteredPool() {
+  const group = document.getElementById("groupFilter").value;
+  if (group === "weak") {
+    const weakVerbs = VERBS.filter(v =>
+      PERSONS.some(p => (state.srs[getSrsKey(v, p.key)]?.score || 0) < 0)
+    );
+    return weakVerbs.length > 0 ? weakVerbs : VERBS;
+  }
+  if (group === "all") return VERBS;
+  return VERBS.filter(v => v.group === group);
+}
+
+function pickWeightedQuestion() {
+  const pool = getFilteredPool();
+  const qType = document.getElementById("questionType").value;
+
+  // Costruisci candidati pesati in base all'SRS
+  let candidates = [];
+  pool.forEach(v => {
+    if (qType === "sentence" && v.sentences && v.sentences.length > 0) {
+      v.sentences.forEach(s => {
+        const pObj = PERSONS.find(x => x.key === s.p);
+        const srsScore = state.srs[getSrsKey(v, s.p)]?.score || 0;
+        const weight = Math.max(1, 4 - srsScore);
+        for (let i = 0; i < weight; i++) candidates.push({ verb: v, person: pObj, sentence: s });
+      });
+    } else {
+      PERSONS.forEach(pObj => {
+        // Per verbi impersonali come llover privilegia él
+        if (v.inf === "llover" && pObj.key !== "el") return;
+        const srsScore = state.srs[getSrsKey(v, pObj.key)]?.score || 0;
+        const weight = Math.max(1, 4 - srsScore);
+        for (let i = 0; i < weight; i++) candidates.push({ verb: v, person: pObj, sentence: null });
+      });
+    }
+  });
+
+  const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+  state.currentVerb = chosen.verb;
+  state.currentPerson = chosen.person;
+  state.currentSentence = chosen.sentence;
+  state.answered = false;
+}
+
+function generateFalseRegular(verb, personKey) {
+  let inf = verb.inf;
+  let isRefl = inf.endsWith("se");
+  if (isRefl) inf = inf.slice(0, -2);
+
+  const stem = inf.slice(0, -2);
+  const ending = inf.slice(-2);
+  const reflPron = { yo: "me ", tu: "te ", el: "se ", nosotros: "nos ", vosotros: "os ", ellos: "se " }[personKey];
+
+  const regMap = {
+    ar: { yo: "o", tu: "as", el: "a", nosotros: "amos", vosotros: "áis", ellos: "an" },
+    er: { yo: "o", tu: "es", el: "e", nosotros: "emos", vosotros: "éis", ellos: "en" },
+    ir: { yo: "o", tu: "es", el: "e", nosotros: "imos", vosotros: "ís", ellos: "en" }
+  };
+
+  if (!regMap[ending]) return null;
+  return (isRefl ? reflPron : "") + stem + regMap[ending][personKey];
+}
+
+function buildDistractors(verb, personKey) {
+  const correct = verb.conj[personKey];
+  const set = new Set([correct]);
+
+  // 1. Aggiungi il falso regolare (es. "haco", "volvo", "pido" vs "pedo")
+  const falseReg = generateFalseRegular(verb, personKey);
+  if (falseReg && falseReg !== correct) set.add(falseReg);
+
+  // 2. Aggiungi altre persone dello stesso verbo
+  const otherForms = Object.values(verb.conj).sort(() => Math.random() - 0.5);
+  for (const f of otherForms) {
+    if (set.size < 4) set.add(f);
+  }
+
+  // 3. Se mancano opzioni (es. verbi brevi), pesca da altri verbi
+  while (set.size < 4) {
+    const rv = VERBS[Math.floor(Math.random() * VERBS.length)];
+    set.add(rv.conj[personKey]);
+  }
+
+  return Array.from(set).sort(() => Math.random() - 0.5);
+}
+
+function formatHighlightedWord(verb, personKey) {
+  const full = verb.conj[personKey];
+  if (verb.highlight && verb.highlight[personKey]) {
+    const [pre, mid, post] = verb.highlight[personKey];
+    return `${pre}<span class="irreg-highlight">${mid}</span>${post}`;
+  }
+  return `<strong>${full}</strong>`;
+}
+
+// ==========================================
+// 4. RENDERING INTERFACCIA
+// ==========================================
+function nextQuestion() {
+  pickWeightedQuestion();
+  const v = state.currentVerb;
+  const p = state.currentPerson;
+  const s = state.currentSentence;
+
+  document.getElementById("groupBadge").textContent = v.label;
+  const srsScore = state.srs[getSrsKey(v, p.key)]?.score || 0;
+  document.getElementById("srsBadge").textContent =
+    srsScore > 0 ? `Padronanza: +${srsScore}` : srsScore < 0 ? `Da ripassare (${srsScore})` : "Nuovo";
+
+  document.getElementById("verbInfinitive").textContent = v.inf.toUpperCase();
+  document.getElementById("verbMeaning").textContent = `(${v.it})`;
+
+  if (s) {
+    document.getElementById("targetPrompt").textContent = `Traduci / Completa (${p.label})`;
+    document.getElementById("contextHint").textContent = `🇮🇹 "${s.it}"`;
+  } else {
+    document.getElementById("targetPrompt").textContent = p.label;
+    document.getElementById("contextHint").textContent = "";
+  }
+
+  // Reset feedback e drawer
+  const fb = document.getElementById("feedbackBox");
+  fb.className = "feedback";
+  fb.innerHTML = "";
+  document.getElementById("tableDrawer").classList.remove("open");
+
+  // Render Mode 1 (MC)
+  const mcBox = document.getElementById("modeMC");
+  mcBox.innerHTML = "";
+  const options = buildDistractors(v, p.key);
+  options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn";
+    btn.textContent = opt;
+    btn.onclick = () => checkMC(btn, opt);
+    mcBox.appendChild(btn);
+  });
+
+  // Render Mode 2 (Open)
+  const inp = document.getElementById("openInput");
+  inp.value = "";
+  inp.disabled = false;
+
+  // Render Mode 3 (Oral)
+  document.getElementById("transcriptBox").textContent = "In attesa della tua voce...";
+  document.getElementById("oralStatus").textContent = "Premi il microfono e pronuncia il verbo coniugato";
+
+  // Se Hands-Free è attivo in modalità orale, avvia automaticamente il ciclo
+  if (state.mode === "oral" && document.getElementById("handsFreeToggle").checked) {
+    setTimeout(() => runHandsFreeCycle(), 400);
+  }
+}
+
+function showFeedback(isCorrect, extraHtml = "") {
+  state.answered = true;
+  const v = state.currentVerb;
+  const p = state.currentPerson;
+  const s = state.currentSentence;
+
+  recordSrs(v, p.key, isCorrect);
+
+  const fb = document.getElementById("feedbackBox");
+  fb.className = `feedback show ${isCorrect ? "ok" : "ko"}`;
+
+  const highlighted = formatHighlightedWord(v, p.key);
+  const fullSentence = s ? `<div style="margin-top:4px;">🇪🇸 Frase completa: <strong>${s.es}</strong></div>` : "";
+
+  fb.innerHTML = `
+    <div><strong>${isCorrect ? "✅ ¡Correcto!" : "❌ ¡Incorrecto!"}</strong></div>
+    <div>Forma esatta (${p.label}): ${highlighted}</div>
+    ${fullSentence}
+    ${extraHtml}
+  `;
+}
+
+// --- CHECK MODE 1 ---
+function checkMC(clickedBtn, chosen) {
+  if (state.answered) return;
+  const correct = state.currentVerb.conj[state.currentPerson.key];
+  const isOk = chosen === correct;
+
+  document.querySelectorAll(".option-btn").forEach(b => {
+    b.disabled = true;
+    if (b.textContent === correct) b.classList.add("correct");
+  });
+  if (!isOk) clickedBtn.classList.add("wrong");
+
+  showFeedback(isOk);
+  speakTarget();
+}
+
+// --- CHECK MODE 2 ---
+function insertChar(ch) {
+  const inp = document.getElementById("openInput");
+  if (inp.disabled) return;
+  const start = inp.selectionStart;
+  const end = inp.selectionEnd;
+  inp.value = inp.value.substring(0, start) + ch + inp.value.substring(end);
+  inp.focus();
+  inp.setSelectionRange(start + 1, start + 1);
+}
+
+function normalizeStr(str) {
+  return str.trim().toLowerCase().replace(/[¿?¡!.,]/g, "").replace(/\s+/g, " ");
+}
+
+function stripAccents(str) {
+  return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+function checkOpenAnswer() {
+  if (state.answered) return;
+  const inp = document.getElementById("openInput");
+  const raw = normalizeStr(inp.value);
+  if (!raw) return;
+
+  const correct = state.currentVerb.conj[state.currentPerson.key].toLowerCase();
+  const pronOnly = state.currentPerson.key; // es. "yo"
+  // Accetta sia "hago" sia "yo hago"
+  const accepted = [correct, `${pronOnly} ${correct}`];
+  if (pronOnly === "tu") accepted.push(`tú ${correct}`);
+  if (pronOnly === "el") accepted.push(`él ${correct}`, `ella ${correct}`, `usted ${correct}`);
+
+  inp.disabled = true;
+
+  if (accepted.includes(raw)) {
+    showFeedback(true);
+    speakTarget();
+  } else if (accepted.map(stripAccents).includes(stripAccents(raw))) {
+    showFeedback(true, `<div style="color:#fcd34d;">⚠️ Attenzione all'accento grafico (tilde): si scrive <strong>${correct}</strong>.</div>`);
+    speakTarget();
+  } else {
+    showFeedback(false, `<div>Hai scritto: <em>${inp.value}</em></div>`);
+    speakTarget();
+  }
+}
+
+document.getElementById("openInput").addEventListener("keydown", e => {
+  if (e.key === "Enter") checkOpenAnswer();
+});
+
+// ==========================================
+// 5. SINTESI VOCALE (TTS) & RICONOSCIMENTO (STT)
+// ==========================================
+function speakSpanish(text, onEndCallback = null) {
+  if (!("speechSynthesis" in window)) {
+    if (onEndCallback) onEndCallback();
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = "es-ES";
+  utter.rate = 0.95;
+
+  const voices = window.speechSynthesis.getVoices();
+  const esVoice = voices.find(v => v.lang.startsWith("es"));
+  if (esVoice) utter.voice = esVoice;
+
+  if (onEndCallback) {
+    utter.onend = onEndCallback;
+    utter.onerror = onEndCallback;
+  }
+  window.speechSynthesis.speak(utter);
+}
+
+function speakTarget() {
+  const v = state.currentVerb;
+  const p = state.currentPerson;
+  const s = state.currentSentence;
+  const textToSpeak = s ? s.es : v.conj[p.key];
+  speakSpanish(textToSpeak);
+}
+
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognition = null;
+
+function startOralRecognition(isHandsFree = false) {
+  if (!SpeechRecognition) {
+    alert("Il tuo browser non supporta il riconoscimento vocale nativo (usa Chrome, Edge o Safari aggiornato).");
+    return;
+  }
+  if (state.answered) return;
+
+  window.speechSynthesis.cancel();
+  recognition = new SpeechRecognition();
+  recognition.lang = "es-ES";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 3;
+
+  const micBtn = document.getElementById("micBtn");
+  const statusEl = document.getElementById("oralStatus");
+  const transBox = document.getElementById("transcriptBox");
+
+  micBtn.classList.add("listening");
+  statusEl.textContent = "🔴 In ascolto... parla ora in spagnolo!";
+  transBox.textContent = "...";
+
+  recognition.onresult = (event) => {
+    micBtn.classList.remove("listening");
+    const results = event.results[0];
+    const primaryTranscript = results[0].transcript;
+    const confidence = Math.round((results[0].confidence || 0.85) * 100);
+
+    // Raccogli tutte le alternative trascrittive
+    const alternatives = [];
+    for (let i = 0; i < results.length; i++) {
+      alternatives.push(normalizeStr(results[i].transcript));
+    }
+
+    transBox.innerHTML = `Hai detto: <strong>"${primaryTranscript}"</strong> <br><span style="font-size:0.8rem;">Chiarezza fonetica rilevata: ${confidence}%</span>`;
+    statusEl.textContent = "Analisi completata.";
+
+    evaluateOralAnswer(alternatives, primaryTranscript, confidence, isHandsFree);
+  };
+
+  recognition.onerror = (event) => {
+    micBtn.classList.remove("listening");
+    statusEl.textContent = `Errore microfono (${event.error}). Riprova.`;
+  };
+
+  recognition.onend = () => {
+    micBtn.classList.remove("listening");
+  };
+
+  recognition.start();
+}
+
+function evaluateOralAnswer(alternatives, rawSpoken, confidence, isHandsFree) {
+  const v = state.currentVerb;
+  const p = state.currentPerson;
+  const targetVerbForm = normalizeStr(v.conj[p.key]);
+
+  // Verifica se una delle trascrizioni contiene il verbo coniugato esatto (con accenti)
+  const exactMatch = alternatives.some(alt =>
+    alt === targetVerbForm || alt.split(" ").includes(targetVerbForm) || alt.includes(targetVerbForm)
+  );
+
+  // Controllo accento tonico (es. "hablo" vs "habló" o "está" vs "esta")
+  const accentOnlyIssue = !exactMatch && alternatives.some(alt =>
+    stripAccents(alt).includes(stripAccents(targetVerbForm))
+  );
+
+  let pronNote = "";
+  if (exactMatch) {
+    pronNote = confidence >= 80
+      ? `<div>🗣️ Pronuncia ottima (${confidence}% di confidenza fonetica in spagnolo).</div>`
+      : `<div>🗣️ Verbo corretto, ma pronuncia un po' incerta (${confidence}%). Riascolta l'audio per perfezionarla.</div>`;
+    showFeedback(true, pronNote);
+  } else if (accentOnlyIssue) {
+    showFeedback(false, `<div>⚠️ Hai sbagliato l'accento tonico nella pronuncia! Hai detto <em>"${rawSpoken}"</em> invece di <strong>${v.conj[p.key]}</strong>.</div>`);
+  } else {
+    showFeedback(false, `<div>Il riconoscitore spagnolo ha sentito: <em>"${rawSpoken}"</em>.</div>`);
+  }
+
+  // Risposta vocale e ciclo Hands-Free
+  const spokenResponse = exactMatch
+    ? `¡Correcto! ${v.conj[p.key]}`
+    : `Incorrecto. Se dice: ${v.conj[p.key]}`;
+
+  speakSpanish(spokenResponse, () => {
+    if (isHandsFree && document.getElementById("handsFreeToggle").checked) {
+      setTimeout(() => nextQuestion(), 1200);
+    }
+  });
+}
+
+function runHandsFreeCycle() {
+  const v = state.currentVerb;
+  const p = state.currentPerson;
+  const s = state.currentSentence;
+
+  const pronMapEs = {
+    yo: "yo", tu: "tú", el: "él", nosotros: "nosotros", vosotros: "vosotros", ellos: "ellos"
+  };
+
+  const promptSpeech = s
+    ? `${v.inf}. ${pronMapEs[p.key]}`
+    : `${v.inf}, ${pronMapEs[p.key]}`;
+
+  speakSpanish(promptSpeech, () => {
+    if (document.getElementById("handsFreeToggle").checked && state.mode === "oral") {
+      startOralRecognition(true);
+    }
+  });
+}
+
+// ==========================================
+// 6. TABELLA CONIUGAZIONE & BACKUP
+// ==========================================
+function toggleTable() {
+  const drawer = document.getElementById("tableDrawer");
+  if (drawer.classList.contains("open")) {
+    drawer.classList.remove("open");
+    return;
+  }
+  const v = state.currentVerb;
+  document.getElementById("tableTitle").textContent = `Presente de Indicativo — ${v.inf.toUpperCase()} (${v.it})`;
+  const tbody = document.getElementById("tableBody");
+  tbody.innerHTML = "";
+  PERSONS.forEach(p => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<th>${p.label}</th><td>${formatHighlightedWord(v, p.key)}</td>`;
+    tbody.appendChild(tr);
+  });
+  drawer.classList.add("open");
+}
+
+function exportProgress() {
+  const blob = new Blob([localStorage.getItem("es_verbs_trainer_v1") || "{}"], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "progressi-verbi-spagnolo.json";
+  a.click();
+}
+
+function importProgress() {
+  const input = document.createElement("input");
+  input.type = "file";
+  input.accept = ".json";
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      localStorage.setItem("es_verbs_trainer_v1", ev.target.result);
+      loadProgress();
+      nextQuestion();
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function resetProgress() {
+  if (!confirm("Vuoi azzerare tutte le statistiche e i livelli SRS?")) return;
+  localStorage.removeItem("es_verbs_trainer_v1");
+  state.ok = 0; state.ko = 0; state.streak = 0; state.srs = {};
+  updateStatsUI();
+  nextQuestion();
+}
+
+// ==========================================
+// 7. GESTIONE TAB E FILTRI
+// ==========================================
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.mode = btn.dataset.mode;
+
+    document.getElementById("modeMC").style.display = state.mode === "mc" ? "grid" : "none";
+    document.getElementById("modeOpen").style.display = state.mode === "open" ? "flex" : "none";
+    document.getElementById("modeOral").style.display = state.mode === "oral" ? "flex" : "none";
+
+    if (state.mode === "open") document.getElementById("openInput").focus();
+  });
+});
+
+document.getElementById("groupFilter").addEventListener("change", nextQuestion);
+document.getElementById("questionType").addEventListener("change", nextQuestion);
+
+// Pre-carica voci TTS
+if ("speechSynthesis" in window) {
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
+
+loadProgress();
+nextQuestion();
+</script>
+<script src="../comune/lezione.js"></script>
+</body>
+</html>
