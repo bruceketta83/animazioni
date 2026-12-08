@@ -45,7 +45,7 @@ Il repo si chiama ancora `animazioni`, così gli indirizzi già condivisi restan
      "copertina": "img/trapezio.webp", "alt": "Un trapezio con le due basi colorate",
      "durata": "1:50", "quiz": false, "flashcard": false }
    ```
-   Campi facoltativi: `"lingua": "In inglese"`, `"durata"`.
+   Campi facoltativi: `"lingua": "In inglese"`, `"durata"`, `"schema": true` (la lezione ha anche `schema.pdf`: la scheda mostra «📄 Schema» accanto al tipo).
 5. Avvia i test: `npm test`.
 
 La pagina iniziale del sito legge `lezioni.json`: i numeri dei riquadri per materia si aggiornano da soli.
