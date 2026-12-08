@@ -96,14 +96,21 @@ test('ogni pagina interattiva si apre e risponde', async ({ page }) => {
   for (const { href } of (await cards(page)).filter(c => c.tipo === 'interattivo')) {
     const errors = watch(page);
     await page.goto(href);
-    await expect(page.locator('canvas').first()).toBeVisible();
     // Gli stili sono nella pagina: lo sfondo ha il suo colore anche senza rete.
     expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)');
-    // Si passa all'ultimo passo e la tela disegna qualcosa di chiaro sul fondo scuro.
-    const last = page.locator('button[id^="btn-step-"]').last();
-    if (await last.count()) await last.click();
-    await page.waitForTimeout(1200);
-    expect(await inkedPixels(page.locator('canvas').first(), false), href).toBeGreaterThan(5);
+    if (await page.locator('canvas').count()) {
+      await expect(page.locator('canvas').first()).toBeVisible();
+      // Si passa all'ultimo passo e la tela disegna qualcosa di chiaro sul fondo scuro.
+      const last = page.locator('button[id^="btn-step-"]').last();
+      if (await last.count()) await last.click();
+      await page.waitForTimeout(1200);
+      expect(await inkedPixels(page.locator('canvas').first(), false), href).toBeGreaterThan(5);
+    } else {
+      // Allenamento a domande (verbi di spagnolo): si sceglie una risposta e compare la correzione.
+      await page.locator('.option-btn').first().click();
+      await expect(page.locator('#feedbackBox.show'), href).toBeVisible();
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), href).toBeLessThanOrEqual(0);
     expect(await page.locator('a.back').getAttribute('href')).toMatch(/^\.\.\//);
     expect(errors, href).toEqual([]);
     page.removeAllListeners();

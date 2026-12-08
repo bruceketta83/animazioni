@@ -27,6 +27,7 @@ Il repo si chiama ancora `animazioni`, così gli indirizzi già condivisi restan
 | Viaggio dentro la materia: l'atomo | Scienze | [`atomo/`](atomo/) | video | 1:46 |
 | Atomi e legami chimici | Scienze | [`legami/`](legami/) | video | 3:00 |
 | La regola dell'ottetto | Scienze | [`ottetto/`](ottetto/) | interattivo | – |
+| I verbi irregolari al presente | Spagnolo | [`verbi-spagnolo/`](verbi-spagnolo/) | interattivo | – |
 
 ## Come aggiungere una lezione
 
