@@ -38,6 +38,7 @@ test('ogni lezione in lezioni.json ha la sua cartella, la copertina e una materi
     expect(fs.existsSync(path.join(__dirname, '..', l.copertina)), l.copertina).toBe(true);
     if (l.quiz) expect(fs.existsSync(path.join(__dirname, '..', l.id, 'quiz.json')), `${l.id}/quiz.json`).toBe(true);
     if (l.flashcard) expect(fs.existsSync(path.join(__dirname, '..', l.id, 'flashcard.json')), `${l.id}/flashcard.json`).toBe(true);
+    if (l.schema) expect(fs.existsSync(path.join(__dirname, '..', l.id, 'schema.pdf')), `${l.id}/schema.pdf`).toBe(true);
   }
 });
 
@@ -86,6 +87,10 @@ test('le schede mostrano cosa contiene la lezione', async ({ page }) => {
   await expect(atomo).toContainText('❓ Quiz');
   await expect(atomo).toContainText('🃏 Flashcard');
   await expect(page.locator('a.card[data-id="europa"] .contenuti')).not.toContainText('Quiz');
+  // Pagina interattiva con lo schema in PDF: due etichette.
+  const verbi = page.locator('a.card[data-id="verbi-spagnolo"] .contenuti');
+  await expect(verbi).toContainText('🧪 Interattivo');
+  await expect(verbi).toContainText('📄 Schema');
 });
 
 test('la pagina della lezione torna alla materia e mostra «Dopo il video»', async ({ page }) => {

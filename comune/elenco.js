@@ -23,6 +23,8 @@ function scheda(l) {
   // Che cosa contiene la lezione: sempre un simbolo e una parola, mai solo un colore.
   const c = crea('div', { class: 'contenuti', 'aria-label': 'Contenuti della lezione' });
   c.append(crea('span', {}, TIPI[l.tipo] || l.tipo));
+  // Lezione con anche lo schema in PDF (campo "schema": true), per esempio una pagina interattiva.
+  if (l.schema && l.tipo !== 'schema') c.append(crea('span', {}, TIPI.schema));
   if (l.quiz) c.append(crea('span', {}, '❓ Quiz'));
   if (l.flashcard) c.append(crea('span', {}, '🃏 Flashcard'));
   body.append(c);
