@@ -119,6 +119,10 @@ test('la pagina della lezione torna alla materia e mostra «Dopo il video»', as
   await expect(page.locator('a.back')).toHaveText('← Spagnolo');
   await expect(page.locator('a.back')).toHaveAttribute('href', '../#spagnolo');
   await expect(page.locator('a.pdf[href="schema.pdf"]')).toBeVisible();
+  // I tasti dei progressi (Esporta, Importa, Azzera) stanno subito sotto l'esercizio, prima dello schema.
+  await expect(page.getByRole('button', { name: '🗑️ Azzera' })).toBeVisible();
+  const [yTasti, ySchema] = await Promise.all(['.backup-bar', '.materiali'].map(s => page.locator(s).evaluate(e => e.getBoundingClientRect().top)));
+  expect(yTasti).toBeLessThan(ySchema);
   const pdf = await page.request.get(new URL('schema.pdf', page.url()).href);
   expect((await pdf.body()).subarray(0, 4).toString()).toBe('%PDF');
 

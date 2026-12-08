@@ -369,6 +369,7 @@
     .dopo a span { display: block; color: var(--muted); font-size: 0.9rem; }
 
     /* Schema in PDF da stampare */
+    .materiali { margin-top: 8px; }
     .materiali h2 { font-size: 1.1rem; margin: 0 0 10px; }
     a.pdf { display: block; max-width: 420px; background: var(--card); border: 1px solid #334155; border-radius: 16px; overflow: hidden; color: var(--text); text-decoration: none; }
     a.pdf:hover { border-color: var(--primary); }
@@ -483,16 +484,16 @@
     </div>
   </main>
 
-  <section class="materiali" aria-label="Schema da stampare">
-    <h2>📄 Schema da stampare</h2>
-    <a class="pdf" href="schema.pdf"><img src="schema.webp" width="640" height="360" alt="Prima pagina dello schema: le desinenze regolari e i gruppi sombrero e bota" loading="lazy"><strong>📄 Lo schema dei verbi irregolari</strong><span>2 pagine A4: le regole e i 42 verbi · PDF</span></a>
-  </section>
-
   <div class="backup-bar">
     <button type="button" class="btn-secondary" style="padding:6px 10px; font-size:0.8rem;" onclick="exportProgress()">💾 Esporta Progressi</button>
     <button type="button" class="btn-secondary" style="padding:6px 10px; font-size:0.8rem;" onclick="importProgress()">📂 Importa</button>
     <button type="button" class="btn-secondary" style="padding:6px 10px; font-size:0.8rem;" onclick="resetProgress()">🗑️ Azzera</button>
   </div>
+
+  <section class="materiali" aria-label="Schema da stampare">
+    <h2>📄 Schema da stampare</h2>
+    <a class="pdf" href="schema.pdf"><img src="schema.webp" width="640" height="360" alt="Prima pagina dello schema: le desinenze regolari e i gruppi sombrero e bota" loading="lazy"><strong>📄 Lo schema dei verbi irregolari</strong><span>2 pagine A4: le regole e i 42 verbi · PDF</span></a>
+  </section>
 </div>
 
 <script>
