@@ -113,6 +113,9 @@ test('la pagina della lezione torna alla materia e mostra «Dopo il video»', as
   await page.goto('verbi-spagnolo/');
   await expect(page.locator('a.back')).toHaveText('← Spagnolo');
   await expect(page.locator('a.back')).toHaveAttribute('href', '../#spagnolo');
+  await expect(page.locator('a.pdf[href="schema.pdf"]')).toBeVisible();
+  const pdf = await page.request.get(new URL('schema.pdf', page.url()).href);
+  expect((await pdf.body()).subarray(0, 4).toString()).toBe('%PDF');
 
   await page.goto('atomo/');
   await expect(page.locator('.dopo a[data-riquadro="quiz"]')).toContainText('8 domande');

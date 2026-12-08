@@ -368,6 +368,14 @@
     .dopo a { display: block; padding: 14px 16px; border: 1px solid #334155; border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; }
     .dopo a span { display: block; color: var(--muted); font-size: 0.9rem; }
 
+    /* Schema in PDF da stampare */
+    .materiali h2 { font-size: 1.1rem; margin: 0 0 10px; }
+    a.pdf { display: block; max-width: 420px; background: var(--card); border: 1px solid #334155; border-radius: 16px; overflow: hidden; color: var(--text); text-decoration: none; }
+    a.pdf:hover { border-color: var(--primary); }
+    a.pdf img { display: block; width: 100%; height: auto; background: #fff; }
+    a.pdf strong { display: block; font-size: 1.1rem; padding: 10px 14px 0; }
+    a.pdf span { display: block; color: var(--muted); font-size: 0.9rem; padding: 2px 14px 12px; }
+
     .backup-bar {
       display: flex;
       justify-content: flex-end;
@@ -391,7 +399,7 @@
 
   <div class="controls-bar">
     <select id="groupFilter">
-      <option value="all">📚 Tutti i gruppi (41 verbi)</option>
+      <option value="all">📚 Tutti i gruppi (42 verbi)</option>
       <option value="sombrero">👒 Verbi Sombrero (1ª pers. yo)</option>
       <option value="e_ie">👢 Bota: E → IE (Dittongazione)</option>
       <option value="o_ue">👢 Bota: O → UE (Dittongazione)</option>
@@ -474,6 +482,11 @@
       <button type="button" class="btn-primary" id="nextBtn" onclick="nextQuestion()">Prossimo Verbo ➡️</button>
     </div>
   </main>
+
+  <section class="materiali" aria-label="Schema da stampare">
+    <h2>📄 Schema da stampare</h2>
+    <a class="pdf" href="schema.pdf"><img src="schema.webp" width="640" height="360" alt="Prima pagina dello schema: le desinenze regolari e i gruppi sombrero e bota" loading="lazy"><strong>📄 Lo schema dei verbi irregolari</strong><span>2 pagine A4: le regole e i 42 verbi · PDF</span></a>
+  </section>
 
   <div class="backup-bar">
     <button type="button" class="btn-secondary" style="padding:6px 10px; font-size:0.8rem;" onclick="exportProgress()">💾 Esporta Progressi</button>
