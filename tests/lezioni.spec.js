@@ -244,6 +244,99 @@ test('la lezione dei quadrilateri ha due film, il ripasso e il formulario in PDF
     expect(r.ok(), f).toBe(true);
     expect((await r.body()).subarray(0, 4).toString(), f).toBe('%PDF');
   }
-  await expect(page.locator('.dopo a[data-riquadro="quiz"]')).toContainText('28 domande');
+  await expect(page.locator('.dopo a[data-riquadro="quiz"]')).toContainText('Allenamento: 10 domande per volta');
+  await expect(page.locator('.dopo a[data-riquadro="quiz"]')).toHaveAttribute('href', 'quiz/');
+  expect(errors).toEqual([]);
+});
+
+
+// Allenamento dei quadrilateri: argomenti, ripetizione dopo gli errori, passo passo e calcolatrice.
+const CHIAVE_ALL = 'lezioni-allenamento-quadrilateri';
+const ARG = ['angoli', 'misure', 'figure', 'parallelogramma', 'rettangolo', 'quadrato', 'rombo', 'trapezio', 'deltoide'];
+async function livello(page, liv) {
+  await page.addInitScript(([k, ids, l]) => {
+    if (localStorage.getItem(k)) return;
+    const argomenti = {};
+    for (const id of ids) argomenti[id] = { p: 2, liv: l, serie: 0, viste: 1, ultima: 1 };
+    localStorage.setItem(k, JSON.stringify({ v: 1, argomenti, sessioni: 1 }));
+  }, [CHIAVE_ALL, ARG, liv]);
+}
+async function rispondi(page) {
+  const num = page.locator('.corpo .numero input');
+  if (await num.count()) { await num.fill('0'); return 'numero'; }
+  const opz = page.locator('.corpo .opzione');
+  if (await opz.count()) { await opz.first().click(); return 'scelta'; }
+  for (const s of await page.locator('.corpo select').all()) await s.selectOption({ index: 1 });
+  for (const t of await page.locator('.corpo input[type="text"]').all()) await t.fill('x');
+  return 'altro';
+}
+
+test('l’allenamento ripete l’argomento sbagliato con numeri nuovi e abbassa la padronanza', async ({ page }) => {
+  const errors = watch(page);
+  await livello(page, 3);
+  // Cerca una domanda con i numeri e sbagliala, senza altri errori prima (altrimenti ricomincia).
+  let sbagliato = null;
+  for (let prova = 0; prova < 20 && !sbagliato; prova++) {
+    await page.goto('quadrilateri/quiz/?domande=12');
+    await expect(page.locator('.mappa li')).toHaveCount(9);
+    await page.click('#inizia');
+    for (let i = 0; i < 6; i++) {
+      const arg = await page.locator('.etichetta').getAttribute('data-argomento');
+      const prima = await page.evaluate(([k, a]) => JSON.parse(localStorage.getItem(k)).argomenti[a], [CHIAVE_ALL, arg]);
+      const tipo = await rispondi(page);
+      await page.click('#controlla');
+      if (tipo === 'numero') { sbagliato = { arg, prima }; break; }
+      if (await page.locator('.esito.ko').count()) break;
+      await page.click('#controlla');
+    }
+  }
+  expect(sbagliato, 'una domanda con i numeri').not.toBeNull();
+  await expect(page.locator('.esito.ko')).toContainText('torna tra poco');
+  const st = await page.evaluate(k => JSON.parse(localStorage.getItem(k)), CHIAVE_ALL);
+  expect(st.argomenti[sbagliato.arg].p).toBe(Math.max(0, sbagliato.prima.p - 2));
+  expect(st.argomenti[sbagliato.arg].liv).toBe(Math.max(1, sbagliato.prima.liv - 1));
+  await page.click('#controlla');
+  // Torna dopo 2 o 3 domande.
+  const dopo = [];
+  for (let i = 0; i < 3; i++) {
+    dopo.push(await page.locator('.etichetta').getAttribute('data-argomento'));
+    await rispondi(page); await page.click('#controlla'); await page.click('#controlla');
+  }
+  expect(dopo.slice(1)).toContain(sbagliato.arg);
+  expect(errors).toEqual([]);
+});
+
+test('l’allenamento ha il passo passo, la calcolatrice e la mappa finale', async ({ page }) => {
+  const errors = watch(page);
+  await livello(page, 3);
+  await page.goto('quadrilateri/quiz/?domande=12');
+  await page.click('#apri-calc');
+  for (const k of ['(', '2', '+', '3', ')', '×', '4', '=']) await page.click(`.calc [data-tasto="${k}"]`);
+  await expect(page.locator('.calc .schermo')).toHaveText('20');
+  for (const k of ['C', '7', ':', '2', '=']) await page.click(`.calc [data-tasto="${k}"]`);
+  await expect(page.locator('.calc .schermo')).toHaveText('3,5');
+  await page.click('#inizia');
+  let visto = false;
+  for (let i = 0; i < 12; i++) {
+    if (!visto && await page.locator('#passo').count()) {
+      await page.click('#passo');
+      await page.locator('.passi .opzione').first().click();
+      await page.click('#scegli-formula');
+      await expect(page.locator('.passi .calcolo')).toContainText('= ?');
+      await expect(page.locator('.passi .opzione.giusta')).toHaveCount(1);
+      visto = true;
+    }
+    await rispondi(page);
+    await page.click('#controlla');
+    await expect(page.locator('.esito')).toBeVisible();
+    await page.click('#controlla');
+  }
+  expect(visto, 'una domanda con il passo passo').toBe(true);
+  await expect(page.locator('#fine .punteggio')).toContainText('/ 12');
+  await expect(page.locator('#fine .mappa li')).toHaveCount(9);
+  // Ogni argomento rosso ha il link alla sua pagina del formulario.
+  const rossi = await page.locator('#fine .mappa li.rosso').count();
+  await expect(page.locator('#fine .mappa li.rosso .ripassa')).toHaveCount(rossi);
+  for (const a of await page.locator('#fine .mappa .ripassa').all()) await expect(a).toHaveAttribute('href', /formulario\.pdf#page=[123]$/);
   expect(errors).toEqual([]);
 });

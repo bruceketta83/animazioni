@@ -82,6 +82,17 @@ La pagina iniziale del sito legge `lezioni.json`: i numeri dei riquadri per mate
 - Ogni domanda può avere `"spiegazione"` (mostrata dopo la risposta) e `"immagine"` (file nella cartella della lezione) con `"alt"`.
 - Il miglior punteggio resta salvato nel browser.
 
+### Allenamento (quiz che ripete gli errori)
+
+I quadrilateri hanno un quiz di allenamento in `quadrilateri/quiz/` al posto del quiz normale.
+
+- In `quadrilateri/quiz.json` ogni domanda ha `"argomento"` e `"livello"` (1 riconoscere, 2 usare la formula, 3 formula inversa), e il file ha `"allenamento": { "pagina": "quiz/", "domande_per_volta": 10 }`. Con questo campo il riquadro «Quiz» della lezione apre l'allenamento.
+- `quadrilateri/quiz/allenamento.js` aggiunge domande generate con numeri nuovi e con la figura, per 9 argomenti. Usa i tipi di domanda di `comune/quiz.js` (la pagina mette `window.SOLO_TIPI = true`).
+- Padronanza da 0 a 5 per argomento, salvata nel browser (`lezioni-allenamento-quadrilateri`). Giusta: +1 (+0,5 con il passo passo). Due giuste di fila senza aiuto: il livello sale. Sbagliata: −2, il livello scende e l'argomento torna dopo 2 o 3 domande.
+- Gli argomenti con padronanza bassa e quelli non visti da tempo escono più spesso. Alla fine la mappa mostra verde, giallo e rosso; per il rosso c'è il link alla pagina del formulario.
+- Aiuti: «Passo passo» (prima la formula, poi i numeri al loro posto) e una calcolatrice (+ − × : e parentesi). Nessun timer.
+- Per i test: `quadrilateri/quiz/?domande=N` cambia il numero di domande.
+
 ### Formato di `flashcard.json`
 
 ```json
@@ -94,7 +105,7 @@ Ogni carta può avere `"immagine"` (fronte) e `"immagine_retro"`.
 
 - `index.html`: la pagina delle lezioni (le sezioni si creano da `lezioni.json`).
 - `video.css`: lo stile delle pagine dei video.
-- `fonts/`: Cormorant Garamond e Cormorant SC (SIL Open Font License 1.1), ridotti all'alfabeto latino. Licenza di Plus Jakarta Sans, incorporato in `ottetto/`.
+- `fonts/`: Cormorant Garamond e Cormorant SC (SIL Open Font License 1.1), ridotti all'alfabeto latino. Atkinson Hyperlegible (SIL Open Font License 1.1) per le cifre dell'allenamento. Licenza di Plus Jakarta Sans, incorporato in `ottetto/`.
 - `img/`: le copertine.
 - `quadrilateri/`: i due film in un solo lettore, `ripasso.pdf` (presentazione 16:9), `formulario.pdf` (A4) con le loro anteprime `.webp`, e il quiz.
 - `verbi-spagnolo/`: l'allenamento sui verbi e `schema.pdf` (2 pagine A4) con la sua anteprima `schema.webp`.

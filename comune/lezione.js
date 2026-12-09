@@ -36,10 +36,23 @@
     const s = document.createElement('span');
     a.append(t, s);
     righe.append(a);
-    try { s.textContent = descrivi(await (await fetch(file)).json()); } catch (e) { s.textContent = ''; }
+    try { s.textContent = descrivi(await (await fetch(file)).json(), a); } catch (e) { s.textContent = ''; }
   }
   const pronti = [];
-  if (l.quiz) pronti.push(riquadro('quiz', `../quiz/?lezione=${id}`, '❓ Quiz', 'quiz.json', q => {
+  if (l.quiz) pronti.push(riquadro('quiz', `../quiz/?lezione=${id}`, '❓ Quiz', 'quiz.json', (q, a) => {
+    // Quiz di allenamento (per esempio quadrilateri/quiz/): ha la sua pagina e ripete gli argomenti sbagliati.
+    if (q.allenamento) {
+      a.href = q.allenamento.pagina;
+      let txt = `Allenamento: ${q.allenamento.domande_per_volta} domande per volta, ripete quello che sbagli`;
+      try {
+        const st = JSON.parse(localStorage.getItem(`lezioni-allenamento-${id}`) || 'null');
+        if (st) {
+          const da = Object.values(st.argomenti).filter(x => x.viste && x.p < 1).length;
+          txt += da ? ` · Da ripassare: ${da} ${da === 1 ? 'argomento' : 'argomenti'}` : ' · Nessun argomento da ripassare';
+        }
+      } catch (e) { /* senza salvataggio */ }
+      return txt;
+    }
     const n = q.domande.length;
     let txt = `${n} ${n === 1 ? 'domanda' : 'domande'}`;
     try {

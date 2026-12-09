@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Allenamento: i quadrilateri</title>
+<meta name="description" content="Quiz di allenamento sui quadrilateri: ripete gli argomenti che sbagli di più.">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../comune/stile.css">
+<style>
+  /* Numeri chiari: un carattere senza grazie, con le cifre tutte della stessa altezza. */
+  #quiz, .calc { font-family: "Atkinson Hyperlegible", Verdana, "Segoe UI", Roboto, Arial, sans-serif; font-variant-numeric: lining-nums tabular-nums; }
+  #quiz .domanda { font-size: 22px; line-height: 1.4; }
+  #quiz .opzione, #quiz .numero input, #quiz .completa select { font-size: 20px; }
+  .barra-alta { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .etichetta { display: inline-block; margin: 8px 0 2px; padding: 2px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  .fig { margin: 10px 0 4px; }
+  .figura { display: block; width: 100%; max-width: 360px; height: auto; background: #fbf8f1; border-radius: 10px; border: 1px solid var(--line); }
+  .figura text { font: 700 17px "Atkinson Hyperlegible", Verdana, Arial, sans-serif; fill: #1f2a38; }
+  .passi { margin: 10px 0; padding: 10px 12px; border: 1px dashed var(--muted); border-radius: 10px; }
+  .passi .btn { margin-top: 8px; }
+  .calcolo { font-size: 24px; font-weight: 700; margin: 4px 0; }
+  .esito .formula { font-weight: 700; }
+  .btn.piccolo { min-height: 40px; font-size: 16px; color: var(--muted); border-color: var(--line); }
+  /* Calcolatrice */
+  .calc { margin: 10px 0 16px; max-width: 320px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+  .calc[hidden] { display: none; }
+  .calc .schermo { display: block; min-height: 48px; padding: 6px 12px; margin-bottom: 8px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); font-size: 28px; text-align: right; overflow-x: auto; white-space: nowrap; }
+  .calc .tasti { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .calc .tasto { min-height: 48px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 22px; cursor: pointer; }
+  .calc .tasto.op { background: var(--card); font-weight: 700; }
+  .calc .tasto.uguale { background: var(--fg); color: var(--bg); }
+  /* Mappa degli argomenti */
+  .mappa { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+  .mappa li { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 4px 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
+  .mappa .pallino { width: 14px; height: 14px; border-radius: 50%; background: #b8ad98; }
+  .mappa .verde .pallino { background: #2f7d5b; } .mappa .giallo .pallino { background: #d9a21a; } .mappa .rosso .pallino { background: #b02e22; }
+  .mappa .stato { color: var(--muted); font-size: 16px; }
+  .mappa .barra { grid-column: 2 / 4; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+  .mappa .barra span { display: block; height: 100%; background: var(--fg); opacity: .55; }
+  .mappa .ripassa { grid-column: 2 / 4; font-size: 16px; color: var(--acc); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← I quadrilateri</a>
+  <header class="barra-alta">
+    <h1>Allenamento</h1>
+    <button type="button" class="btn" id="apri-calc" aria-expanded="false" aria-controls="calc">🧮 Calcolatrice</button>
+  </header>
+  <div id="quiz" aria-live="polite"><p class="conta">Caricamento…</p></div>
+</main>
+<script>window.SOLO_TIPI = true;</script>
+<script src="../../comune/quiz.js"></script>
+<script src="allenamento.js"></script>
+</body>
+</html>

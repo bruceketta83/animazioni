@@ -1,5 +1,5 @@
 {
- "titolo": "Quiz: i quadrilateri",
+ "titolo": "Allenamento: i quadrilateri",
  "mescola_domande": false,
  "domande": [
   {
@@ -14,7 +14,9 @@
    "giuste": [
     2
    ],
-   "spiegazione": "Una diagonale divide il quadrilatero in due triangoli: 180° + 180° = 360°."
+   "spiegazione": "Una diagonale divide il quadrilatero in due triangoli: 180° + 180° = 360°.",
+   "argomento": "angoli",
+   "livello": 1
   },
   {
    "tipo": "numero",
@@ -22,7 +24,9 @@
    "risposta": 110,
    "tolleranza": 0,
    "unita": "°",
-   "spiegazione": "80° + 100° + 70° = 250°. Poi 360° − 250° = 110°."
+   "spiegazione": "80° + 100° + 70° = 250°. Poi 360° − 250° = 110°.",
+   "argomento": "angoli",
+   "livello": 2
   },
   {
    "tipo": "completa",
@@ -48,13 +52,17 @@
      "°"
     ]
    ],
-   "spiegazione": "Il perimetro è la lunghezza del recinto (cm). L’area conta le piastrelle da 1 cm² che stanno dentro."
+   "spiegazione": "Il perimetro è la lunghezza del recinto (cm). L’area conta le piastrelle da 1 cm² che stanno dentro.",
+   "argomento": "misure",
+   "livello": 1
   },
   {
    "tipo": "vf",
    "testo": "Il trapezio ha due coppie di lati paralleli.",
    "giusta": false,
-   "spiegazione": "Il trapezio ha una sola coppia di lati paralleli: le basi."
+   "spiegazione": "Il trapezio ha una sola coppia di lati paralleli: le basi.",
+   "argomento": "trapezio",
+   "livello": 1
   },
   {
    "tipo": "abbina",
@@ -72,7 +80,9 @@
      "Rettangolo",
      "due angoli retti"
     ]
-   ]
+   ],
+   "argomento": "trapezio",
+   "livello": 1
   },
   {
    "tipo": "scelta",
@@ -86,7 +96,9 @@
    "giuste": [
     1
    ],
-   "spiegazione": "Due trapezi uguali formano un parallelogramma con base B + b: la sua area è (B + b) × h, il trapezio ne è la metà."
+   "spiegazione": "Due trapezi uguali formano un parallelogramma con base B + b: la sua area è (B + b) × h, il trapezio ne è la metà.",
+   "argomento": "trapezio",
+   "livello": 1
   },
   {
    "tipo": "numero",
@@ -94,7 +106,9 @@
    "risposta": 18,
    "tolleranza": 0,
    "unita": "cm²",
-   "spiegazione": "(8 + 4) × 3 : 2 = 12 × 3 : 2 = 36 : 2 = 18 cm²."
+   "spiegazione": "(8 + 4) × 3 : 2 = 12 × 3 : 2 = 36 : 2 = 18 cm².",
+   "argomento": "trapezio",
+   "livello": 2
   },
   {
    "tipo": "numero",
@@ -102,13 +116,17 @@
    "risposta": 24,
    "tolleranza": 0,
    "unita": "cm",
-   "spiegazione": "10 + 4 + 5 + 5 = 24 cm."
+   "spiegazione": "10 + 4 + 5 + 5 = 24 cm.",
+   "argomento": "trapezio",
+   "livello": 2
   },
   {
    "tipo": "vf",
    "testo": "Il deltoide è un parallelogramma.",
    "giusta": false,
-   "spiegazione": "Nel deltoide sono uguali i lati vicini, non i lati opposti: non ha lati paralleli."
+   "spiegazione": "Nel deltoide sono uguali i lati vicini, non i lati opposti: non ha lati paralleli.",
+   "argomento": "deltoide",
+   "livello": 1
   },
   {
    "tipo": "numero",
@@ -116,7 +134,9 @@
    "risposta": 12,
    "tolleranza": 0,
    "unita": "cm²",
-   "spiegazione": "6 × 4 : 2 = 24 : 2 = 12 cm². Il deltoide è metà del rettangolo 6 × 4."
+   "spiegazione": "6 × 4 : 2 = 24 : 2 = 12 cm². Il deltoide è metà del rettangolo 6 × 4.",
+   "argomento": "deltoide",
+   "livello": 2
   },
   {
    "tipo": "scelta",
@@ -129,18 +149,24 @@
    ],
    "giuste": [
     1
-   ]
+   ],
+   "argomento": "parallelogramma",
+   "livello": 1
   },
   {
    "tipo": "vf",
    "testo": "Nel parallelogramma i lati opposti sono paralleli e uguali.",
-   "giusta": true
+   "giusta": true,
+   "argomento": "parallelogramma",
+   "livello": 1
   },
   {
    "tipo": "vf",
    "testo": "Nel parallelogramma tutti e quattro gli angoli sono uguali.",
    "giusta": false,
-   "spiegazione": "Sono uguali gli angoli opposti: due acuti e due ottusi. Quattro angoli uguali (retti) ci sono solo nel rettangolo."
+   "spiegazione": "Sono uguali gli angoli opposti: due acuti e due ottusi. Quattro angoli uguali (retti) ci sono solo nel rettangolo.",
+   "argomento": "parallelogramma",
+   "livello": 1
   },
   {
    "tipo": "numero",
@@ -148,7 +174,9 @@
    "risposta": 127,
    "tolleranza": 0,
    "unita": "°",
-   "spiegazione": "Due angoli vicini sommano sempre 180°: 180° − 53° = 127°."
+   "spiegazione": "Due angoli vicini sommano sempre 180°: 180° − 53° = 127°.",
+   "argomento": "parallelogramma",
+   "livello": 2
   },
   {
    "tipo": "completa",
@@ -169,7 +197,9 @@
      "diversi",
      "retti"
     ]
-   ]
+   ],
+   "argomento": "parallelogramma",
+   "livello": 2
   },
   {
    "tipo": "scelta",
@@ -182,7 +212,9 @@
    ],
    "giuste": [
     1
-   ]
+   ],
+   "argomento": "parallelogramma",
+   "livello": 1
   },
   {
    "tipo": "numero",
@@ -190,7 +222,9 @@
    "risposta": 22,
    "tolleranza": 0,
    "unita": "cm",
-   "spiegazione": "Perimetro = 2 × (6 + 5) = 22 cm."
+   "spiegazione": "Perimetro = 2 × (6 + 5) = 22 cm.",
+   "argomento": "parallelogramma",
+   "livello": 2
   },
   {
    "tipo": "scelta",
@@ -203,7 +237,9 @@
    ],
    "giuste": [
     1
-   ]
+   ],
+   "argomento": "parallelogramma",
+   "livello": 1
   },
   {
    "tipo": "numero",
@@ -211,13 +247,17 @@
    "risposta": 24,
    "tolleranza": 0,
    "unita": "cm²",
-   "spiegazione": "Area = base × altezza = 6 × 4 = 24 cm²."
+   "spiegazione": "Area = base × altezza = 6 × 4 = 24 cm².",
+   "argomento": "parallelogramma",
+   "livello": 2
   },
   {
    "tipo": "vf",
    "testo": "L’area del parallelogramma si calcola con base × lato obliquo.",
    "giusta": false,
-   "spiegazione": "Si usa l’altezza, non il lato obliquo: 6 × 5 = 30 sarebbe sbagliato."
+   "spiegazione": "Si usa l’altezza, non il lato obliquo: 6 × 5 = 30 sarebbe sbagliato.",
+   "argomento": "parallelogramma",
+   "livello": 1
   },
   {
    "tipo": "scelta",
@@ -230,7 +270,9 @@
    ],
    "giuste": [
     1
-   ]
+   ],
+   "argomento": "parallelogramma",
+   "livello": 1
   },
   {
    "tipo": "numero",
@@ -238,7 +280,9 @@
    "risposta": 40,
    "tolleranza": 0,
    "unita": "cm²",
-   "spiegazione": "8 × 5 = 40 cm²."
+   "spiegazione": "8 × 5 = 40 cm².",
+   "argomento": "parallelogramma",
+   "livello": 2
   },
   {
    "tipo": "abbina",
@@ -256,13 +300,17 @@
      "Quadrato",
      "4 lati uguali e 4 angoli retti"
     ]
-   ]
+   ],
+   "argomento": "figure",
+   "livello": 2
   },
   {
    "tipo": "vf",
    "testo": "Il quadrato è un parallelogramma.",
    "giusta": true,
-   "spiegazione": "Ha i lati opposti paralleli e uguali: è un rettangolo e anche un rombo."
+   "spiegazione": "Ha i lati opposti paralleli e uguali: è un rettangolo e anche un rombo.",
+   "argomento": "figure",
+   "livello": 3
   },
   {
    "tipo": "numero",
@@ -270,7 +318,9 @@
    "risposta": 24,
    "tolleranza": 0,
    "unita": "cm²",
-   "spiegazione": "8 × 6 : 2 = 48 : 2 = 24 cm²."
+   "spiegazione": "8 × 6 : 2 = 48 : 2 = 24 cm².",
+   "argomento": "rombo",
+   "livello": 2
   },
   {
    "tipo": "numero",
@@ -278,7 +328,9 @@
    "risposta": 24,
    "tolleranza": 0,
    "unita": "cm",
-   "spiegazione": "4 × 6 = 24 cm."
+   "spiegazione": "4 × 6 = 24 cm.",
+   "argomento": "quadrato",
+   "livello": 2
   },
   {
    "tipo": "numero",
@@ -286,7 +338,9 @@
    "risposta": 6,
    "tolleranza": 0,
    "unita": "cm",
-   "spiegazione": "h = A : b = 48 : 8 = 6 cm. Controllo: 8 × 6 = 48."
+   "spiegazione": "h = A : b = 48 : 8 = 6 cm. Controllo: 8 × 6 = 48.",
+   "argomento": "rettangolo",
+   "livello": 3
   },
   {
    "tipo": "ordina",
@@ -296,7 +350,13 @@
     "Parallelogramma",
     "Rettangolo",
     "Quadrato"
-   ]
+   ],
+   "argomento": "figure",
+   "livello": 3
   }
- ]
+ ],
+ "allenamento": {
+  "pagina": "quiz/",
+  "domande_per_volta": 10
+ }
 }

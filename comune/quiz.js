@@ -292,4 +292,5 @@ async function avvia() {
   domanda();
 }
 
-avvia();
+// Una pagina che usa solo i tipi di domanda (per esempio quadrilateri/quiz/) mette window.SOLO_TIPI = true.
+if (!window.SOLO_TIPI) avvia();
