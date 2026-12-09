@@ -13,6 +13,11 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 h1{font-family:"Cormorant SC","Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(22px,4vw,34px);letter-spacing:.06em;margin:4px 0 12px}
 #stage{position:relative;width:100%;aspect-ratio:16/9;background:#f2ecde;border-radius:6px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,.18)}
 #stage:fullscreen{border-radius:0;background:#000;display:flex;align-items:center}
+/* full screen: the real one (computer, iPad) or, on iPhone, the player fills the window */
+#lettore:fullscreen,#lettore:-webkit-full-screen,#lettore.pieno{position:fixed;inset:0;z-index:50;margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:#000;display:flex;flex-direction:column;width:100%;height:100%}
+#lettore:fullscreen #stage,#lettore:-webkit-full-screen #stage,#lettore.pieno #stage{flex:1;min-height:0;aspect-ratio:auto;border-radius:0;background:#000;box-shadow:none}
+#lettore:fullscreen .bar,#lettore:-webkit-full-screen .bar,#lettore.pieno .bar{margin:0;border-radius:0}
+body.pieno{overflow:hidden}
 canvas{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
 #big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;border:none;background:rgba(176,46,34,.9);color:#fff;font-size:30px;cursor:pointer;padding-left:6px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
 .bar{display:flex;gap:10px;align-items:center;margin-top:10px;background:var(--bar);padding:8px 10px;border-radius:8px}
@@ -37,8 +42,8 @@ a.back:hover{text-decoration:underline}
 </style></head><body><main>
 <a class="back" href="../">← Tutte le lezioni</a>
 <h1>I quadrilateri</h1>
-<div id="stage"><canvas id="c" width="1280" height="720"></canvas><button id="big" aria-label="Riproduci">▶</button></div>
-<div class="bar"><button id="pp" aria-label="Riproduci">▶</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Posizione"><span id="tc">0:00</span><button id="snd" aria-label="Audio">🔊</button><button id="fs" aria-label="Schermo intero">⛶</button></div>
+<div id="lettore"><div id="stage"><canvas id="c" width="1280" height="720"></canvas><button id="big" aria-label="Riproduci">▶</button></div>
+<div class="bar"><button id="pp" aria-label="Riproduci">▶</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Posizione"><span id="tc">0:00</span><button id="snd" aria-label="Audio">🔊</button><button id="fs" aria-label="Schermo intero">⛶</button></div></div>
 <p class="note">Che quadrilatero è? Il film segue lo schema a blocchi: una domanda alla volta, dal quadrilatero scaleno al quadrato. Stile “Chinese Ink Wash” della libreria <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> di Lemomo (LemoLab), motore di pennello e carta di riso usato sotto licenza MIT, con colori a pigmento aggiunti.</p>
 <div id="err">Questo browser non supporta WebGL2: il film non si può mostrare.</div>
 <section class="materiali" aria-label="Schemi da stampare">
@@ -626,6 +631,7 @@ function ks(freq) {
 }
 function pluck(f, g) {
   if (!AC || muted) return;
+  if (AC.state !== 'running') AC.resume().catch(() => { });
   const key = f.toFixed(2), b = bufCache[key] || (bufCache[key] = ks(f));
   const s = AC.createBufferSource(); s.buffer = b;
   const lp = AC.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = Math.min(3600, f * 7);
@@ -931,13 +937,28 @@ function ui() {
   $('tc').textContent = `${fmt(t)} / ${fmt(DUR)}`;
   $('snd').textContent = muted ? '🔇' : '🔊';
 }
-function play() {
+// iPhone and iPad (Safari and Chrome): Web Audio is silent with the side switch on silent.
+// "playback" audio session, and a silent <audio> that plays while the film plays, make it sound like a video.
+let mute = null;
+function silenzio() {
+  const sr = 8000, n = sr / 2, b = new ArrayBuffer(44 + n * 2), v = new DataView(b);
+  const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+  const a = new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))); a.loop = true; a.setAttribute('playsinline', ''); return a;
+}
+function audioOn() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) { }
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { } }
-  if (AC && AC.state === 'suspended') AC.resume();
+  if (AC && AC.state !== 'running') AC.resume().catch(() => { });
+  try { if (!mute) mute = silenzio(); const r = mute.play(); if (r) r.catch(() => { }); } catch (e) { }
+}
+function play() {
+  audioOn();
   if (t >= DUR - .05 || !started) { t = 0; started = true; }
   playing = true; last = performance.now(); ui();
 }
-function pause() { playing = false; ui(); }
+function pause() { playing = false; if (mute) mute.pause(); ui(); }
 function choose(n) {
   F = FILMS[n]; DUR = F.DUR; t = F.poster; playing = false; started = false; lastFrame = -1;
   document.querySelectorAll('.cap').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.film === n)));
@@ -947,7 +968,21 @@ document.querySelectorAll('.cap').forEach(b => b.addEventListener('click', () =>
 $('pp').onclick = () => playing ? pause() : play();
 $('big').onclick = play;
 $('snd').onclick = () => { muted = !muted; ui(); };
-$('fs').onclick = () => { const s = $('stage'); (s.requestFullscreen || s.webkitRequestFullscreen || (() => { })).call(s); };
+// full screen: the real one where the browser has it, otherwise (iPhone) the player fills the window
+const lettore = $('lettore');
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+function pieno(on) { lettore.classList.toggle('pieno', on); document.body.classList.toggle('pieno', on); $('fs').textContent = on ? '✕' : '⛶'; $('fs').setAttribute('aria-label', on ? 'Esci dallo schermo intero' : 'Schermo intero'); }
+$('fs').onclick = () => {
+  if (lettore.classList.contains('pieno')) return pieno(false);
+  if (fsEl()) return (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  const req = lettore.requestFullscreen || lettore.webkitRequestFullscreen;
+  if (req) { try { const r = req.call(lettore); if (r && r.catch) r.catch(() => pieno(true)); return; } catch (e) { } }
+  pieno(true);
+};
+['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => { const on = !!fsEl(); $('fs').textContent = on ? '✕' : '⛶'; }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lettore.classList.contains('pieno')) pieno(false); });
+// back to the page: the audio may have been stopped by the system
+document.addEventListener('visibilitychange', () => { if (!document.hidden && playing) audioOn(); });
 $('scrub').addEventListener('input', e => { scrubbing = true; started = true; t = e.target.value / 1000 * DUR; lastFrame = -1; });
 $('scrub').addEventListener('change', () => { scrubbing = false; last = performance.now(); });
 canvas.addEventListener('click', () => playing ? pause() : play());
@@ -956,7 +991,7 @@ function tick(now) {
     const dt = Math.min(.1, (now - last) / 1000); last = now;
     const t0 = t; t = Math.min(DUR, t + dt);
     for (const e of F.EV) if (e[0] > t0 && e[0] <= t) pluck(e[1], e[2]);
-    if (t >= DUR) { playing = false; }
+    if (t >= DUR) { playing = false; if (mute) mute.pause(); }
   }
   const fi = Math.floor(t * 24);
   if (fi !== lastFrame) { F.render(t); lastFrame = fi; }

@@ -247,3 +247,25 @@ test('la lezione dei quadrilateri ha il film e i due schemi in PDF', async ({ pa
   }
   expect(errors).toEqual([]);
 });
+
+test('su iPhone (niente schermo intero del browser) il film riempie la finestra e l’audio parte', async ({ page }) => {
+  const errors = watch(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    delete Element.prototype.requestFullscreen; delete Element.prototype.webkitRequestFullscreen;
+    window.__audio = 0; const p = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function () { window.__audio++; return p.call(this).catch(() => { }); };
+  });
+  await page.goto('quadrilateri/');
+  await page.click('#fs');
+  await expect(page.locator('#lettore')).toHaveClass(/pieno/);
+  await expect(page.locator('#fs')).toHaveAttribute('aria-label', 'Esci dallo schermo intero');
+  const box = await page.locator('#lettore').boundingBox();
+  expect(box.width).toBe(390); expect(box.height).toBe(844);
+  await expect(page.locator('#pp')).toBeVisible();
+  await page.click('#pp');
+  expect(await page.evaluate(() => window.__audio)).toBeGreaterThan(0);
+  await page.click('#fs');
+  await expect(page.locator('#lettore')).not.toHaveClass(/pieno/);
+  expect(errors.filter(e => !e.includes('file esterno: blob:'))).toEqual([]);
+});
