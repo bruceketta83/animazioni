@@ -23,7 +23,7 @@ Il repo si chiama ancora `animazioni`, così gli indirizzi già condivisi restan
 | Gli angoli | Geometria | [`angoli/`](angoli/) | schema | – |
 | Addizione e sottrazione di angoli | Geometria | [`operazioni-angoli/`](operazioni-angoli/) | schema | – |
 | I triangoli | Geometria | [`triangoli/`](triangoli/) | video | 1:30 |
-| I quadrilateri | Geometria | [`quadrilateri/`](quadrilateri/) | film (2 film) + PDF | 0:46 + 1:24 |
+| I quadrilateri | Geometria | [`quadrilateri/`](quadrilateri/) | film + 2 schemi PDF | 1:35 |
 | Viaggio dentro la materia: l'atomo | Scienze | [`atomo/`](atomo/) | video | 1:46 |
 | Atomi e legami chimici | Scienze | [`legami/`](legami/) | video | 3:00 |
 | La regola dell'ottetto | Scienze | [`ottetto/`](ottetto/) | interattivo | – |
@@ -34,7 +34,7 @@ Il repo si chiama ancora `animazioni`, così gli indirizzi già condivisi restan
 1. Crea la cartella con un nome corto, senza spazi (per esempio `trapezio/`). L'indirizzo diventa `.../animazioni/trapezio/`.
 2. Metti la pagina:
    - **video**: copia `atomo/index.html` e cambia titolo e testi. Prepara il video senza ricodificarlo: `ffmpeg -i originale.mp4 -c copy -movflags +faststart trapezio/video.mp4`. Copertina del lettore: `ffmpeg -ss 30 -i trapezio/video.mp4 -frames:v 1 trapezio/poster.webp`. Ogni video sotto i 50 MB.
-   - **film**: tieni il lettore con gli stessi `id` (`#big`, `#pp`, `#scrub`, `#tc`, `#err`), come `quadrilateri/`. Più film nella stessa lezione: un solo lettore con i pulsanti `.cap` per scegliere il film (vedi `quadrilateri/`).
+   - **film**: tieni il lettore con gli stessi `id` (`#big`, `#pp`, `#scrub`, `#tc`, `#err`), come `quadrilateri/`.
    - **schema** (foglio A4 in PDF): copia `potenze/index.html` e cambia titolo e testi. Metti il PDF come `schema.pdf` e crea l'immagine: `pdftoppm -r 200 -png -singlefile schema.pdf s` e poi converti `s.png` in `schema.webp`. Nella pagina, `width` e `height` dell'immagine sono quelli del file.
    - **interattivo**: niente file da altri siti (CDN, Google Fonts). Se usa Tailwind, genera il CSS una volta e mettilo nella pagina, come `ottetto/`.
 3. Crea la copertina `img/trapezio.webp` (720 × 446).
@@ -96,14 +96,14 @@ Ogni carta può avere `"immagine"` (fronte) e `"immagine_retro"`.
 - `video.css`: lo stile delle pagine dei video.
 - `fonts/`: Cormorant Garamond e Cormorant SC (SIL Open Font License 1.1), ridotti all'alfabeto latino. Licenza di Plus Jakarta Sans, incorporato in `ottetto/`.
 - `img/`: le copertine.
-- `quadrilateri/`: i due film in un solo lettore, `ripasso.pdf` (presentazione 16:9), `formulario.pdf` (A4) con le loro anteprime `.webp`, e il quiz.
+- `quadrilateri/`: il film «Che quadrilatero è?», `schema.pdf` (4 pagine A4) e `schema-a-blocchi.pdf` (1 pagina A4) con le loro anteprime `.webp`.
 - `verbi-spagnolo/`: l'allenamento sui verbi e `schema.pdf` (2 pagine A4) con la sua anteprima `schema.webp`.
 - `tests/`: test automatici (Playwright). Controllano `lezioni.json`, la pagina per materia, ogni lezione secondo il suo tipo, il motore dei quiz con tutti i tipi di domanda (quiz di prova in `tests/fixtures/`) e le flashcard.
 
 ## Crediti
 
-Per i film dei quadrilateri e del parallelogramma, lo stile "Chinese Ink Wash" e il motore di pennello e carta di riso vengono dalla libreria [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) di Lemomo (LemoLab). Il codice del motore è sotto licenza MIT.
+Per il film dei quadrilateri, lo stile "Chinese Ink Wash" e il motore di pennello e carta di riso vengono dalla libreria [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) di Lemomo (LemoLab). Il codice del motore è sotto licenza MIT.
 
 La regola dell'ottetto usa stili generati con [Tailwind CSS](https://tailwindcss.com) 3.4 (licenza MIT) e il font Plus Jakarta Sans (SIL Open Font License 1.1).
 
-Il ripasso e il formulario dei quadrilateri usano il font Atkinson Hyperlegible (SIL Open Font License 1.1) e Lexend (SIL Open Font License 1.1), incorporati nei PDF.
+I due schemi dei quadrilateri usano il font Atkinson Hyperlegible (SIL Open Font License 1.1) e Lexend (SIL Open Font License 1.1), incorporati nei PDF.

@@ -28,10 +28,6 @@ a.back:hover{text-decoration:underline}
 .dopo .righe{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
 .dopo a{display:block;padding:14px 16px;border:1px solid var(--bar);border-radius:12px;color:var(--fg);text-decoration:none}
 .dopo a:hover,.dopo a:focus-visible{border-color:var(--acc,currentColor);outline:none}.dopo strong{display:block;font-size:22px}.dopo span{color:var(--muted);font-size:16px}
-.capitoli{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
-.cap{font:600 18px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--fg);background:none;border:1px solid var(--bar);border-radius:999px;padding:8px 16px;cursor:pointer}
-.cap span{color:var(--muted);font-weight:500;margin-left:6px}
-.cap[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}.cap[aria-pressed="true"] span{color:#fbe3df}
 .materiali{margin:24px 0 8px}.materiali h2{font:600 24px/1.2 "Cormorant SC","Cormorant Garamond",Georgia,serif;letter-spacing:.04em;margin:0 0 10px}
 .pdfs{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .pdf{display:block;border:1px solid var(--bar);border-radius:12px;overflow:hidden;color:var(--fg);text-decoration:none}
@@ -41,19 +37,15 @@ a.back:hover{text-decoration:underline}
 </style></head><body><main>
 <a class="back" href="../">← Tutte le lezioni</a>
 <h1>I quadrilateri</h1>
-<div class="capitoli" role="group" aria-label="Scegli il film">
-<button class="cap" data-film="0" aria-pressed="true">1 · I quadrilateri<span>0:46</span></button>
-<button class="cap" data-film="1" aria-pressed="false">2 · Il parallelogramma<span>1:24</span></button>
-</div>
 <div id="stage"><canvas id="c" width="1280" height="720"></canvas><button id="big" aria-label="Riproduci">▶</button></div>
 <div class="bar"><button id="pp" aria-label="Riproduci">▶</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Posizione"><span id="tc">0:00</span><button id="snd" aria-label="Audio">🔊</button><button id="fs" aria-label="Schermo intero">⛶</button></div>
-<p class="note">Due film per la scuola media: prima i quadrilateri (trapezi e deltoide), poi il parallelogramma con rettangolo, rombo e quadrato. Stile “Chinese Ink Wash” della libreria <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> di Lemomo (LemoLab), motore di pennello e carta di riso usato sotto licenza MIT, con colori a pigmento aggiunti.</p>
+<p class="note">Che quadrilatero è? Il film segue lo schema a blocchi: una domanda alla volta, dal quadrilatero scaleno al quadrato. Stile “Chinese Ink Wash” della libreria <a href="https://github.com/lemomo-ai/lemo-opuscar">Lemo-Opuscar</a> di Lemomo (LemoLab), motore di pennello e carta di riso usato sotto licenza MIT, con colori a pigmento aggiunti.</p>
 <div id="err">Questo browser non supporta WebGL2: il film non si può mostrare.</div>
-<section class="materiali" aria-label="Ripasso e formule">
-<h2>Ripasso e formule</h2>
+<section class="materiali" aria-label="Schemi da stampare">
+<h2>Schemi da stampare</h2>
 <div class="pdfs">
-<a class="pdf" href="ripasso.pdf"><img src="ripasso.webp" width="640" height="360" alt="Prima pagina del ripasso: i sei quadrilateri disegnati in fila" loading="lazy"><strong>📄 Ripasso</strong><span>19 pagine con figure, esercizi e soluzioni · PDF</span></a>
-<a class="pdf" href="formulario.pdf"><img src="formulario.webp" width="640" height="360" alt="Il formulario: le schede del parallelogramma e del rettangolo" loading="lazy"><strong>📄 Formulario</strong><span>4 pagine A4 da stampare · PDF</span></a>
+<a class="pdf" href="schema.pdf"><img src="schema.webp" width="640" height="906" alt="Prima pagina dello schema: le caratteristiche di tutti i quadrilateri" loading="lazy"><strong>📄 Schema</strong><span>4 pagine A4: caratteristiche, trapezi, parallelogrammi, deltoide · PDF</span></a>
+<a class="pdf" href="schema-a-blocchi.pdf"><img src="schema-a-blocchi.webp" width="640" height="906" alt="Lo schema a blocchi: domande SÌ e NO che portano a ogni quadrilatero" loading="lazy"><strong>📄 Schema a blocchi</strong><span>1 pagina A4: le domande per riconoscere il quadrilatero · PDF</span></a>
 </div>
 </section>
 <div id="dopo-qui"></div>
@@ -641,198 +633,56 @@ function pluck(f, g) {
   s.connect(lp).connect(gn).connect(AC.destination); s.start();
 }
 
-// ===== Film 2: Il parallelogramma =====
-const FILM_P = (() => {
-const DUR = 84;
-// ---------- timeline ----------
-const TH0 = Math.atan2(4, 3), D2R = PI / 180;
-const MB = monotone([[0, 6], [61.5, 6], [63.5, 6], [66, 6], [68, 5], [70.5, 5], [72.5, 4.5], [76.3, 4.5], [78.5, 6], [84, 6]]);
-const MS = monotone([[0, 5], [61.5, 5], [63.5, 4], [66, 4], [68, 5], [70.5, 5], [72.5, 4.5], [76.3, 4.5], [78.5, 5], [84, 5]]);
-const MT = monotone([[0, TH0], [61.5, TH0], [63.5, HP], [66, HP], [68, 60 * D2R], [70.5, 60 * D2R], [72.5, HP], [76.3, HP], [78.5, TH0], [84, TH0]]);
-
-const SUBS = [
-  [2.6, 7.8, 'Due coppie di rette parallele si incrociano:\necco un parallelogramma.'],
-  [8.4, 15.6, 'I lati opposti sono paralleli e uguali:\nhanno lo stesso colore.'],
-  [15.8, 20.6, 'Il perimetro è la somma dei 4 lati:\n2 × (6 + 5) = 22 cm.'],
-  [21.4, 26.8, 'Gli angoli opposti sono uguali:\ndue acuti e due ottusi.'],
-  [27.0, 32.6, 'Due angoli vicini, sullo stesso lato,\nsommano sempre 180°.'],
-  [33.4, 41.6, 'Le diagonali si tagliano a metà\nnel loro punto d’incontro.'],
-  [42.8, 47.4, 'L’altezza è perpendicolare alla base:\nqui misura 4 cm.'],
-  [47.6, 51.6, 'Taglia questo triangolo\ne spostalo dall’altra parte.'],
-  [51.8, 57.4, 'Ora è un rettangolo con la stessa area:\nbase × altezza.'],
-  [57.6, 61.2, 'Area del parallelogramma = 6 × 4 = 24 cm².'],
-  [61.6, 67.0, 'Anche il rettangolo è un parallelogramma:\nha 4 angoli retti.'],
-  [67.2, 71.0, 'Il rombo ha 4 lati uguali.'],
-  [71.2, 76.2, 'Il quadrato ha tutte e due le cose:\nlati uguali e angoli retti.'],
-];
-
-// ---------- the frame ----------
-function render(t) {
-  A.clear(); A.xf(RS, 0, 0);
-  const tq = Math.floor(t * 12) / 12;
-  G.b = MB(tq); G.s = MS(tq); G.th = MT(tq);
-  const g = geo(), { A: Pa, B: Pb, C: Pc, D: Pd } = g, ctr = ctrOf(g);
-
-  // ---- construction lines: two pairs of parallels ----
-  const cA = 1 - .7 * sm(t, 8, 9.5) - .3 * sm(t, 19, 20.5);
-  if (cA > 0) {
-    const ext = 1.3, u = [Math.cos(G.th), Math.sin(G.th)];
-    const L1 = [g.P(-ext, 0), g.P(G.b + g.dx + ext, 0)], L2 = [g.P(-ext - .2, g.dy), g.P(G.b + g.dx + ext, g.dy)];
-    const L3 = [g.P(-u[0] * ext, -u[1] * ext), g.P(u[0] * (G.s + ext), u[1] * (G.s + ext))];
-    const L4 = [g.P(G.b - u[0] * ext, -u[1] * ext), g.P(G.b + u[0] * (G.s + ext), u[1] * (G.s + ext))];
-    [[L1, 1.4], [L2, 2.4], [L3, 3.6], [L4, 4.6]].forEach(([L, t0], i) => line(L[0], L[1], 41 + i * 9, seg(t, t0, t0 + 1.1), cA, { w: 6, tone: TONE.zhong, dry: .45 }));
-  }
-
-  // ---- body wash + outline ----
-  const bodyA = .34 * sm(t, 5.6, 7);
-  const slide = t < 47.5 ? 0 : t < 57.5 ? eio(seg(tq, 48.2, 51)) : 1 - eio(seg(tq, 57.5, 59.5));
-  const areaMode = t > 47.3 && t < 60.5;
-  const H = g.P(g.dx, 0);
-  if (!areaMode) {
-    wash([Pa, Pb, Pc, Pd], INDIGO, bodyA, 7);
-    const op = seg(t, 6.2, 7.6);
-    [[Pa, Pb], [Pb, Pc], [Pc, Pd], [Pd, Pa]].forEach(([p, q], i) => line(p, q, 11 + i * 7, clamp(op * 4 - i), 1, { w: 10 }));
-  } else {
-    const off = slide * G.b * G.S;
-    const triK = sm(t, 47.3, 48);
-    wash([H, Pb, Pc, Pd], INDIGO, .34, 7);
-    const T = [Pa, H, Pd].map(p => [p[0] + off, p[1]]);
-    wash(T, OCHRE, lerp(.26, .5, triK), 9);
-    wash(T, INDIGO, .34 * (1 - triK), 8);
-    [[H, Pb], [Pb, Pc], [Pc, Pd]].forEach(([p, q], i) => line(p, q, 11 + i * 7, 1, 1, { w: 10 }));
-    line(Pd, H, 77, 1, lerp(.5, 1, triK), { w: 7, tone: TONE.nong });
-    [[T[0], T[1]], [T[2], T[0]], [T[1], T[2]]].forEach(([p, q], i) => line(p, q, 81 + i * 5, 1, 1, { w: i === 2 ? 7 : 10 }));
-    rightMark(H, Pb, Pd, 1 - sm(t, 48, 48.6), 90);
-    const rk = Math.min(sm(t, 51.2, 51.8), 1 - sm(t, 57.2, 57.6));
-    if (rk > 0) {
-      const Hp = [H[0] + G.b * G.S, H[1]];
-      inkText('b = 6 cm', (H[0] + Hp[0]) / 2, H[1] + 58, 44, rk, { align: 'center', wt: 600 });
-      inkText('h = 4 cm', H[0] - 30, (H[1] + Pd[1]) / 2 + 14, 44, rk, { wt: 600, align: 'right' });
-      rightMark(Hp, H, Pc, rk, 94);
-    }
-  }
-
-  // ---- scene 2: opposite sides ----
-  const sdA = 1 - sm(t, 20, 21);
-  if (t > 8.8 && sdA > 0) {
-    colorStroke(Pa, Pb, OCHRE, 201, seg(t, 9, 10), sdA); colorStroke(Pd, Pc, OCHRE, 202, seg(t, 10, 11), sdA);
-    colorStroke(Pa, Pd, GREEN, 203, seg(t, 12, 13), sdA); colorStroke(Pb, Pc, GREEN, 204, seg(t, 13, 14), sdA);
-    ticks(Pa, Pb, 1, 210, sdA * sm(t, 10.2, 10.6)); ticks(Pd, Pc, 1, 212, sdA * sm(t, 11, 11.4));
-    ticks(Pa, Pd, 2, 214, sdA * sm(t, 13.2, 13.6)); ticks(Pb, Pc, 2, 217, sdA * sm(t, 14, 14.4));
-    inkText('6 cm', (Pa[0] + Pb[0]) / 2, Pa[1] + 62, 44, sdA * sm(t, 11, 11.6), { align: 'center', wt: 600 });
-    const mL = mid(Pa, Pd); inkText('5 cm', mL[0] - 40, mL[1] + 12, 44, sdA * sm(t, 14, 14.6), { align: 'right', wt: 600 });
-  }
-  // vertex letters
-  const vA = Math.min(sm(t, 8.4, 9), 1 - sm(t, 41.6, 42.4));
-  if (vA > 0) [[Pa, 'A'], [Pb, 'B'], [Pc, 'C'], [Pd, 'D']].forEach(([p, s]) => {
-    let ox = p[0] - ctr[0], oy = p[1] - ctr[1]; const l = Math.hypot(ox, oy) || 1;
-    inkText(s, p[0] + ox / l * 40, p[1] + oy / l * 40 + 15, 46, vA, { align: 'center', wt: 600 });
-  });
-
-  // ---- scene 3: angles ----
-  const anA = 1 - sm(t, 32.6, 33.4);
-  if (t > 21.4 && anA > 0) {
-    angle(Pa, Pb, Pd, 62, OCHRE, 301, seg(t, 21.6, 22.4), anA, '53°');
-    angle(Pc, Pd, Pb, 62, OCHRE, 302, seg(t, 22.6, 23.4), anA, '53°');
-    angle(Pb, Pc, Pa, 50, GREEN, 303, seg(t, 24.4, 25.2), anA, '127°');
-    angle(Pd, Pa, Pc, 50, GREEN, 304, seg(t, 25.4, 26.2), anA, '127°');
-  }
-
-  // ---- scene 4: diagonals ----
-  const dgA = 1 - sm(t, 41.6, 42.4);
-  if (t > 33.4 && dgA > 0) {
-    line(Pa, Pc, 401, seg(t, 33.6, 34.8), dgA, { w: 5, tone: TONE.zhong, dry: .4 });
-    line(Pb, Pd, 402, seg(t, 34.8, 36), dgA, { w: 5, tone: TONE.zhong, dry: .4 });
-    const M = mid(Pa, Pc), k = clamp((t - 36.2) / .3);
-    cinnabarDot(M[0], M[1], 13 * back(k), k * dgA);
-    inkText('M', M[0], M[1] - 30, 42, k * dgA, { align: 'center', wt: 600 });
-    const tk = sm(t, 37, 37.5) * dgA;
-    ticks(Pa, M, 1, 410, tk); ticks(M, Pc, 1, 412, tk); ticks(Pb, M, 2, 414, tk); ticks(M, Pd, 2, 417, tk);
-    inkText('AM = MC', 140, 420, 62, sm(t, 37.6, 38.2) * dgA, { wt: 600 });
-    inkText('BM = MD', 140, 510, 62, sm(t, 38.2, 38.8) * dgA, { wt: 600 });
-  }
-
-  // ---- scene 5: height ----
-  const hA = Math.min(sm(t, 42.8, 43.2), 1 - sm(t, 47.2, 47.6));
-  if (hA > 0) {
-    dashed(Pd, H, 501, seg(t, 43, 44), hA, TONE.nong, 5);
-    rightMark(H, Pb, Pd, sm(t, 44, 44.4) * hA, 505);
-    inkText('h = 4 cm', H[0] + 22, (H[1] + Pd[1]) / 2 + 14, 42, sm(t, 44.4, 45) * hA, { wt: 600 });
-    inkText('b = 6 cm', (Pa[0] + Pb[0]) / 2, Pa[1] + 62, 44, sm(t, 45, 45.6) * hA, { align: 'center', wt: 600 });
-  }
-
-  // ---- scene 6: the family ----
-  const fam = [[63.6, 66.2, 'rettangolo'], [68.1, 70.7, 'rombo'], [72.6, 76.3, 'quadrato']];
-  for (const [a, b, name] of fam) inkText(name, 140, 470, 96, Math.min(sm(t, a, a + .5), 1 - sm(t, b, b + .4)), { wt: 600 });
-  const rt = clamp(1 - Math.abs(G.th - HP) / .06) * (t > 61 && t < 77 ? 1 : 0);
-  if (rt > 0) { rightMark(Pa, Pb, Pd, rt, 601); rightMark(Pb, Pc, Pa, rt, 603); rightMark(Pc, Pd, Pb, rt, 605); rightMark(Pd, Pa, Pc, rt, 607); }
-  const eq = clamp(1 - Math.abs(G.b - G.s) / .08) * (t > 61 && t < 77 ? 1 : 0);
-  if (eq > 0) [[Pa, Pb], [Pb, Pc], [Pc, Pd], [Pd, Pa]].forEach(([p, q], i) => ticks(p, q, 1, 620 + i * 3, eq));
-
-  // ---- left panel ----
-  const titA = Math.min(sm(t, .6, 2.2), 1 - sm(t, 7.6, 8.4));
-  inkText('il', 140, 250, 44, titA, { font: `600 44px ${SC}`, ls: 6 });
-  inkText('PARALLELOGRAMMA', 140, 330, 70, titA, { font: `600 70px ${SC}`, ls: 4 });
-  inkText('in inchiostro e colori', 144, 385, 34, titA * .8);
-  sealPara(140, 425, 66, sm(t, 2.2, 2.6) * (1 - sm(t, 7.6, 8.4)));
-
-  const pA = Math.min(sm(t, 16.4, 17), 1 - sm(t, 20.4, 21));
-  inkText('Perimetro', 140, 400, 60, pA, { wt: 600 });
-  inkText('= 2 × (6 + 5)', 140, 480, 54, pA);
-  inkText('= 22 cm', 140, 555, 54, sm(t, 17.4, 18) * pA);
-  const sA = Math.min(sm(t, 27.6, 28.2), 1 - sm(t, 32.6, 33.4));
-  inkText('53° + 127° = 180°', 140, 470, 66, sA, { wt: 600 });
-  const arA = Math.min(sm(t, 52.4, 53), 1 - sm(t, 60.6, 61.4));
-  inkText('Area = b × h', 140, 420, 66, arA, { wt: 600 });
-  inkText('= 6 × 4 = 24 cm²', 140, 505, 56, sm(t, 53.4, 54) * arA);
-
-  // ---- end inscription ----
-  const e = [78.8, 79.4, 80, 80.6];
-  ['Lati opposti: paralleli e uguali', 'Angoli opposti uguali; vicini: 180°', 'Diagonali: si tagliano a metà', 'Area = base × altezza']
-    .forEach((s, i) => inkText(s, 140, 280 + i * 78, 46, sm(t, e[i], e[i] + 1)));
-  sealPara(140, 590, 70, sm(t, 81.2, 81.6));
-
-  for (const [a, b, text] of SUBS) {
-    if (t < a || t > b) continue;
-    const k = Math.min(clamp((t - a) / .35), clamp((b - t) / .4));
-    inscription(text, 140, 905, k, 58);
-  }
-  comp(A, null, { paper: [0, 0, RS], bleed: 4, rim: .8, vig: .22, warm: .5 });
-}
-
-// ---------- sound: plucked string in a pentatonic mode (Karplus-Strong) ----------
-const N = { D2: 73.42, A2: 110, D3: 146.83, E3: 164.81, Fs3: 185, A3: 220, B3: 246.94, D4: 293.66, E4: 329.63, Fs4: 369.99, A4: 440, B4: 493.88, D5: 587.33, E5: 659.25 };
-const EV = [];
-const ev = (t, f, g = .25) => EV.push([t, f, g]);
-ev(.6, N.D2, .45); ev(1.0, N.A2, .25);
-[1.4, 2.4, 3.6, 4.6].forEach((t, i) => ev(t, [N.D3, N.A3, N.E3, N.B3][i], .18));
-ev(5.6, N.D4, .14); [6.2, 6.55, 6.9, 7.25].forEach((t, i) => ev(t, [N.Fs4, N.A4, N.B4, N.D5][i], .1));
-[9, 10, 12, 13].forEach((t, i) => ev(t, [N.D4, N.D4, N.A3, N.A3][i], .16));
-ev(16.4, N.D3, .2); ev(17.4, N.A3, .15); ev(17.45, N.Fs4, .12);
-[21.6, 22.6].forEach(t => ev(t, N.E4, .14)); [24.4, 25.4].forEach(t => ev(t, N.B3, .14));
-ev(27.6, N.D3, .2); ev(27.65, N.A3, .14); ev(27.7, N.D4, .12);
-ev(33.6, N.Fs3, .15); ev(34.8, N.A3, .15); ev(36.2, N.D5, .1); ev(37.6, N.Fs4, .1); ev(38.2, N.A4, .1);
-ev(43, N.D3, .18); ev(44, N.A3, .12); ev(48.2, N.D2, .35); [48.8, 49.4, 50, 50.6].forEach((t, i) => ev(t, [N.B4, N.A4, N.Fs4, N.E4][i], .1));
-ev(51.2, N.D3, .2); ev(52.4, N.A3, .15); ev(53.4, N.D4, .15); ev(53.45, N.Fs4, .12);
-ev(57.5, N.A2, .25); ev(61.6, N.D3, .18); ev(63.5, N.A3, .14); ev(68, N.B3, .14); ev(72.5, N.D4, .14);
-ev(76.3, N.A2, .25); ev(78.8, N.D2, .35); ev(79.4, N.A3, .12); ev(80, N.D4, .12); ev(80.6, N.E4, .12);
-ev(81.2, N.D3, .25); ev(81.25, N.A3, .18); ev(81.3, N.D4, .15);
-
-return { DUR, render, EV, poster: 7.2, titolo: 'Il parallelogramma' };
-})();
-
-// ===== Film 1: I quadrilateri =====
-const FILM_Q = (() => {
-  const S = [4.5, 9, 7, 8, 8, 9.5];               // titolo, generico, trapezio, tipi, area, deltoide
+// ===== Film: Che quadrilatero è? (lo schema a blocchi, una domanda alla volta) =====
+const FILM_S = (() => {
+  // titolo, per tutti, scaleno, deltoide, trapezio, tipi di trapezio, parallelogramma, angoli retti, angoli non retti, finale
+  const S = [5, 9.5, 8.5, 8.5, 10, 13, 9, 11, 11, 10];
   const T0 = S.reduce((a, d, i) => (a.push(i ? a[i - 1] + S[i - 1] : 0), a), []);
-  const DUR = T0[5] + S[5];
-  const BLOOM = { 2: 1, 4: 1, 5: 1 };              // scenes that open with an ink bloom
-  const Q = { A: [980, 740], B: [1620, 790], C: [1700, 270], D: [1110, 200] };
+  const NS = S.length, DUR = T0[NS - 1] + S[NS - 1];
+  const BLOOM = { 2: 1, 4: 1, 6: 1, 9: 1 };          // scenes that open with an ink bloom
+  const SC_FONT = '"Cormorant SC", "Cormorant Garamond", Georgia, serif';
+  // ---- the shapes: vertices A (bottom left), B (bottom right), C (top right), D (top left) ----
+  const SH = {
+    generico: [[980, 750], [1640, 790], [1700, 280], [1120, 210]],
+    scaleno: [[960, 760], [1660, 720], [1540, 250], [1150, 360]],
+    deltoide: [[1090, 430], [1310, 800], [1530, 430], [1310, 220]],
+    tsca: [[900, 740], [1680, 740], [1520, 340], [1040, 340]],
+    tret: [[930, 740], [1680, 740], [1400, 340], [930, 340]],
+    tiso: [[900, 740], [1680, 740], [1480, 340], [1100, 340]],
+    para: [[900, 740], [1500, 740], [1720, 340], [1120, 340]],
+    rett: [[960, 740], [1640, 740], [1640, 340], [960, 340]],
+    quad: [[1110, 740], [1510, 740], [1510, 340], [1110, 340]],
+    rombo: [[980, 740], [1420, 740], [1640, 359], [1200, 359]],
+  };
+  // keys: [[t, shape], ...]; from each key time the shape moves to the new one in 1.1 s
+  function morph(keys, t) {
+    let P = SH[keys[0][1]].map(p => p.slice());
+    for (let i = 1; i < keys.length; i++) {
+      const u = eio(seg(t, keys[i][0], keys[i][0] + 1.1)); if (u <= 0) break;
+      const Q = SH[keys[i][1]]; P = P.map((p, j) => [lerp(p[0], Q[j][0], u), lerp(p[1], Q[j][1], u)]);
+    }
+    return P;
+  }
   const ext = (p, q, e) => { const dx = q[0] - p[0], dy = q[1] - p[1], m = Math.hypot(dx, dy); return [[p[0] - dx / m * e, p[1] - dy / m * e], [q[0] + dx / m * e, q[1] + dy / m * e]]; };
   const edge = (p, q, seed, prog = 1, am = 1) => { const [a, b] = ext(p, q, 12); line(a, b, seed, prog, am, { w: 11 }); };
   const cen = (...P) => [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length];
   const k = (t, a, b) => sm(t, a, b);
   const win = (t, a, b, f = .4) => Math.min(sm(t, a, a + f), 1 - sm(t, b - f, b));
+  const wet = (str, x, y, size, t, t0, o = {}) => inkText(str, x, y, size, clamp((t - t0) / .45) * (o.am ?? 1), o);
+  const sub = (t, a, b, text) => { if (t >= a && t <= b) inscription(text, 140, 905, Math.min(clamp((t - a) / .35), clamp((b - t) / .4)), 54); };
+  // text in vermilion pigment (col layer)
+  function red(str, x, y, size, a, o = {}) {
+    if (a <= .003) return;
+    const c = A.cc; c.save(); c.globalAlpha = clamp(a); c.fillStyle = `rgb(${VERM.join(',')})`;
+    c.font = o.font || `600 ${size}px ${SC_FONT}`; c.textAlign = o.align || 'left';
+    try { c.letterSpacing = (o.ls ?? 3) + 'px'; } catch (e) { }
+    c.fillText(str, x, y); c.restore();
+  }
+  // the quadrilateral: indigo wash + four brush edges
+  function quad(P, seed, t = 99, t0 = -9, fill = .26) {
+    wash(P, INDIGO, fill * k(t, t0 + 1.2, t0 + 1.9), seed);
+    [[P[0], P[1]], [P[1], P[2]], [P[2], P[3]], [P[3], P[0]]].forEach(([p, q], i) => edge(p, q, seed * 7 + i * 5, seg(t, t0 + i * .3, t0 + .55 + i * .3)));
+  }
   function chevron(p, q, n, seed, am) {
     if (am <= 0) return;
     const ex = q[0] - p[0], ey = q[1] - p[1], L = Math.hypot(ex, ey), ux = ex / L, uy = ey / L, mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2;
@@ -842,135 +692,194 @@ const FILM_Q = (() => {
       line([cx - ux * 17 - uy * 15, cy - uy * 17 + ux * 15], [cx, cy], seed + i * 2 + 1, 1, am, { w: 4.5, tone: TONE.nong, dry: .3, prof: 'tip' });
     }
   }
+  // one question of the flowchart: question (ink), answer (vermilion), then the figure found and its features
+  // o = {q, a, at, name, nt, feat: [..], ft, y}
+  function ask(t, o, am = 1) {
+    if (am <= 0) return;
+    const y = o.y ?? 250, lines = o.q.split('\n').length;
+    wet(o.q, 140, y, 54, t, o.qt ?? .2, { wt: 600, am });
+    const ya = y + (lines - 1) * 66 + 78;
+    if (o.a) red(o.a, 140, ya, 62, clamp((t - o.at) / .3) * am);
+    if (o.name) {
+      red('→', 140, ya + 104, 70, clamp((t - o.nt) / .3) * am, { font: `600 70px ${SERIF}` });
+      wet(o.name, 222, ya + 104, o.name.length > 20 ? 60 : 74, t, o.nt, { wt: 600, am });
+      (o.feat || []).forEach((f, i) => wet('· ' + f, 222, ya + 168 + i * 54, 42, t, o.ft + i * .35, { am }));
+    }
+  }
   function sealQuad(x, y, Sz, am = 1, seed = 9) {
     if (am <= 0) return;
     const c = A.cc, jit = Sz * .02; c.save(); c.translate(x, y); c.beginPath();
     for (let i = 0; i < 28; i++) {
-      const t = i / 28 * 4, side = Math.floor(t), u = t - side;
+      const tt = i / 28 * 4, side = Math.floor(tt), u = tt - side;
       let px, py; if (side === 0) { px = u * Sz; py = 0; } else if (side === 1) { px = Sz; py = u * Sz; } else if (side === 2) { px = Sz - u * Sz; py = Sz; } else { px = 0; py = Sz - u * Sz; }
       px += (vnoise(seed + i * 1.3) - .5) * jit * 2; py += (vnoise(seed + 40 + i * 1.3) - .5) * jit * 2; i ? c.lineTo(px, py) : c.moveTo(px, py);
     }
     c.closePath(); c.fillStyle = `rgba(${VERM.join(',')},${clamp(am)})`; c.fill();
     c.globalCompositeOperation = 'destination-out'; c.strokeStyle = '#000'; c.fillStyle = '#000'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = Sz * .075;
     const P = pts => { c.beginPath(); pts.forEach(([a, b], i) => { const X = a * Sz, Y = b * Sz; i ? c.lineTo(X, Y) : c.moveTo(X, Y); }); c.stroke(); };
-    P([[.16, .78], [.82, .84], [.86, .22], [.3, .16], [.16, .78]]); P([[.16, .78], [.86, .22]]);
+    // a question mark inside a quadrilateral
+    P([[.16, .8], [.84, .84], [.86, .2], [.26, .14], [.16, .8]]);
+    P([[.38, .4], [.42, .3], [.52, .27], [.62, .32], [.62, .42], [.52, .5], [.51, .6]]);
+    c.beginPath(); c.arc(.51 * Sz, .71 * Sz, Sz * .045, 0, 7); c.fill();
     for (let i = 0; i < 50; i++) { const a = vnoise(seed + i * 3.7), b = vnoise(seed + 91 + i * 2.9); c.globalAlpha = .5 + .5 * vnoise(i * 1.1); c.beginPath(); c.arc(a * Sz, b * Sz, Sz * (.004 + .012 * vnoise(i * 5.3)), 0, 7); c.fill(); }
     c.restore();
   }
-  const sub = (t, a, b, text) => { if (t >= a && t <= b) inscription(text, 140, 905, Math.min(clamp((t - a) / .35), clamp((b - t) / .4)), 58); };
-  const wet = (str, x, y, size, t, t0, o = {}) => inkText(str, x, y, size, clamp((t - t0) / .45) * (o.am ?? 1), o);
+  // ticks on every side: n[i] marks on side i (0 = AB, 1 = BC, 2 = CD, 3 = DA)
+  const sideTicks = (P, n, seed, am) => n.forEach((m, i) => m && ticks(P[i], P[(i + 1) % 4], m, seed + i * 7, am));
+  const SIDES = P => [[P[0], P[1]], [P[1], P[2]], [P[2], P[3]], [P[3], P[0]]];
 
-  // ---- the six scenes; each paints into the current layer A at local time t ----
   const SC = [
-    // 0. Titolo: the brush paints a quadrilateral
+    // 0. Titolo
     t => {
-      const E = [[Q.D, Q.A], [Q.A, Q.B], [Q.B, Q.C], [Q.C, Q.D]];
-      wash([Q.A, Q.B, Q.C, Q.D], INDIGO, .26 * k(t, 1.8, 2.8), 7);
-      E.forEach(([p, q], i) => edge(p, q, 11 + i * 7, seg(t, .1 + i * .4, .8 + i * .4)));
-      const a = 1;
-      inkText('I QUADRILATERI', 140, 330, 76, a, { font: `600 76px ${SC_FONT}`, ls: 5 });
-      inkText('in inchiostro e colori', 144, 385, 34, a * .8);
-      sealQuad(140, 425, 66, k(t, 2.2, 2.6));
+      quad(SH.generico, 3, t, .1, .26);
+      inkText('CHE QUADRILATERO È?', 140, 330, 70, 1, { font: `600 70px ${SC_FONT}`, ls: 4 });
+      inkText('lo scopri con poche domande', 144, 390, 36, .85);
+      sealQuad(140, 430, 70, k(t, 2.4, 2.8));
     },
-    // 1. Lati, angoli, diagonali; due triangoli fanno 360°
+    // 1. Per tutti i quadrilateri
     t => {
-      const V = [Q.A, Q.B, Q.C, Q.D], E = [[Q.D, Q.A], [Q.A, Q.B], [Q.B, Q.C], [Q.C, Q.D]];
-      const ang = 1 - k(t, 4.4, 4.9);
-      wash(V, INDIGO, .26 * (1 - .6 * k(t, 4.6, 5.2)), 7);
-      wash([Q.A, Q.B, Q.C], OCHRE, .42 * k(t, 4.8, 5.4), 21);
-      wash([Q.A, Q.C, Q.D], GREEN, .38 * k(t, 5.2, 5.8), 22);
-      V.forEach((v, i) => angle(v, V[(i + 1) % 4], V[(i + 3) % 4], 64, i % 2 ? GREEN : OCHRE, 301 + i, seg(t, 1.0 + i * .35, 1.6 + i * .35), ang));
-      line(Q.A, Q.C, 401, seg(t, 2.6, 3.3), 1, { w: 6, tone: TONE.zhong, dry: .4 });
-      dashed(Q.B, Q.D, 402, seg(t, 3.0, 3.7), 1 - k(t, 4.4, 4.9));
-      E.forEach(([p, q], i) => edge(p, q, 11 + i * 7));
-      const c = cen(...V);
-      [['A', Q.A], ['B', Q.B], ['C', Q.C], ['D', Q.D]].forEach(([s, p], i) => {
-        const dx = p[0] - c[0], dy = p[1] - c[1], m = Math.hypot(dx, dy);
-        wet(s, p[0] + dx / m * 44, p[1] + dy / m * 44 + 15, 46, t, .2 + i * .15, { align: 'center', wt: 600 });
+      const P = SH.generico, ang = 1 - k(t, 5.0, 5.4);
+      quad(P, 3);
+      const c = cen(...P);
+      ['A', 'B', 'C', 'D'].forEach((s, i) => {
+        const p = P[i], dx = p[0] - c[0], dy = p[1] - c[1], m = Math.hypot(dx, dy);
+        wet(s, p[0] + dx / m * 46, p[1] + dy / m * 46 + 15, 46, t, .2 + i * .15, { align: 'center', wt: 600 });
       });
-      const pa = 1 - k(t, 4.4, 4.9);
-      wet('4 lati', 140, 420, 72, t, .6, { wt: 600, am: pa });
-      wet('4 angoli', 140, 510, 72, t, 1.4, { wt: 600, am: pa });
-      wet('2 diagonali', 140, 600, 72, t, 3.0, { wt: 600, am: pa });
-      const c1 = cen(Q.A, Q.B, Q.C), c2 = cen(Q.A, Q.C, Q.D);
-      wet('180°', c1[0], c1[1] + 16, 52, t, 5.4, { align: 'center', wt: 600 });
-      wet('180°', c2[0], c2[1] + 16, 52, t, 5.8, { align: 'center', wt: 600 });
-      wet('180° + 180°', 140, 470, 70, t, 6.3, { wt: 600 });
-      wet('= 360°', 140, 560, 80, t, 6.8, { wt: 600 });
-      sub(t, .4, 4.5, 'Un quadrilatero ha 4 lati, 4 angoli\ne 2 diagonali.');
-      sub(t, 4.8, 9, 'Una diagonale fa due triangoli:\ngli angoli sommano sempre 360°.');
+      const cols = [OCHRE, GREEN, VERM, INDIGO];
+      P.forEach((v, i) => angle(v, P[(i + 1) % 4], P[(i + 3) % 4], 66, cols[i], 701 + i, seg(t, 1.0 + i * .35, 1.6 + i * .35), 1));
+      line(P[0], P[2], 711, seg(t, 3.0, 3.6), ang, { w: 6, tone: TONE.zhong, dry: .4 });
+      line(P[1], P[3], 712, seg(t, 3.3, 3.9), ang, { w: 6, tone: TONE.zhong, dry: .4 });
+      wet('4 lati', 140, 300, 62, t, .5, { wt: 600, am: ang });
+      wet('4 vertici', 140, 375, 62, t, .9, { wt: 600, am: ang });
+      wet('4 angoli', 140, 450, 62, t, 1.4, { wt: 600, am: ang });
+      wet('2 diagonali', 140, 525, 62, t, 3.2, { wt: 600, am: ang });
+      wet('Somma degli', 140, 330, 58, t, 5.4, { wt: 600 });
+      wet('angoli interni', 140, 400, 58, t, 5.6, { wt: 600 });
+      red('= 360°', 140, 510, 96, k(t, 6.2, 6.6), { font: `600 96px ${SERIF}`, ls: 0 });
+      sub(t, .3, 4.8, 'Per tutti i quadrilateri:\n4 lati, 4 vertici, 4 angoli, 2 diagonali.');
+      sub(t, 5.1, 9.5, 'In ogni quadrilatero gli angoli interni\nsommano 360°.');
     },
-    // 2. Il trapezio: due basi parallele
+    // 2. Ha lati paralleli? NO → lati consecutivi uguali? NO → scaleno
     t => {
-      const A_ = [900, 740], B_ = [1680, 740], C_ = [1380, 340], D_ = [1000, 340];
-      wash([A_, B_, C_, D_], INDIGO, .26 * k(t, 1.4, 2.1), 31);
-      colorStroke(A_, B_, OCHRE, 501, seg(t, 2.0, 2.6), 1);
-      colorStroke(D_, C_, OCHRE, 502, seg(t, 2.5, 3.0), 1);
-      [[A_, B_], [B_, C_], [C_, D_], [D_, A_]].forEach(([p, q], i) => edge(p, q, 61 + i * 5, seg(t, -.1 + i * .38, .5 + i * .38)));
-      chevron(A_, B_, 2, 520, k(t, 3.0, 3.3)); chevron(D_, C_, 2, 530, k(t, 3.1, 3.4));
-      wet('base maggiore', 1290, 805, 42, t, 3.4, { align: 'center', wt: 600 });
-      wet('base minore', 1190, 300, 42, t, 3.7, { align: 'center', wt: 600 });
-      wet('lato obliquo', 905, 555, 38, t, 4.0, { align: 'right' });
-      wet('lato obliquo', 1585, 555, 38, t, 4.2, { align: 'left' });
-      sub(t, .5, 7, 'Il trapezio ha solo due lati paralleli:\nle basi.');
+      const P = SH.scaleno;
+      quad(P, 11, t, .1);
+      // the opposite sides go towards each other: they would meet
+      const v = win(t, 1.6, 4.0);
+      // AB and DC, made longer to the left, come closer: they are not parallel
+      const lft = (p, q) => { const dx = p[0] - q[0], dy = p[1] - q[1], m = Math.hypot(dx, dy); return [p[0] + dx / m * 230, p[1] + dy / m * 230]; };
+      dashed(P[3], lft(P[3], P[2]), 721, seg(t, 1.8, 2.4), v); dashed(P[0], lft(P[0], P[1]), 722, seg(t, 1.8, 2.4), v);
+      colorStroke(P[3], P[2], OCHRE, 723, seg(t, 1.6, 2.0), v); colorStroke(P[0], P[1], OCHRE, 724, seg(t, 1.6, 2.0), v);
+      sideTicks(P, [1, 2, 3, 4], 730, k(t, 5.2, 5.6));
+      ask(t, { q: 'Ha lati paralleli?', a: 'NO', at: 2.6, y: 230 });
+      ask(t, { q: 'Ha lati consecutivi\nuguali 2 a 2?', a: 'NO', at: 4.8, name: 'Quadrilatero scaleno', nt: 5.6, feat: ['nessun lato parallelo', 'lati tutti diversi'], ft: 6.2, y: 420 }, k(t, 3.6, 4.0));
+      sub(t, .3, 3.4, 'Prima domanda: ha lati paralleli?');
     },
-    // 3. Tre tipi di trapezio
+    // 3. Deltoide
     t => {
-      const k1 = eio(seg(t, 2.4, 3.2)), k2 = eio(seg(t, 5.0, 5.8));
-      const xd = lerp(lerp(1000, 1100, k1), 900, k2), xc = lerp(lerp(1380, 1480, k1), 1280, k2);
-      const A_ = [900, 740], B_ = [1680, 740], C_ = [xc, 340], D_ = [xd, 340];
-      wash([A_, B_, C_, D_], INDIGO, .26, 31);
-      colorStroke(A_, B_, OCHRE, 501, 1, 1); colorStroke(D_, C_, OCHRE, 502, 1, 1);
-      [[A_, B_], [B_, C_], [C_, D_], [D_, A_]].forEach(([p, q], i) => edge(p, q, 61 + i * 5));
-      chevron(A_, B_, 2, 520, 1); chevron(D_, C_, 2, 530, 1);
-      const isoA = win(t, 3.2, 5.0), retA = k(t, 5.8, 6.2);
-      ticks(D_, A_, 1, 540, isoA); ticks(B_, C_, 1, 545, isoA);
-      rightMark(A_, B_, D_, retA, 550, 34); rightMark(D_, C_, A_, retA, 552, 34);
-      const P = [['scaleno', 'lati obliqui diversi', -1, 2.3], ['isoscele', 'lati obliqui uguali', 3.1, 5.0], ['rettangolo', 'due angoli retti', 5.7, 99]];
-      P.forEach(([a, b, t0, t1]) => { const w = win(t, t0, t1); inkText(a, 140, 470, 96, w, { wt: 600 }); inkText(b, 140, 545, 46, w * .9); });
-      sub(t, .4, 2.4, 'Tre tipi di trapezio.');
+      const P = morph([[0, 'scaleno'], [.4, 'deltoide']], t);
+      quad(P, 11);
+      const tk = k(t, 2.6, 3.0);
+      colorStroke(P[3], P[0], OCHRE, 741, seg(t, 2.0, 2.4), 1); colorStroke(P[2], P[3], OCHRE, 742, seg(t, 2.0, 2.4), 1);
+      colorStroke(P[0], P[1], GREEN, 743, seg(t, 2.3, 2.7), 1); colorStroke(P[1], P[2], GREEN, 744, seg(t, 2.3, 2.7), 1);
+      sideTicks(P, [2, 2, 1, 1], 750, tk);
+      dashed(P[3], P[1], 761, seg(t, 4.6, 5.2), 1, TONE.nong, 5); dashed(P[0], P[2], 762, seg(t, 4.8, 5.4), 1, TONE.nong, 5);
+      rightMark([P[3][0], P[0][1]], P[2], P[1], k(t, 5.4, 5.7), 765, 30);
+      ask(t, { q: 'Nessun lato parallelo.\nHa lati consecutivi\nuguali 2 a 2?', a: 'SÌ', at: 2.9, name: 'Deltoide', nt: 3.6, feat: ['lati consecutivi uguali 2 a 2', 'diagonali perpendicolari'], ft: 4.4, y: 200 });
+      sub(t, 5.8, 8.5, 'Due coppie di lati vicini uguali:\nè un deltoide.');
     },
-    // 4. L'area del trapezio
+    // 4. Trapezio: 2 lati paralleli, altezza
     t => {
-      const A_ = [900, 760], B_ = [1680, 760], C_ = [1485, 467.5], D_ = [1095, 467.5], H = [1485, 760];
-      wash([A_, B_, C_], OCHRE, .42 * k(t, 2.4, 3.0), 41);
-      wash([A_, C_, D_], INDIGO, .34 * k(t, 2.8, 3.4), 42);
-      [[A_, B_], [B_, C_], [C_, D_], [D_, A_]].forEach(([p, q], i) => edge(p, q, 101 + i * 5, seg(t, -.1 + i * .32, .45 + i * .32)));
-      line(A_, C_, 121, seg(t, 1.6, 2.3), 1, { w: 6, tone: TONE.zhong, dry: .4 });
-      dashed(C_, H, 125, seg(t, 3.0, 3.5), 1, TONE.nong, 5);
-      rightMark(H, B_, C_, k(t, 3.3, 3.6), 127);
-      wet('B = 8 cm', 1290, 820, 44, t, 1.0, { align: 'center', wt: 600 });
-      wet('b = 4 cm', 1290, 430, 44, t, 1.3, { align: 'center', wt: 600 });
-      wet('h = 3 cm', 1610, 625, 44, t, 3.6, { wt: 600 });
-      wet('Area = (B + b) × h : 2', 140, 400, 56, t, 3.9, { wt: 600 });
-      wet('= (8 + 4) × 3 : 2', 140, 480, 52, t, 4.8);
-      wet('= 18 cm²', 140, 560, 64, t, 5.6, { wt: 600 });
-      sub(t, .5, 8, 'Una diagonale fa due triangoli\ncon la stessa altezza.');
+      const P = SH.tsca, [Ap, Bp, Cp, Dp] = P, H = [Dp[0], Ap[1]], K = [Cp[0], Ap[1]];
+      quad(P, 21, t, .1);
+      colorStroke(Ap, Bp, OCHRE, 801, seg(t, 1.6, 2.1), 1); colorStroke(Dp, Cp, OCHRE, 802, seg(t, 1.9, 2.3), 1);
+      chevron(Ap, Bp, 1, 810, k(t, 2.4, 2.7)); chevron(Dp, Cp, 1, 815, k(t, 2.5, 2.8));
+      ask(t, { q: 'Ha lati paralleli?', a: 'SÌ', at: 1.3, y: 230 });
+      ask(t, { q: 'Quanti?', a: '2', at: 2.3, name: 'Trapezio', nt: 2.8, feat: ['2 lati paralleli: le basi', 'gli altri 2: lati obliqui'], ft: 3.4, y: 370 }, k(t, 1.6, 1.9));
+      wet('B', 1290, 805, 46, t, 3.6, { align: 'center', wt: 600 });
+      wet('b', 1280, 315, 46, t, 3.8, { align: 'center', wt: 600 });
+      // height: perpendicular to the bases, the distance between them
+      dashed(Dp, H, 821, seg(t, 5.6, 6.2), 1, TONE.nong, 5); dashed(Cp, K, 822, seg(t, 6.0, 6.6), 1, TONE.nong, 5);
+      rightMark(H, Bp, Dp, k(t, 6.2, 6.5), 825); rightMark(K, Bp, Cp, k(t, 6.6, 6.9), 827);
+      wet('h', Dp[0] + 22, 560, 50, t, 6.4, { wt: 600 }); wet('h', Cp[0] - 46, 560, 50, t, 6.8, { wt: 600 });
+      sub(t, 5.4, 10, 'L’altezza h è perpendicolare alle basi:\nè la distanza tra le due basi.');
     },
-    // 5. Il deltoide, poi il sigillo
+    // 5. Tre tipi di trapezio
     t => {
-      const T = [1290, 200], L = [1090, 400], Bt = [1290, 800], R = [1490, 400], O = [1290, 400];
-      wash([T, R, Bt, L], INDIGO, .26 * k(t, 1.4, 2.1), 51);
-      colorStroke(T, R, OCHRE, 601, seg(t, 2.0, 2.5), 1); colorStroke(L, T, OCHRE, 602, seg(t, 2.0, 2.5), 1);
-      colorStroke(R, Bt, GREEN, 603, seg(t, 2.5, 3.0), 1); colorStroke(Bt, L, GREEN, 604, seg(t, 2.5, 3.0), 1);
-      [[T, R], [R, Bt], [Bt, L], [L, T]].forEach(([p, q], i) => edge(p, q, 141 + i * 5, seg(t, -.1 + i * .38, .5 + i * .38)));
-      const tk = k(t, 3.0, 3.3);
-      ticks(T, R, 1, 610, tk); ticks(L, T, 1, 612, tk); ticks(R, Bt, 2, 614, tk); ticks(Bt, L, 2, 618, tk);
-      dashed(T, Bt, 621, seg(t, 3.4, 4.0), 1, TONE.nong, 5); dashed(L, R, 622, seg(t, 3.6, 4.1), 1, TONE.nong, 5);
-      rightMark(O, R, Bt, k(t, 3.9, 4.2), 625);
-      wet('D = 6 cm', 1400, 645, 44, t, 4.2, { wt: 600 });
-      wet('d = 4 cm', 1530, 412, 44, t, 4.4, { wt: 600 });
-      wet('Area = D × d : 2', 140, 400, 56, t, 4.8, { wt: 600 });
-      wet('= 6 × 4 : 2 = 12 cm²', 140, 480, 52, t, 5.6);
-      sealQuad(140, 540, 72, k(t, 7.0, 7.4));
-      sub(t, .5, 9.5, 'Il deltoide: lati vicini uguali,\ndiagonali perpendicolari.');
+      const P = morph([[0, 'tsca'], [.6, 'tret'], [5.0, 'tiso'], [9.2, 'tsca']], t), [Ap, Bp, Cp, Dp] = P;
+      quad(P, 21);
+      colorStroke(Ap, Bp, OCHRE, 801, 1, 1); colorStroke(Dp, Cp, OCHRE, 802, 1, 1);
+      chevron(Ap, Bp, 1, 810, 1); chevron(Dp, Cp, 1, 815, 1);
+      const r = win(t, 1.6, 4.9);
+      rightMark(Ap, Bp, Dp, r, 850, 34); rightMark(Dp, Cp, Ap, r, 852, 34);
+      wet('h', Ap[0] - 46, 560, 50, t, 2.6, { wt: 600, am: r });
+      const iso = win(t, 6.0, 9.1);
+      ticks(Dp, Ap, 1, 860, iso); ticks(Bp, Cp, 1, 864, iso);
+      const sca = k(t, 10.2, 10.5);
+      ticks(Dp, Ap, 1, 870, sca); ticks(Bp, Cp, 2, 874, sca);
+      ask(t, { q: 'Ha 2 angoli retti?', a: 'SÌ', at: 1.6, name: 'Trapezio rettangolo', nt: 2.2, feat: ['2 angoli retti', 'un lato è l’altezza'], ft: 2.8, y: 230 }, win(t, -1, 4.9));
+      ask(t, { q: 'Ha 2 angoli retti? NO.\nHa i lati obliqui uguali?', a: 'SÌ', at: 6.0, name: 'Trapezio isoscele', nt: 6.6, feat: ['lati obliqui uguali'], ft: 7.2, y: 230, qt: 5.1 }, win(t, 5.0, 9.1));
+      ask(t, { q: 'Ha i lati obliqui uguali?', a: 'NO', at: 10.1, name: 'Trapezio scaleno', nt: 10.6, feat: ['lati obliqui diversi'], ft: 11.2, y: 230, qt: 9.3 }, k(t, 9.1, 9.5));
+      sub(t, .2, 1.6, 'Tre tipi di trapezio.');
+    },
+    // 6. Parallelogramma: paralleli 2 a 2, uguali 2 a 2
+    t => {
+      const P = SH.para, [Ap, Bp, Cp, Dp] = P;
+      quad(P, 31, t, .1);
+      colorStroke(Ap, Bp, OCHRE, 901, seg(t, 1.8, 2.2), 1); colorStroke(Dp, Cp, OCHRE, 902, seg(t, 2.0, 2.4), 1);
+      colorStroke(Bp, Cp, GREEN, 903, seg(t, 2.4, 2.8), 1); colorStroke(Ap, Dp, GREEN, 904, seg(t, 2.6, 3.0), 1);
+      chevron(Ap, Bp, 1, 910, k(t, 2.6, 2.9)); chevron(Dp, Cp, 1, 912, k(t, 2.6, 2.9));
+      chevron(Ap, Dp, 2, 914, k(t, 2.9, 3.2)); chevron(Bp, Cp, 2, 918, k(t, 2.9, 3.2));
+      sideTicks(P, [1, 2, 1, 2], 930, k(t, 4.4, 4.8));
+      ask(t, { q: 'Ha lati paralleli?', a: 'SÌ', at: 1.3, y: 230 });
+      ask(t, { q: 'Quanti?', a: '4', at: 2.4, name: 'Parallelogramma', nt: 3.0, feat: ['lati opposti paralleli 2 a 2', 'lati opposti uguali 2 a 2'], ft: 3.8, y: 370 }, k(t, 1.6, 1.9));
+      sub(t, 5.6, 9, 'Tutti i lati sono paralleli 2 a 2:\nè un parallelogramma.');
+    },
+    // 7. Angoli retti: rettangolo e quadrato
+    t => {
+      const P = morph([[0, 'para'], [.6, 'rett'], [6.0, 'quad']], t), [Ap, Bp, Cp, Dp] = P;
+      quad(P, 31);
+      const rr = k(t, 1.6, 2.0);
+      P.forEach((v, i) => rightMark(v, P[(i + 1) % 4], P[(i + 3) % 4], rr, 940 + i * 3, 32));
+      sideTicks(P, [1, 2, 1, 2], 930, win(t, -1, 6.0));
+      sideTicks(P, [1, 1, 1, 1], 960, k(t, 7.2, 7.6));
+      ask(t, { q: 'Ha angoli retti?', a: 'SÌ', at: 1.6, y: 230 });
+      ask(t, { q: 'Ha i lati tutti uguali?', a: 'NO', at: 3.0, name: 'Rettangolo', nt: 3.5, feat: ['lati uguali 2 a 2', '4 angoli retti'], ft: 4.1, y: 380 }, win(t, 2.0, 6.0));
+      ask(t, { q: 'Ha i lati tutti uguali?', a: 'SÌ', at: 7.2, name: 'Quadrato', nt: 7.7, feat: ['lati tutti uguali', '4 angoli retti'], ft: 8.3, y: 380, qt: 6.2 }, k(t, 6.0, 6.4));
+    },
+    // 8. Angoli non retti: rombo e parallelogramma generico
+    t => {
+      const P = morph([[0, 'quad'], [.5, 'para'], [1.8, 'rombo'], [6.4, 'para']], t);
+      quad(P, 31);
+      const rb = win(t, 2.6, 6.4);
+      sideTicks(P, [1, 1, 1, 1], 970, rb);
+      dashed(P[0], P[2], 981, seg(t, 4.2, 4.8), rb, TONE.nong, 5); dashed(P[1], P[3], 982, seg(t, 4.4, 5.0), rb, TONE.nong, 5);
+      const O = mid(P[0], P[2]); rightMark(O, P[2], P[1], k(t, 5.0, 5.3) * rb, 985, 26);
+      sideTicks(P, [1, 2, 1, 2], 990, k(t, 7.8, 8.2));
+      ask(t, { q: 'Ha angoli retti?', a: 'NO', at: .9, y: 230 });
+      ask(t, { q: 'Ha i lati tutti uguali?', a: 'SÌ', at: 2.8, name: 'Rombo', nt: 3.3, feat: ['lati tutti uguali', 'angoli non retti', 'diagonali perpendicolari'], ft: 3.9, y: 380 }, win(t, 1.6, 6.4));
+      ask(t, { q: 'Ha i lati tutti uguali?', a: 'NO', at: 7.6, name: 'Parallelogramma generico', nt: 8.1, feat: ['lati uguali 2 a 2', 'angoli non retti'], ft: 8.7, y: 380, qt: 6.6 }, k(t, 6.4, 6.8));
+    },
+    // 9. Finale: la famiglia
+    t => {
+      const F = [['Scaleno', 'scaleno'], ['Deltoide', 'deltoide'], ['Trapezio', 'tsca'], ['Parallelogramma', 'para'], ['Rettangolo', 'rett'], ['Rombo', 'rombo'], ['Quadrato', 'quad']];
+      const pos = [[1020, 300], [1310, 300], [1600, 300], [1020, 610], [1310, 610], [1600, 610], [1310, 880]];
+      F.forEach(([n, s], i) => {
+        const Q = SH[s], c = cen(...Q), sc = .28, t0 = .4 + i * .45, [x, y] = pos[i];
+        const P = Q.map(p => [x + (p[0] - c[0]) * sc, y - 20 + (p[1] - c[1]) * sc]);
+        wash(P, i < 2 ? INDIGO : i < 3 ? OCHRE : GREEN, .32 * k(t, t0 + .5, t0 + 1), 50 + i);
+        SIDES(P).forEach(([p, q], j) => line(p, q, 1100 + i * 9 + j, seg(t, t0 + j * .1, t0 + .3 + j * .1), 1, { w: 6 }));
+        wet(n, x, y + 110, 36, t, t0 + .4, { align: 'center', wt: 600 });
+      });
+      wet('Le domande', 140, 260, 58, t, .3, { wt: 600 });
+      ['1. Ha lati paralleli?', '2. Quanti?', '3. Ha angoli retti?', '4. Ha i lati uguali?'].forEach((q, i) => wet(q, 140, 350 + i * 66, 44, t, .8 + i * .5));
+      wet('Somma degli angoli: 360°', 140, 650, 44, t, 3.4, { wt: 600 });
+      sealQuad(140, 700, 72, k(t, 5.4, 5.8));
     },
   ];
-  const SC_FONT = '"Cormorant SC", "Cormorant Garamond", Georgia, serif';
 
   function paint(L, i, tl) {
     A = L; L.clear();
-    const s = 1 + .025 * ss(clamp(tl / S[i]));      // one slow push on every scene
+    const s = 1 + .02 * ss(clamp(tl / S[i]));      // one slow push on every scene
     L.xf(RS * s, -(s - 1) * 860, -(s - 1) * 360);
     SC[i](tl);
     A = LA;
@@ -978,7 +887,7 @@ const FILM_Q = (() => {
   function render(t) {
     t = clamp(t, 0, DUR - 1e-3);
     const tq = Math.floor(t * 24) / 24;
-    let i = 0; while (i < 5 && tq >= T0[i + 1]) i++;
+    let i = 0; while (i < NS - 1 && tq >= T0[i + 1]) i++;
     const tl = tq - T0[i];
     if (BLOOM[i] && tl < 1) {
       paint(LA, i - 1, S[i - 1]); paint(LB, i, tl);
@@ -989,23 +898,27 @@ const FILM_Q = (() => {
     }
   }
 
-  // ---- sound ----
+  // ---- sound: a low note for each question, a bright one for SÌ, a soft one for NO ----
   const EV = [], ev = (t, f, g = .25) => EV.push([t, f, g]);
-  const N = { D2: 73.42, A2: 110, D3: 146.83, E3: 164.81, Fs3: 185, A3: 220, B3: 246.94, D4: 293.66, E4: 329.63, Fs4: 369.99, A4: 440, B4: 493.88, D5: 587.33, E5: 659.25 };
-  ev(.2, N.D2, .45); [.1, .5, .9, 1.3].forEach((t, i) => ev(t, [N.A3, N.D4, N.E4, N.A4][i], .16)); ev(2.2, N.D5, .1);
-  let b = T0[1];
-  [1.0, 1.35, 1.7, 2.05].forEach((t, i) => ev(b + t, [N.D4, N.E4, N.Fs4, N.A4][i], .12));
-  ev(b + 2.6, N.A3, .15); ev(b + 4.8, N.D3, .18); ev(b + 5.2, N.A3, .14); ev(b + 6.3, N.D4, .14); ev(b + 6.8, N.Fs4, .14);
-  b = T0[2]; ev(b, N.B3, .2); [.4, .8, 1.1].forEach((t, i) => ev(b + t, [N.D4, N.Fs4, N.E4][i], .13)); ev(b + 2.0, N.Fs4, .12); ev(b + 2.5, N.A4, .12);
-  b = T0[3]; ev(b + 2.4, N.D4, .14); ev(b + 3.2, N.A4, .12); ev(b + 5.0, N.E4, .14); ev(b + 5.8, N.B4, .12);
-  b = T0[4]; ev(b, N.A2, .25); ev(b + 1.6, N.A3, .14); ev(b + 2.4, N.E4, .12); ev(b + 2.8, N.Cs4 || 277.18, .12); ev(b + 5.6, N.A4, .16);
-  b = T0[5]; ev(b, N.D3, .22); [.3, .7, 1.1].forEach((t, i) => ev(b + t, [N.Fs4, N.A4, N.B4][i], .12)); ev(b + 5.6, N.D5, .12);
-  ev(b + 7.0, N.D2, .4); ev(b + 7.02, N.A3, .2); ev(b + 7.04, N.D4, .18); ev(b + 7.06, N.Fs4, .15);
-  return { DUR, render, EV, poster: 3.2, titolo: 'I quadrilateri' };
+  const N = { D2: 73.42, A2: 110, D3: 146.83, E3: 164.81, Fs3: 185, A3: 220, B3: 246.94, D4: 293.66, E4: 329.63, Fs4: 369.99, A4: 440, B4: 493.88, D5: 587.33 };
+  const si = t => { ev(t, N.D4, .14); ev(t + .25, N.A4, .12); }, no = t => { ev(t, N.A3, .15); ev(t + .25, N.E3, .14); };
+  const nome = t => [0, .3, .6].forEach((d, i) => ev(t + d, [N.Fs4, N.A4, N.D5][i], .1));
+  ev(.2, N.D2, .45); [.1, .5, .9, 1.3].forEach((d, i) => ev(d, [N.A3, N.D4, N.E4, N.A4][i], .16)); ev(2.5, N.D5, .1);
+  let b = T0[1]; [.5, .9, 1.4, 3.2].forEach(d => ev(b + d, N.D4, .1)); ev(b + 5.4, N.D3, .18); ev(b + 6.2, N.A4, .14);
+  b = T0[2]; ev(b, N.B3, .18); no(b + 2.6); no(b + 4.8); nome(b + 5.6);
+  b = T0[3]; si(b + 2.9); nome(b + 3.6); ev(b + 5.4, N.E4, .12);
+  b = T0[4]; ev(b, N.D3, .2); si(b + 1.3); ev(b + 2.3, N.Fs4, .12); nome(b + 2.8); ev(b + 5.6, N.A3, .14);
+  b = T0[5]; si(b + 1.6); nome(b + 2.2); si(b + 6.0); nome(b + 6.6); no(b + 10.1); nome(b + 10.6);
+  b = T0[6]; ev(b, N.A2, .25); si(b + 1.3); ev(b + 2.4, N.B3, .14); nome(b + 3.0);
+  b = T0[7]; si(b + 1.6); no(b + 3.0); nome(b + 3.5); si(b + 7.2); nome(b + 7.7);
+  b = T0[8]; no(b + .9); si(b + 2.8); nome(b + 3.3); no(b + 7.6); nome(b + 8.1);
+  b = T0[9]; ev(b, N.D3, .22); [.4, .85, 1.3, 1.75, 2.2, 2.65, 3.1].forEach((d, i) => ev(b + d, [N.D4, N.E4, N.Fs4, N.A4, N.B4, N.A4, N.D5][i], .1));
+  ev(b + 5.4, N.D2, .4); ev(b + 5.42, N.A3, .2); ev(b + 5.44, N.D4, .18); ev(b + 5.46, N.Fs4, .15);
+  return { DUR, render, EV, poster: 3.2, titolo: 'Che quadrilatero è?' };
 })();
 
-// ---------- player: one stage, two films ----------
-const FILMS = [FILM_Q, FILM_P];
+// ---------- player ----------
+const FILMS = [FILM_S];
 let F = FILMS[0], DUR = F.DUR;
 const $ = id => document.getElementById(id);
 let t = F.poster, playing = false, last = 0, lastFrame = -1, scrubbing = false, started = false;

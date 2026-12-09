@@ -73,9 +73,9 @@
     {
       "id": "quadrilateri", "materia": "geometria", "tipo": "film",
       "titolo": "I quadrilateri",
-      "descrizione": "Due film: quadrilateri, trapezi e deltoide; poi parallelogramma, rettangolo, rombo e quadrato. Con ripasso e formulario in PDF.",
-      "copertina": "img/quadrilateri.webp", "alt": "Un quadrilatero disegnato a inchiostro, diviso da una diagonale in due triangoli di 180°",
-      "durata": "0:46 + 1:24", "quiz": true, "flashcard": false
+      "descrizione": "Che quadrilatero è? Un film segue lo schema a blocchi, una domanda alla volta. Con lo schema e lo schema a blocchi in PDF.",
+      "copertina": "img/quadrilateri.webp", "alt": "Un quadrilatero disegnato a inchiostro e il titolo «Che quadrilatero è?»",
+      "durata": "1:35", "quiz": false, "flashcard": false, "schema": true
     },
     {
       "id": "atomo", "materia": "scienze", "tipo": "video",
