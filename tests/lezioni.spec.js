@@ -269,3 +269,17 @@ test('su iPhone (niente schermo intero del browser) il film riempie la finestra 
   await expect(page.locator('#lettore')).not.toHaveClass(/pieno/);
   expect(errors.filter(e => !e.includes('file esterno: blob:'))).toEqual([]);
 });
+
+test('la Riforma protestante mostra tutte le 12 pagine e il quiz parte', async ({ page }) => {
+  const errors = watch(page);
+  await page.goto('riforma-protestante/');
+  await expect(page.locator('.pagine img')).toHaveCount(12);
+  await expect(page.locator('a.back')).toHaveText('← Storia');
+  for (const img of await page.locator('.pagine img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth >= 1240)).toBe(true);
+  }
+  await page.goto('quiz/?lezione=riforma-protestante');
+  await expect(page.locator('h1')).toContainText('la Riforma protestante');
+  expect(errors).toEqual([]);
+});
