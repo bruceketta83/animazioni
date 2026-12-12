@@ -90,6 +90,8 @@ footer a { color: var(--muted); }
 .btn { min-height: 46px; padding: 8px 18px; border-radius: 10px; border: 1px solid var(--fg); background: transparent; cursor: pointer; font-size: 19px; text-decoration: none; color: var(--fg); display: inline-flex; align-items: center; }
 .btn.primario { background: var(--fg); color: var(--bg); }
 .btn:disabled { opacity: .4; cursor: default; }
+.btn.piccolo { min-height: 38px; font-size: 16px; padding: 4px 12px; border-color: var(--line); color: var(--muted); }
+.conta.da-ripassare { color: var(--ko); margin-top: 4px; }
 .punteggio { font: 600 48px/1.1 "Cormorant SC", "Cormorant Garamond", Georgia, serif; margin: 6px 0; }
 .errore { color: var(--ko); }
 

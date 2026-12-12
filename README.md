@@ -82,6 +82,8 @@ La pagina iniziale del sito legge `lezioni.json`: i numeri dei riquadri per mate
 - `aperta` e `completa`: maiuscole, accenti e punteggiatura non contano.
 - Ogni domanda può avere `"spiegazione"` (mostrata dopo la risposta) e `"immagine"` (file nella cartella della lezione) con `"alt"`.
 - Il miglior punteggio resta salvato nel browser.
+- `"ripasso": true` (in alto, vicino a `mescola_domande`): il quiz impara gli errori, come il quiz dei verbi spagnoli. Ogni domanda ha un `"id"` fisso (es. `"idee-3"`) e un punteggio salvato nel browser: giusta +1 (fino a 5), sbagliata −2 (fino a −5). All'inizio si sceglie «Fai il quiz completo» o «🔁 Ripassa gli errori»: il ripasso propone fino a 10 domande con punteggio negativo, prima le più sbagliate. Nel ripasso una domanda sbagliata torna 3 domande dopo, una volta per giro. Esempio: `riforma-protestante/quiz.json`.
+- Il quiz non mescola le opzioni: metti la risposta giusta in posizioni diverse.
 
 ### Formato di `flashcard.json`
 
