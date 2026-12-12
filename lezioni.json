@@ -16,11 +16,11 @@
       "durata": "2:00", "lingua": "In inglese", "quiz": true, "flashcard": false
     },
     {
-      "id": "riforma-protestante", "materia": "storia", "tipo": "schema",
+      "id": "riforma-protestante", "materia": "storia", "tipo": "video",
       "titolo": "La Riforma protestante",
-      "descrizione": "Le indulgenze, Lutero e le 95 tesi, la nascita dei protestanti e la pace di Augusta: linea del tempo, mappa mentale, tabella e spina di pesce.",
-      "copertina": "img/riforma-protestante.webp", "alt": "La prima pagina della scheda: indice, come studiare e i colori",
-      "quiz": true, "flashcard": false
+      "descrizione": "Un video di 45 secondi dal 1515 al 1529, poi lo schema: le indulgenze, Lutero e le 95 tesi, la nascita dei protestanti e la pace di Augusta.",
+      "copertina": "img/riforma-protestante.webp", "alt": "Lutero davanti alla porta della chiesa di Wittenberg, con il foglio delle tesi",
+      "durata": "0:45", "quiz": true, "flashcard": false, "schema": true
     },
     {
       "id": "insiemi", "materia": "aritmetica", "tipo": "schema",
