@@ -1,7 +1,11 @@
 /* Motore dei quiz: quiz/?lezione=atomo legge atomo/quiz.json.
    Tipi di domanda (formato completo nel README):
    scelta (una o più risposte giuste), vf, completa, ordina, abbina, aperta, numero.
-   Il miglior punteggio resta salvato nel browser (localStorage). */
+   Il miglior punteggio resta salvato nel browser (localStorage).
+   Con "ripasso": true nel quiz.json il quiz impara gli errori, come il quiz dei verbi spagnoli:
+   ogni domanda ha un punteggio (giusta +1 fino a 5, sbagliata −2 fino a −5).
+   «Ripassa gli errori» propone le domande con punteggio negativo, prima le più sbagliate;
+   una domanda sbagliata nel ripasso torna di nuovo 3 domande dopo (una volta per giro). */
 const $ = (id) => document.getElementById(id);
 
 function crea(tag, attr = {}, testo) {
@@ -223,14 +227,61 @@ async function avvia() {
   $('back').href = `../${id}/`;
   $('back').textContent = `← ${lezione ? lezione.titolo : 'Torna alla lezione'}`;
 
-  const domande = quiz.mescola_domande ? mescola(quiz.domande) : quiz.domande;
-  let n = 0, giuste = 0;
+  // ---- memoria degli errori (solo con "ripasso": true) ----
+  const RIP = !!quiz.ripasso, MEM_KEY = `lezioni-ripasso-${id}`;
+  const chiave = (d) => d.id || `d${quiz.domande.indexOf(d)}`;
+  let mem = {};
+  try { mem = JSON.parse(localStorage.getItem(MEM_KEY) || '{}') || {}; } catch (e) { mem = {}; }
+  const salvaMem = () => { try { localStorage.setItem(MEM_KEY, JSON.stringify(mem)); } catch (e) { /* niente */ } };
+  const punti = (d) => (mem[chiave(d)] || {}).punti || 0;
+  function segna(d, ok) {
+    const m = mem[chiave(d)] || (mem[chiave(d)] = { punti: 0, sbagliate: 0 });
+    m.punti = ok ? Math.min(5, m.punti + 1) : Math.max(-5, m.punti - 2);
+    if (!ok) m.sbagliate++;
+    salvaMem();
+  }
+  // le domande da ripassare: punteggio negativo, prima le più sbagliate (al massimo 10)
+  const daRipassare = () => quiz.domande.map((d, i) => ({ d, i, p: punti(d) })).filter(x => x.p < 0)
+    .sort((a, b) => a.p - b.p || a.i - b.i).slice(0, 10).map(x => x.d);
+
+  let domande = quiz.mescola_domande ? mescola(quiz.domande) : quiz.domande.slice();
+  let n = 0, giuste = 0, modo = 'tutto', tornate = new Set();
+  function parti(m) {
+    modo = m; n = 0; giuste = 0; tornate = new Set();
+    domande = m === 'ripasso' ? daRipassare() : quiz.mescola_domande ? mescola(quiz.domande) : quiz.domande.slice();
+    domanda();
+  }
+
+  function inizio() {
+    box.textContent = '';
+    const pan = crea('div', { class: 'pannello', id: 'inizio' });
+    const err = daRipassare().length;
+    pan.append(crea('p', {}, `Il quiz ha ${quiz.domande.length} domande. Ricorda le domande che sbagli e te le fa ripassare.`));
+    pan.append(crea('p', { class: 'conta', id: 'stato-ripasso' }, err ? `Domande da ripassare: ${err}` : 'Nessuna domanda da ripassare, per ora.'));
+    const azioni = crea('div', { class: 'azioni' });
+    const tutto = crea('button', { type: 'button', class: 'btn primario', id: 'tutto' }, 'Fai il quiz completo');
+    tutto.onclick = () => parti('tutto');
+    azioni.append(tutto);
+    if (err) {
+      const rip = crea('button', { type: 'button', class: 'btn', id: 'ripassa' }, `🔁 Ripassa gli errori (${err})`);
+      rip.onclick = () => parti('ripasso');
+      azioni.append(rip);
+    }
+    pan.append(azioni);
+    if (Object.keys(mem).length) {
+      const az = crea('button', { type: 'button', class: 'btn piccolo', id: 'azzera' }, 'Azzera la memoria degli errori');
+      az.onclick = () => { if (confirm('Vuoi cancellare la memoria degli errori?')) { mem = {}; try { localStorage.removeItem(MEM_KEY); } catch (e) { /* niente */ } inizio(); } };
+      const riga = crea('div', { class: 'azioni' }); riga.append(az); pan.append(riga);
+    }
+    box.append(pan);
+  }
 
   function domanda() {
     box.textContent = '';
     const d = domande[n];
     const pan = crea('div', { class: 'pannello' });
-    pan.append(crea('div', { class: 'conta', id: 'conta' }, `Domanda ${n + 1} di ${domande.length}`));
+    pan.append(crea('div', { class: 'conta', id: 'conta' }, `${modo === 'ripasso' ? '🔁 Ripasso · ' : ''}Domanda ${n + 1} di ${domande.length}`));
+    if (RIP && punti(d) < 0) pan.append(crea('div', { class: 'conta da-ripassare' }, '⚠️ Questa domanda l’hai sbagliata: fai attenzione.'));
     const bar = crea('div', { class: 'avanzamento', 'aria-hidden': 'true' });
     const fill = crea('div');
     fill.style.width = `${(n / domande.length) * 100}%`;
@@ -257,6 +308,14 @@ async function avvia() {
       msg.textContent = '';
       const { ok, risposta } = h.verifica();
       if (ok) giuste++;
+      if (RIP) {
+        segna(d, ok);
+        // nel ripasso una domanda sbagliata torna 3 domande dopo (una volta per giro)
+        if (modo === 'ripasso' && !ok && !tornate.has(chiave(d))) {
+          tornate.add(chiave(d));
+          domande.splice(Math.min(n + 4, domande.length), 0, d);
+        }
+      }
       const es = crea('div', { class: `esito ${ok ? 'ok' : 'ko'}`, role: 'status' });
       es.append(crea('div', { class: 'titolo' }, ok ? '✓ Giusto!' : '✗ Non è giusto.'));
       if (!ok && risposta) es.append(crea('div', {}, `Risposta giusta: ${risposta}`));
@@ -273,23 +332,30 @@ async function avvia() {
     const tot = domande.length;
     let best = null;
     try { best = JSON.parse(localStorage.getItem(`lezioni-quiz-${id}`) || 'null'); } catch (e) { /* niente */ }
-    const record = !best || giuste > best.giuste || best.totale !== tot;
+    const record = modo === 'tutto' && (!best || giuste > best.giuste || best.totale !== tot);
     if (record) { try { localStorage.setItem(`lezioni-quiz-${id}`, JSON.stringify({ giuste, totale: tot })); } catch (e) { /* niente */ } }
     const pan = crea('div', { class: 'pannello', id: 'fine' });
     pan.append(crea('div', { class: 'conta' }, 'Risultato'));
     pan.append(crea('div', { class: 'punteggio' }, `${giuste} / ${tot}`));
-    const frase = giuste === tot ? 'Tutte giuste. Ottimo lavoro!' : giuste >= tot * 0.7 ? 'Molto bene!' : giuste >= tot / 2 ? 'Ci sei quasi: riguarda il video e riprova.' : 'Riguarda il video, poi riprova il quiz.';
+    const frase = modo === 'ripasso' ? (giuste === tot ? 'Ripasso perfetto!' : 'Ogni ripasso aiuta: riprova tra un po’.') : giuste === tot ? 'Tutte giuste. Ottimo lavoro!' : giuste >= tot * 0.7 ? 'Molto bene!' : giuste >= tot / 2 ? 'Ci sei quasi: riguarda la lezione e riprova.' : 'Riguarda la lezione, poi riprova il quiz.';
     pan.append(crea('p', {}, frase));
-    pan.append(crea('p', { class: 'conta' }, record && best ? 'Nuovo miglior punteggio!' : best ? `Miglior punteggio: ${best.giuste} / ${best.totale}` : ''));
+    if (modo === 'tutto') pan.append(crea('p', { class: 'conta' }, record && best ? 'Nuovo miglior punteggio!' : best ? `Miglior punteggio: ${best.giuste} / ${best.totale}` : ''));
     const azioni = crea('div', { class: 'azioni' });
-    const rifai = crea('button', { type: 'button', class: 'btn primario', id: 'rifai' }, 'Rifai il quiz');
-    rifai.onclick = () => { n = 0; giuste = 0; domanda(); };
+    const err = RIP ? daRipassare().length : 0;
+    if (RIP) pan.append(crea('p', { class: 'conta', id: 'stato-ripasso' }, err ? `Domande ancora da ripassare: ${err}` : 'Nessuna domanda da ripassare. Bravissima!'));
+    if (err) {
+      const rip = crea('button', { type: 'button', class: 'btn primario', id: 'ripassa' }, `🔁 Ripassa gli errori (${err})`);
+      rip.onclick = () => parti('ripasso');
+      azioni.append(rip);
+    }
+    const rifai = crea('button', { type: 'button', class: err ? 'btn' : 'btn primario', id: 'rifai' }, modo === 'ripasso' ? 'Fai il quiz completo' : 'Rifai il quiz');
+    rifai.onclick = () => parti('tutto');
     azioni.append(rifai, crea('a', { class: 'btn', href: `../${id}/` }, 'Torna alla lezione'));
     pan.append(azioni);
     box.append(pan);
   }
 
-  domanda();
+  RIP ? inizio() : domanda();
 }
 
 avvia();

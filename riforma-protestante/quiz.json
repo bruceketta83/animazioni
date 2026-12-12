@@ -1,51 +1,93 @@
 {
  "titolo": "Quiz: la Riforma protestante",
  "mescola_domande": false,
+ "ripasso": true,
  "domande": [
   {
-   "tipo": "vf",
-   "testo": "Lutero era un monaco tedesco.",
-   "giusta": true,
-   "spiegazione": "Martin Lutero era un monaco agostiniano tedesco."
+   "id": "parole-1",
+   "tipo": "abbina",
+   "testo": "Le parole da sapere (1). Abbina la parola al suo significato.",
+   "coppie": [
+    [
+     "Indulgenza",
+     "Uno «sconto» sulla pena del Purgatorio"
+    ],
+    [
+     "Bolla",
+     "Un documento ufficiale del Papa"
+    ],
+    [
+     "Ritrattare",
+     "Dire che le proprie idee sono sbagliate"
+    ],
+    [
+     "Scomunica",
+     "Il Papa caccia una persona dalla Chiesa"
+    ]
+   ],
+   "spiegazione": "Rileggi la pagina «Le parole da sapere»."
   },
   {
-   "tipo": "vf",
-   "testo": "Le 95 tesi erano scritte in latino.",
-   "giusta": false,
-   "spiegazione": "Erano scritte in tedesco: così tutti le potevano capire."
+   "id": "parole-2",
+   "tipo": "abbina",
+   "testo": "Le parole da sapere (2). Abbina la parola al suo significato.",
+   "coppie": [
+    [
+     "Eretico",
+     "Ha idee contrarie a quelle della Chiesa"
+    ],
+    [
+     "Dieta",
+     "Assemblea dell'imperatore e dei principi tedeschi"
+    ],
+    [
+     "Decima",
+     "Tassa dei contadini: un decimo del raccolto"
+    ],
+    [
+     "Tesi",
+     "Un'idea che una persona spiega e difende"
+    ]
+   ],
+   "spiegazione": "Lutero scrive 95 tesi. La Dieta di Worms e la Dieta di Spira sono assemblee."
   },
   {
-   "tipo": "vf",
-   "testo": "Leone X vendeva le indulgenze per costruire San Pietro.",
-   "giusta": true,
-   "spiegazione": "Nel 1515 papa Leone X vende le indulgenze per pagare la basilica di San Pietro."
+   "id": "parole-3",
+   "tipo": "completa",
+   "consegna": "Completa con la parola giusta.",
+   "testo": "Per Lutero tutti i cristiani sono sacerdoti: è il ___ universale.",
+   "risposte": [
+    [
+     "sacerdozio"
+    ]
+   ],
+   "opzioni": [
+    [
+     "sacerdozio",
+     "sacramento",
+     "Purgatorio"
+    ]
+   ],
+   "spiegazione": "Sacerdozio universale: ogni cristiano può leggere la Bibbia da solo."
   },
   {
-   "tipo": "vf",
-   "testo": "Per Lutero i sacramenti sono sette.",
-   "giusta": false,
-   "spiegazione": "Per Lutero sono due: battesimo ed eucarestia."
+   "id": "tempo-1",
+   "tipo": "ordina",
+   "testo": "Metti i fatti in ordine di tempo, dal più vecchio al più recente.",
+   "elementi": [
+    "Leone X vende le indulgenze",
+    "Lutero scrive le 95 tesi",
+    "Lutero brucia la bolla del Papa",
+    "Dieta di Spira: nascono i protestanti",
+    "Pace di Augusta"
+   ],
+   "spiegazione": "1515 → 1517 → 1520 → 1529 → 1555. Attenzione: la pace di Augusta (1555) non è nel quaderno e nel libro. Controllala sul libro."
   },
   {
-   "tipo": "vf",
-   "testo": "Carlo V protesse Lutero.",
-   "giusta": false,
-   "spiegazione": "Lo protegge Federico il Saggio. Carlo V lo dichiara eretico."
-  },
-  {
-   "tipo": "vf",
-   "testo": "Il nome «protestanti» nasce alla Dieta di Spira.",
-   "giusta": true,
-   "spiegazione": "Nel 1529, alla Dieta di Spira, i seguaci di Lutero diventano i protestanti."
-  },
-  {
+   "id": "tempo-2",
    "tipo": "abbina",
    "testo": "Collega la data al fatto.",
    "coppie": [
-    [
-     "1515",
-     "Vendita delle indulgenze"
-    ],
     [
      "1517",
      "Le 95 tesi"
@@ -61,113 +103,188 @@
     [
      "1534",
      "Bibbia in tedesco"
-    ],
-    [
-     "1555",
-     "Pace di Augusta"
     ]
    ],
-   "spiegazione": "Ripassa la linea del tempo: in 4 anni (1517 → 1521) Lutero passa dalle 95 tesi alla scomunica."
+   "spiegazione": "Ripassa la linea del tempo: segui le frecce."
   },
   {
-   "tipo": "completa",
-   "consegna": "Completa con la parola giusta.",
-   "testo": "Papa Leone X vende le ___ per pagare San Pietro.",
-   "risposte": [
-    [
-     "indulgenze"
-    ]
-   ],
-   "opzioni": [
-    [
-     "tedesco",
-     "indulgenze",
-     "scomunica",
-     "Bibbia",
-     "protestanti"
-    ]
-   ],
-   "spiegazione": "Le indulgenze sono uno «sconto» sulla pena del Purgatorio."
+   "id": "tempo-3",
+   "tipo": "numero",
+   "testo": "Lutero scrive le 95 tesi nel 1517. Il Papa lo scomunica nel 1521. Quanti anni passano?",
+   "risposta": 4,
+   "unita": "anni",
+   "spiegazione": "1521 − 1517 = 4. In soli 4 anni Lutero passa dalle 95 tesi alla scomunica."
   },
   {
-   "tipo": "completa",
-   "consegna": "Completa con la parola giusta.",
-   "testo": "Lutero scrive le 95 tesi in ___.",
-   "risposte": [
-    [
-     "tedesco"
-    ]
-   ],
+   "id": "tempo-4",
+   "tipo": "scelta",
+   "testo": "Che cosa fa Lutero nel 1520?",
    "opzioni": [
-    [
-     "tedesco",
-     "indulgenze",
-     "scomunica",
-     "Bibbia",
-     "protestanti"
-    ]
+    "Scrive le 95 tesi",
+    "Brucia la bolla e non ritratta",
+    "Traduce la Bibbia in tedesco"
    ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Nel 1520 il Papa gli ordina di ritrattare. Lutero brucia la bolla in piazza."
+  },
+  {
+   "id": "idee-1",
+   "tipo": "scelta",
+   "testo": "Quali sono idee di Lutero?",
+   "opzioni": [
+    "La fede conta più delle pratiche esteriori",
+    "Solo il Papa può spiegare la Bibbia",
+    "Ogni cristiano può leggere la Bibbia da solo",
+    "La confessione è un dialogo diretto con Dio"
+   ],
+   "giuste": [
+    0,
+    2,
+    3
+   ],
+   "spiegazione": "Il Papa non c'entra: per Lutero ogni fedele legge la Bibbia da solo."
+  },
+  {
+   "id": "idee-2",
+   "tipo": "vf",
+   "testo": "Per Lutero i sacramenti sono due: battesimo ed eucarestia.",
+   "giusta": true,
+   "spiegazione": "Sono i sacramenti creati da Gesù. I cattolici ne riconoscono sette."
+  },
+  {
+   "id": "idee-3",
+   "tipo": "vf",
+   "testo": "Lutero scrive le 95 tesi in latino.",
+   "giusta": false,
    "spiegazione": "Le scrive in tedesco: così tutti le possono capire."
   },
   {
-   "tipo": "completa",
-   "consegna": "Completa con la parola giusta.",
-   "testo": "Nel 1521 il Papa decide la ___ di Lutero.",
-   "risposte": [
-    [
-     "scomunica"
-    ]
-   ],
+   "id": "idee-4",
+   "tipo": "scelta",
+   "testo": "Chi protegge Lutero e lo nasconde nel suo castello?",
    "opzioni": [
-    [
-     "tedesco",
-     "indulgenze",
-     "scomunica",
-     "Bibbia",
-     "protestanti"
-    ]
+    "Carlo V",
+    "Leone X",
+    "Federico il Saggio"
    ],
-   "spiegazione": "Con la scomunica il Papa caccia Lutero dalla Chiesa."
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Federico il Saggio lo protegge. Nel castello Lutero traduce la Bibbia in tedesco. Carlo V invece lo dichiara eretico."
   },
   {
-   "tipo": "completa",
-   "consegna": "Completa con la parola giusta.",
-   "testo": "Per Lutero ogni fedele può leggere la ___ da solo.",
-   "risposte": [
+   "id": "cause-1",
+   "tipo": "abbina",
+   "testo": "Abbina la causa al suo gruppo nella spina di pesce.",
+   "coppie": [
     [
-     "Bibbia"
+     "Bibbia solo in latino",
+     "Cause religiose"
+    ],
+    [
+     "Decime pagate dai contadini",
+     "Cause economiche"
+    ],
+    [
+     "I principi vogliono i beni della Chiesa",
+     "Cause politiche"
+    ],
+    [
+     "La stampa diffonde le idee",
+     "Cause culturali"
     ]
    ],
-   "opzioni": [
-    [
-     "tedesco",
-     "indulgenze",
-     "scomunica",
-     "Bibbia",
-     "protestanti"
-    ]
-   ],
-   "spiegazione": "È il sacerdozio universale."
+   "spiegazione": "Guarda la spina di pesce: 4 gruppi di cause."
   },
   {
-   "tipo": "completa",
-   "consegna": "Completa con la parola giusta.",
-   "testo": "Dopo la Dieta di Spira i seguaci di Lutero si chiamano ___.",
-   "risposte": [
-    [
-     "protestanti"
-    ]
-   ],
+   "id": "cause-2",
+   "tipo": "scelta",
+   "testo": "Perché Lutero scrive le 95 tesi in tedesco?",
    "opzioni": [
-    [
-     "tedesco",
-     "indulgenze",
-     "scomunica",
-     "Bibbia",
-     "protestanti"
-    ]
+    "Perché non sa il latino",
+    "Così tutti possono capire e farsi un'opinione",
+    "Perché il Papa glielo chiede"
    ],
-   "spiegazione": "Il nome nasce alla Dieta di Spira, nel 1529."
+   "giuste": [
+    1
+   ],
+   "spiegazione": "Di solito il clero scrive in latino. Lutero scrive in tedesco per farsi capire da tutti."
+  },
+  {
+   "id": "cause-3",
+   "tipo": "scelta",
+   "testo": "Alberto di Hohenzollern ha bisogno dei soldi delle indulgenze. Perché?",
+   "opzioni": [
+    "Vuole costruire un castello",
+    "Deve pagare l'esercito di Carlo V",
+    "Deve ripagare un debito con la banca Fugger"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Il Papa gli dà la diocesi di Magonza per diecimila monete d'oro. I Fugger gli anticipano i soldi. Metà delle indulgenze va ai Fugger, metà a San Pietro."
+  },
+  {
+   "id": "cause-4",
+   "tipo": "vf",
+   "testo": "I contadini pagano alla Chiesa la decima: un decimo del raccolto.",
+   "giusta": true,
+   "spiegazione": "Per questo il popolo è ostile alla Chiesa. È una causa economica."
+  },
+  {
+   "id": "confronto-1",
+   "tipo": "vf",
+   "testo": "I protestanti riconoscono il Papa come capo della Chiesa.",
+   "giusta": false,
+   "spiegazione": "Per i cattolici il Papa è il capo. I protestanti non lo riconoscono."
+  },
+  {
+   "id": "confronto-2",
+   "tipo": "vf",
+   "testo": "Per i cattolici la Bibbia è in latino e la spiega il sacerdote.",
+   "giusta": true,
+   "spiegazione": "Per i protestanti invece ogni fedele legge la Bibbia da solo."
+  },
+  {
+   "id": "confronto-3",
+   "tipo": "vf",
+   "testo": "I cattolici riconoscono sette sacramenti.",
+   "giusta": true,
+   "spiegazione": "Cattolici: 7 sacramenti. Protestanti: 2 (battesimo e Cena del Signore)."
+  },
+  {
+   "id": "immagine-1",
+   "tipo": "scelta",
+   "testo": "Guarda la stampa. Che cosa c'è a destra della colonna?",
+   "opzioni": [
+    "Lutero predica dal pulpito",
+    "Un frate predica e la Chiesa vende indulgenze",
+    "Carlo V alla Dieta di Worms"
+   ],
+   "giuste": [
+    1
+   ],
+   "spiegazione": "A sinistra Lutero predica e i fedeli ascoltano. A destra la Chiesa vende indulgenze per denaro.",
+   "immagine": "stampa.webp",
+   "alt": "Stampa tedesca del Cinquecento divisa in due da una colonna: a sinistra Lutero predica, a destra un frate predica e si vendono indulgenze"
+  },
+  {
+   "id": "immagine-2",
+   "tipo": "scelta",
+   "testo": "Chi ha fatto questa stampa?",
+   "opzioni": [
+    "Il Papa",
+    "L'imperatore Carlo V",
+    "I protestanti"
+   ],
+   "giuste": [
+    2
+   ],
+   "spiegazione": "Il titolo dice: «Differenza tra la vera religione di Cristo e la falsa dottrina». La stampa aiuta a diffondere le idee di Lutero.",
+   "immagine": "stampa.webp",
+   "alt": "Stampa tedesca del Cinquecento divisa in due da una colonna: a sinistra Lutero predica, a destra un frate predica e si vendono indulgenze"
   }
  ]
 }

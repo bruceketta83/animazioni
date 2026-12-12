@@ -281,5 +281,57 @@ test('la Riforma protestante mostra tutte le 12 pagine e il quiz parte', async (
   }
   await page.goto('quiz/?lezione=riforma-protestante');
   await expect(page.locator('h1')).toContainText('la Riforma protestante');
+  await page.click('#tutto');
+  await expect(page.locator('#conta')).toHaveText('Domanda 1 di 20');
+  expect(errors).toEqual([]);
+});
+
+test('il quiz con "ripasso" ricorda gli errori e li ripropone', async ({ page }) => {
+  const errors = watch(page);
+  const KEY = 'lezioni-ripasso-riforma-protestante';
+  const mem = () => page.evaluate(k => JSON.parse(localStorage.getItem(k) || '{}'), KEY);
+  await page.goto('quiz/?lezione=riforma-protestante');
+  // All'inizio niente da ripassare.
+  await expect(page.locator('#stato-ripasso')).toContainText('Nessuna domanda da ripassare');
+  await expect(page.locator('#ripassa')).toHaveCount(0);
+  // Quiz completo: sbaglio di sicuro «95 tesi in latino» (Vero) e gli anni (5). Le altre risposte possono essere giuste o no.
+  await page.click('#tutto');
+  const controlla = page.locator('#controlla');
+  for (let i = 1; i <= 20; i++) {
+    const testo = await page.locator('.pannello').innerText();
+    if (testo.includes('95 tesi in latino')) await page.getByLabel('Vero').check();
+    else if (testo.includes('Quanti anni passano')) await page.getByLabel('Numero').fill('5');
+    else if (await page.getByLabel('Falso').count()) await page.getByLabel('Falso').check();
+    else if (await page.locator('.opzioni input').count()) await page.locator('.opzioni input').first().check();
+    else if (await page.getByLabel('Spazio 1').count()) await page.getByLabel('Spazio 1').selectOption('sacerdozio');
+    else if (await page.locator('.righe-abbina select').count()) for (const sel of await page.locator('.righe-abbina select').all()) await sel.selectOption({ index: 1 });
+    await controlla.click();
+    await controlla.click();
+  }
+  await expect(page.locator('#fine')).toBeVisible();
+  const m = await mem();
+  expect(m['idee-3'].punti).toBe(-2);
+  expect(m['tempo-3'].punti).toBe(-2);
+  // La domanda sbagliata più volte viene per prima nel ripasso.
+  // Da qui una memoria fissa: due domande sbagliate, una più dell'altra.
+  await page.evaluate(k => localStorage.setItem(k, JSON.stringify({ 'tempo-3': { punti: -2, sbagliate: 1 }, 'idee-3': { punti: -4, sbagliate: 2 } })), KEY);
+  await page.reload();
+  await expect(page.locator('#ripassa')).toContainText('(2)');
+  await page.click('#ripassa');
+  await expect(page.locator('#conta')).toHaveText('🔁 Ripasso · Domanda 1 di 2');
+  await expect(page.locator('.pannello')).toContainText('95 tesi in latino');
+  await expect(page.locator('.da-ripassare')).toBeVisible();
+  // Sbagliata di nuovo: torna alla fine del giro.
+  await page.getByLabel('Vero').check();
+  await controlla.click(); await controlla.click();
+  await expect(page.locator('#conta')).toHaveText('🔁 Ripasso · Domanda 2 di 3');
+  await page.getByLabel('Numero').fill('4');
+  await controlla.click(); await controlla.click();
+  await expect(page.locator('.pannello')).toContainText('95 tesi in latino');
+  await page.getByLabel('Falso').check();
+  await controlla.click(); await controlla.click();
+  expect((await mem())['idee-3'].punti).toBe(-4);   // −4 −2 (min −5) +1
+  expect((await mem())['tempo-3'].punti).toBe(-1);
+  await expect(page.locator('#stato-ripasso')).toContainText('Domande ancora da ripassare: 2');
   expect(errors).toEqual([]);
 });
