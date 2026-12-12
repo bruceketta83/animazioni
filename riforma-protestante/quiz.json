@@ -1,0 +1,173 @@
+{
+ "titolo": "Quiz: la Riforma protestante",
+ "mescola_domande": false,
+ "domande": [
+  {
+   "tipo": "vf",
+   "testo": "Lutero era un monaco tedesco.",
+   "giusta": true,
+   "spiegazione": "Martin Lutero era un monaco agostiniano tedesco."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Le 95 tesi erano scritte in latino.",
+   "giusta": false,
+   "spiegazione": "Erano scritte in tedesco: così tutti le potevano capire."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Leone X vendeva le indulgenze per costruire San Pietro.",
+   "giusta": true,
+   "spiegazione": "Nel 1515 papa Leone X vende le indulgenze per pagare la basilica di San Pietro."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Per Lutero i sacramenti sono sette.",
+   "giusta": false,
+   "spiegazione": "Per Lutero sono due: battesimo ed eucarestia."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Carlo V protesse Lutero.",
+   "giusta": false,
+   "spiegazione": "Lo protegge Federico il Saggio. Carlo V lo dichiara eretico."
+  },
+  {
+   "tipo": "vf",
+   "testo": "Il nome «protestanti» nasce alla Dieta di Spira.",
+   "giusta": true,
+   "spiegazione": "Nel 1529, alla Dieta di Spira, i seguaci di Lutero diventano i protestanti."
+  },
+  {
+   "tipo": "abbina",
+   "testo": "Collega la data al fatto.",
+   "coppie": [
+    [
+     "1515",
+     "Vendita delle indulgenze"
+    ],
+    [
+     "1517",
+     "Le 95 tesi"
+    ],
+    [
+     "1521",
+     "Scomunica e Dieta di Worms"
+    ],
+    [
+     "1529",
+     "Dieta di Spira"
+    ],
+    [
+     "1534",
+     "Bibbia in tedesco"
+    ],
+    [
+     "1555",
+     "Pace di Augusta"
+    ]
+   ],
+   "spiegazione": "Ripassa la linea del tempo: in 4 anni (1517 → 1521) Lutero passa dalle 95 tesi alla scomunica."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Completa con la parola giusta.",
+   "testo": "Papa Leone X vende le ___ per pagare San Pietro.",
+   "risposte": [
+    [
+     "indulgenze"
+    ]
+   ],
+   "opzioni": [
+    [
+     "tedesco",
+     "indulgenze",
+     "scomunica",
+     "Bibbia",
+     "protestanti"
+    ]
+   ],
+   "spiegazione": "Le indulgenze sono uno «sconto» sulla pena del Purgatorio."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Completa con la parola giusta.",
+   "testo": "Lutero scrive le 95 tesi in ___.",
+   "risposte": [
+    [
+     "tedesco"
+    ]
+   ],
+   "opzioni": [
+    [
+     "tedesco",
+     "indulgenze",
+     "scomunica",
+     "Bibbia",
+     "protestanti"
+    ]
+   ],
+   "spiegazione": "Le scrive in tedesco: così tutti le possono capire."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Completa con la parola giusta.",
+   "testo": "Nel 1521 il Papa decide la ___ di Lutero.",
+   "risposte": [
+    [
+     "scomunica"
+    ]
+   ],
+   "opzioni": [
+    [
+     "tedesco",
+     "indulgenze",
+     "scomunica",
+     "Bibbia",
+     "protestanti"
+    ]
+   ],
+   "spiegazione": "Con la scomunica il Papa caccia Lutero dalla Chiesa."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Completa con la parola giusta.",
+   "testo": "Per Lutero ogni fedele può leggere la ___ da solo.",
+   "risposte": [
+    [
+     "Bibbia"
+    ]
+   ],
+   "opzioni": [
+    [
+     "tedesco",
+     "indulgenze",
+     "scomunica",
+     "Bibbia",
+     "protestanti"
+    ]
+   ],
+   "spiegazione": "È il sacerdozio universale."
+  },
+  {
+   "tipo": "completa",
+   "consegna": "Completa con la parola giusta.",
+   "testo": "Dopo la Dieta di Spira i seguaci di Lutero si chiamano ___.",
+   "risposte": [
+    [
+     "protestanti"
+    ]
+   ],
+   "opzioni": [
+    [
+     "tedesco",
+     "indulgenze",
+     "scomunica",
+     "Bibbia",
+     "protestanti"
+    ]
+   ],
+   "spiegazione": "Il nome nasce alla Dieta di Spira, nel 1529."
+  }
+ ]
+}

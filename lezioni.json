@@ -1,6 +1,7 @@
 {
   "materie": [
     { "id": "geografia", "nome": "Geografia", "icona": "🌍", "colore": "#2f7d5b" },
+    { "id": "storia", "nome": "Storia", "icona": "🏰", "colore": "#8a5a2b" },
     { "id": "aritmetica", "nome": "Aritmetica", "icona": "🔢", "colore": "#7a4a9e" },
     { "id": "geometria", "nome": "Geometria", "icona": "📐", "colore": "#2f5d9a" },
     { "id": "scienze", "nome": "Scienze", "icona": "🔬", "colore": "#b02e22" },
@@ -13,6 +14,13 @@
       "descrizione": "Confini, penisole e grandi regioni d'Europa.",
       "copertina": "img/europa.webp", "alt": "Il titolo Europe accanto al globo con l'Europa",
       "durata": "2:00", "lingua": "In inglese", "quiz": true, "flashcard": false
+    },
+    {
+      "id": "riforma-protestante", "materia": "storia", "tipo": "schema",
+      "titolo": "La Riforma protestante",
+      "descrizione": "Le indulgenze, Lutero e le 95 tesi, la nascita dei protestanti e la pace di Augusta: linea del tempo, mappa mentale, tabella e spina di pesce.",
+      "copertina": "img/riforma-protestante.webp", "alt": "La prima pagina della scheda: indice, come studiare e i colori",
+      "quiz": true, "flashcard": false
     },
     {
       "id": "insiemi", "materia": "aritmetica", "tipo": "schema",

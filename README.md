@@ -15,6 +15,7 @@ Il repo si chiama ancora `animazioni`, così gli indirizzi già condivisi restan
 | Lezione | Materia | Cartella | Tipo | Durata |
 | :--- | :--- | :--- | :--- | :--- |
 | L'Europa, penisola di penisole (in inglese) | Geografia | [`europa/`](europa/) | video | 2:00 |
+| La Riforma protestante | Storia | [`riforma-protestante/`](riforma-protestante/) | schema (12 pagine) | – |
 | Gli insiemi | Aritmetica | [`insiemi/`](insiemi/) | schema | – |
 | Le proprietà delle operazioni | Aritmetica | [`proprieta-operazioni/`](proprieta-operazioni/) | schema | – |
 | Le proprietà delle potenze | Aritmetica | [`potenze/`](potenze/) | schema | – |
